@@ -94,7 +94,7 @@ const retornaCarta = async () => {
     });
 };
 
-const addMesa = async () => {
+const addMesa = async (cb) => {
   const carta = await retornaCarta();
   db.collection("jogo")
     .doc("mesa")
@@ -105,7 +105,7 @@ const addMesa = async () => {
       db.collection("jogo")
         .doc("mesa")
         .set({ cartas: cartas }, { merge: true })
-        .then();
+        .then(() => cb(cartas));
     });
 };
 

@@ -38,10 +38,13 @@ const MyCards = () => {
     const [aposta, setAposta] = React.useState(10);
     const [cartas, setCartas] = React.useState([]);
 
-    const handleCartas  = async() => {
-        const values = await getPlayer(auth.currentUser.uid);
-        setCartas(values?.cartas);
-    }
+    React.useEffect( () => {
+        const syncCards = async() => {
+                const values = await getPlayer(auth.currentUser.uid);
+            setCartas(values?.cartas);
+        }
+        syncCards();
+    },[auth.currentUser.uid]);
 
     const handleChange = (event) => {
        setAposta(event.target.value);
@@ -52,7 +55,6 @@ const MyCards = () => {
 
         <Container className={classes.buttons}>
 
-            <Button color="primary" variant="contained" onClick={handleCartas} >Virar cartas</Button>
 
             <Select
                 className={classes.select}
