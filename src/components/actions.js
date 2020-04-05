@@ -1,5 +1,5 @@
 import React from 'react';
-import { nextPlayer } from '../services/dataaccess';
+import { nextPlayer, getPlayerm, auth, getPlayer } from '../services/dataaccess';
 import {Container, Select, makeStyles, Card, Typography, MenuItem, Button } from '@material-ui/core';
 
 const useStyles = makeStyles(theme => ({
@@ -39,7 +39,15 @@ const useStyles = makeStyles(theme => ({
 const Actions = () => {
     const classes = useStyles();
     const [aposta, setAposta] = React.useState(10);
+    const [player,setPlayer] = React.useState({});
 
+    React.useEffect(() => {
+        const syncPlayer = async () => {
+            getPlayer(auth.currentUser.uid, value => setPlayer(value));
+        }
+        syncPlayer();
+    }, [auth.currentUser.uid]);
+    
     const handleChange = (event) => {
         setAposta(event.target.value);
      };
@@ -61,9 +69,9 @@ const Actions = () => {
                 <MenuItem value={300}>300</MenuItem>
                 <MenuItem value={0}>All in</MenuItem>
             </Select>
-            <Button className={classes.button} onClick={handleNextPlayer} color="primary" variant="contained">Apostar</Button>
-            <Button className={classes.button} onClick={handleNextPlayer} color="secondary" variant="contained">Dobrar</Button>
-            <Button className={classes.button} onClick={handleNextPlayer} color="secondary" variant="contained">Desistir</Button>
+            <Button className={classes.button} onClick={handleNextPlayer} disabled={!player.meuTurno} color="primary" variant="contained">Apostar</Button>
+            <Button className={classes.button} onClick={handleNextPlayer} disabled={!player.meuTurno} color="secondary" variant="contained">Dobrar</Button>
+            <Button className={classes.button} onClick={handleNextPlayer} disabled={!player.meuTurno} color="secondary" variant="contained">Desistir</Button>
             <Typography className={classes.subtitle}  variant="subtitle">{`Total de fichas: 600 💰`}</Typography>
         </Container>
     </Card>
