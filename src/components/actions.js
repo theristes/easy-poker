@@ -4,7 +4,6 @@ import {Container, Select, makeStyles, Card, Typography, MenuItem, Button } from
 
 const useStyles = makeStyles(theme => ({
     base: {
-        
         display: 'float',
         margin: '10px 2px',
         padding: '10px 10px',
