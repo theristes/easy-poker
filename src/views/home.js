@@ -7,6 +7,7 @@ import Actions from '../components/actions';
 import { makeStyles, Container } from "@material-ui/core";
 import { addMesa, auth } from '../services/dataaccess'
 import { useAuthState } from "react-firebase-hooks/auth";
+import Logs from "../components/logs";
 
 const useStyles = makeStyles({
   base: {
@@ -30,6 +31,7 @@ const Home = () => {
             <MyCards />
             <Actions/>
             <Players />
+            <Logs/>
           </Container>
           <Cards />
         </React.Fragment>
