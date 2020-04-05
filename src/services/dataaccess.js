@@ -43,8 +43,24 @@ const iniciaJogo = () => {
     values.map((v) => jogo.baralho.push({ naipe: n, value: v, used: false }))
   );
   db.collection("jogo").doc("baralho").set(jogo).then();
-  //db.collection("jogo").doc("players").set({ players: [] }).then();
   db.collection("jogo").doc("mesa").set({ cartas: [] }).then();
+  db.collection("jogo")
+    .doc("players")
+    .get()
+    .then(async (retorno) => {
+      let players = retorno.data().players;
+      players = players.map(async (player) => {
+        player.cartas = [];
+        player.cartas.push(await retornaCarta());
+        player.cartas.push(await retornaCarta());
+        return player;
+      });
+
+      db.collection("jogo")
+        .doc("players")
+        .set({ players: players }, { merge: true })
+        .then();
+    });
 };
 
 const retornaCarta = async () => {
@@ -110,7 +126,7 @@ const addPlayer = (UID, name, urlPhoto) => {
         let cartas = [];
         cartas.push(await retornaCarta());
         cartas.push(await retornaCarta());
-        
+
         players.push({ UID, name, urlPhoto, cartas });
         db.collection("jogo")
           .doc("players")
