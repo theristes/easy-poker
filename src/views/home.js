@@ -27,12 +27,10 @@ const Home = () => {
       <Navbar />
       {!!auth.currentUser && (
         <React.Fragment>
-          <Container className={classes.base}>
-            <MyCards />
-            <Actions/>
-            <Players />
-            <Logs/>
-          </Container>
+          <MyCards />
+          <Actions />
+          <Players />
+          <Logs />
           <Cards />
         </React.Fragment>
       )}

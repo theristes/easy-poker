@@ -4,13 +4,7 @@ import DeckCard from './deck-card';
 import { listMesa, addMesa } from '../services/dataaccess';
 
 const useStyles = makeStyles({
-    base: {
-        backgroundColor: '#EFECCC',
-        margin: '10px 2px',
-        padding: '10px 10px',
-        height: 300,
-    },
-
+    
     cards: {
         display: 'flex',
         flexDirection: 'row',
