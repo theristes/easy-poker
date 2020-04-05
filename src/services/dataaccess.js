@@ -56,6 +56,7 @@ const iniciaJogo = () => {
         player.cartas = [];
         player.cartas.push(await retornaCarta());
         player.cartas.push(await retornaCarta());
+        player.meuTurno = false;
         return player;
       });
 
@@ -181,6 +182,27 @@ const getPlayer = (UID, cb) => {
     });
 };
 
+const nextPlayer = () => {
+  db.collection("jogo")
+    .doc("players")
+    .get()
+    .then((retorno) => {
+      let players = retorno.data().players;
+      const index = players.findIndex((p) => p.meuTurno);
+      if (index >= 0 && index < players.length - 1) {
+        players[index].meuTurno = false;
+        players[index + 1].meuTurno = true;
+      } else {
+        players[0].meuTurno = true;
+        players[players.length - 1].meuTurno = false;
+      }
+      db.collection("jogo")
+        .doc("players")
+        .set({ players: players }, { merge: true })
+        .then();
+    });
+};
+
 const getCardsPlayer = (UID) => {
   return db
     .collection("jogo")
@@ -231,4 +253,5 @@ export {
   delPlayer,
   getCardsPlayer,
   listPlayer,
+  nextPlayer,
 };
