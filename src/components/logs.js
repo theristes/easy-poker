@@ -1,10 +1,9 @@
 import React from 'react';
-import { nextPlayer, getPlayerm, auth, getPlayer } from '../services/dataaccess';
-import { Container, Select, makeStyles, Card, Typography, MenuItem, Button } from '@material-ui/core';
+import { makeStyles, Card, Typography, ListItem, ListItemAvatar, ListItemText, Avatar } from '@material-ui/core';
+import { List } from '@material-ui/icons';
 
 const useStyles = makeStyles(theme => ({
     base: {
-        // backgroundColor: '#EFECCC',
         display: 'float',
         margin: '10px 2px',
         padding: '10px 10px',
@@ -25,6 +24,9 @@ const useStyles = makeStyles(theme => ({
         width: 200,
         marginTop: 10
     },
+    inline: {
+      display: 'inline',
+    },
     select: {
         width: 200,
         marginTop: 10
@@ -36,15 +38,43 @@ const useStyles = makeStyles(theme => ({
     }
 }))
 
+const Log = ({classes, data}) =>  <ListItem alignItems="flex-start">
+      <ListItemAvatar>
+        <Avatar alt="Usuário" src={data.player.urlPhoto}/>
+      </ListItemAvatar>
+      <ListItemText
+        primary={data.titulo}
+        secondary={
+          <React.Fragment>
+            <Typography
+              component="span"
+              variant="body2"
+              className={classes.inline}
+              color="textPrimary">
+                {data.player.displayName}
+            </Typography>
+            {data.mensagem}
+          </React.Fragment>
+        }
+      />
+    </ListItem>;
+
+
 const Logs = () => {
     const classes = useStyles();
+    const [logs, setLogs] = React.useState([]);
 
     React.useEffect(() => {
+        setLogs([]);
     }, []);
 
     return <Card className={classes.base} >
-        <Typography variant="h6">Logs</Typography>
-    </Card>
+                <Typography variant="h6">Logs</Typography>
+                <List>
+                    {logs?.map && logs.map((log, i) =>
+                        <Log classes={classes} key={i} data={log}/> )}
+                </List>
+            </Card>
 }
 
 export default Logs;

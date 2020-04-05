@@ -60,7 +60,7 @@ const Navbar = () => {
 
     return <AppBar position="static" className={classes.flexGrow}>
         <Toolbar variant="regular">
-            <img src={IconTic} />
+            <img src={IconTic} alt="TIC" />
             <div className={classes.titles}>
                 <Typography variant="h6" className={classes.title}>
                     Easy Poker

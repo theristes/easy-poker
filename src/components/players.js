@@ -3,7 +3,7 @@ import {Container, makeStyles, Card, Typography, Avatar, Badge, } from '@materia
 import {listPlayer, delPlayer } from '../services/dataaccess'
 const useStyles = makeStyles(theme => ({
     base: {
-        // backgroundColor: '#EFECCC',
+        
         display: 'float',
         margin: '10px 2px',
         padding: '10px 10px',

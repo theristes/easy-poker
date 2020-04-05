@@ -22,14 +22,6 @@ const useStyles = makeStyles((theme) => ({
     pos: {
         marginBottom: 12,
     },
-    large: {
-        width: theme.spacing(7),
-        height: theme.spacing(7),
-      },
-      small: {
-        width: theme.spacing(3),
-        height: theme.spacing(3),
-      },
 }));
 
 const UserInfo = ({ user , onExit}) => {
@@ -45,8 +37,8 @@ const UserInfo = ({ user , onExit}) => {
 
     return (
         <div>
-            <IconButton  onClick={handlePopper} className={classes.large}>
-                <Avatar className={classes.large} alt="Pic do Usuário" src={user.photoURL}  aria-describedby={id} className={classes.setMargin} onMouseOver={handlePopper}>
+            <IconButton onClick={handlePopper}>
+                <Avatar alt="Pic do Usuário" src={user.photoURL}  aria-describedby={id}  onMouseOver={handlePopper}>
                 </Avatar>
             </IconButton>
             <Popper id={id} open={open} anchorEl={anchorEl} transition>

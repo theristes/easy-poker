@@ -1,10 +1,10 @@
 import React from 'react';
-import { nextPlayer, getPlayerm, auth, getPlayer } from '../services/dataaccess';
+import { nextPlayer, auth, getPlayer } from '../services/dataaccess';
 import {Container, Select, makeStyles, Card, Typography, MenuItem, Button } from '@material-ui/core';
 
 const useStyles = makeStyles(theme => ({
     base: {
-        // backgroundColor: '#EFECCC',
+        
         display: 'float',
         margin: '10px 2px',
         padding: '10px 10px',
@@ -46,7 +46,7 @@ const Actions = () => {
             getPlayer(auth.currentUser.uid, value => setPlayer(value));
         }
         syncPlayer();
-    }, [auth.currentUser.uid]);
+    }, []);
     
     const handleChange = (event) => {
         setAposta(event.target.value);

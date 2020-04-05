@@ -1,5 +1,5 @@
 import React from 'react';
-import { makeStyles, Container, Card, Typography, CardHeader, CardContent } from '@material-ui/core';
+import { makeStyles, Card, Typography, CardContent } from '@material-ui/core';
 
 const useStyles = makeStyles({
     deckCard: {
@@ -53,7 +53,7 @@ const useStyles = makeStyles({
 })
 
 
-const getCardClassName = classes => naipe => naipe == '♥️' || naipe == '♦️' ? classes.redCard :classes.blackCard;
+const getCardClassName = classes => naipe => naipe === '♥️' || naipe === '♦️' ? classes.redCard :classes.blackCard;
 
 const DeckCard = ({naipe, value, onClick}) => {
     const classes = useStyles();
