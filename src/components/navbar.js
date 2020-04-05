@@ -44,7 +44,7 @@ const Navbar = () => {
         const GoogleProvider = new authClass.GoogleAuthProvider();
         auth.setPersistence(authClass.Auth.Persistence.LOCAL).then(() => {
             auth.signInWithPopup(GoogleProvider).then(value => {
-                addPlayer(value.user.uid, value.user.displayName, value.user.photoURL);
+                addPlayer(value.user.uid, value.user.displayName, value.user.photoURL, false);
                 auth.updateCurrentUser(value.user);
             }).catch(err => {
                 alert('Ocorreu um errro, ao entrar');
@@ -58,8 +58,6 @@ const Navbar = () => {
         iniciaJogo();
     };
 
-    const ticDescription = <span classname={classes.subtitle}> </span>;
-
     return <AppBar position="static" className={classes.flexGrow}>
         <Toolbar variant="regular">
             <img src={IconTic} />
@@ -69,7 +67,7 @@ const Navbar = () => {
                     </Typography>
                 <Typography variant="h6" className={classes.subtitle}>
                     (O Poker da TIC)
-                    </Typography>
+                </Typography>
             </div>
 
 

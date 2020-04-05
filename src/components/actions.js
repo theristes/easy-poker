@@ -1,4 +1,5 @@
 import React from 'react';
+import { nextPlayer } from '../services/dataaccess';
 import {Container, Select, makeStyles, Card, Typography, MenuItem, Button } from '@material-ui/core';
 
 const useStyles = makeStyles(theme => ({
@@ -42,6 +43,9 @@ const Actions = () => {
     const handleChange = (event) => {
         setAposta(event.target.value);
      };
+
+     const handleNextPlayer = () => nextPlayer();
+     
     return <Card className={classes.base} >
         <Typography variant="h6">Ações</Typography>
         <Container className={classes.buttons}>
@@ -57,9 +61,9 @@ const Actions = () => {
                 <MenuItem value={300}>300</MenuItem>
                 <MenuItem value={0}>All in</MenuItem>
             </Select>
-            <Button className={classes.button} color="primary" variant="contained">Apostar</Button>
-            <Button className={classes.button} color="secondary" variant="contained">Dobrar</Button>
-            <Button className={classes.button} color="secondary" variant="contained">Desistir</Button>
+            <Button className={classes.button} onClick={handleNextPlayer} color="primary" variant="contained">Apostar</Button>
+            <Button className={classes.button} onClick={handleNextPlayer} color="secondary" variant="contained">Dobrar</Button>
+            <Button className={classes.button} onClick={handleNextPlayer} color="secondary" variant="contained">Desistir</Button>
             <Typography className={classes.subtitle}  variant="subtitle">{`Total de fichas: 600 💰`}</Typography>
         </Container>
     </Card>
