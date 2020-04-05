@@ -16,7 +16,7 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 
-const authClass = firebase.auth; 
+const authClass = firebase.auth;
 const auth = firebase.auth();
 
 const naipes = ["♠️", "♣️", "♥️", "♦️"];
@@ -43,7 +43,8 @@ const iniciaJogo = () => {
     values.map((v) => jogo.baralho.push({ naipe: n, value: v, used: false }))
   );
   db.collection("jogo").doc("baralho").set(jogo).then();
-  db.collection("jogo").doc("players").set({ players: [] }).then();
+  //db.collection("jogo").doc("players").set({ players: [] }).then();
+  db.collection("jogo").doc("mesa").set({ cartas: [] }).then();
 };
 
 const retornaCarta = async () => {
@@ -76,7 +77,7 @@ const retornaCarta = async () => {
 };
 
 const addMesa = async () => {
-  const carta = retornaCarta();
+  const carta = await retornaCarta();
   db.collection("jogo")
     .doc("mesa")
     .get()
@@ -90,8 +91,9 @@ const addMesa = async () => {
     });
 };
 
-const listMesa = async () => {
-  return await db.collection("jogo")
+const listMesa = () => {
+  return db
+    .collection("jogo")
     .doc("mesa")
     .get()
     .then((retorno) => retorno.data().cartas);
@@ -105,7 +107,7 @@ const addPlayer = (UID, name, urlPhoto) => {
       let players = retorno.data().players;
       const existePlayer = players.filter((p) => p.UID === UID);
       if (existePlayer.length === 0) {
-        players.push({ UID, name, urlPhoto });
+        players.push({ UID, name, urlPhoto, cartas: [] });
         db.collection("jogo")
           .doc("players")
           .set({ players: players }, { merge: true })
@@ -128,12 +130,51 @@ const delPlayer = (UID) => {
     });
 };
 
+const getCardsPlayer = (UID) => {
+  return db
+    .collection("jogo")
+    .doc("players")
+    .get()
+    .then(async (retorno) => {
+      let players = retorno.data().players;
+      const player = players.filter((p) => p.UID === UID)[0];
+      player.cartas = [];
+      player.cartas.push(await retornaCarta());
+      player.cartas.push(await retornaCarta());
+
+      players = players.map((p) => {
+        if (player.UID === p.UID) {
+          return player;
+        }
+        return p;
+      });
+
+      db.collection("jogo")
+        .doc("players")
+        .set({ players: players }, { merge: true })
+        .then();
+
+      return player;
+    });
+};
+
 const listPlayer = async () => {
-  return await db.collection("jogo")
+  return await db
+    .collection("jogo")
     .doc("players")
     .get()
     .then((retorno) => retorno.data().players);
 };
 
-
-export { authClass, auth, iniciaJogo, addMesa, retornaCarta, listMesa, addPlayer, delPlayer, listPlayer };
+export {
+  authClass,
+  auth,
+  iniciaJogo,
+  addMesa,
+  retornaCarta,
+  listMesa,
+  addPlayer,
+  delPlayer,
+  getCardsPlayer,
+  listPlayer,
+};
