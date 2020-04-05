@@ -1,37 +1,44 @@
-import React from 'react';
-import Navbar from '../components/navbar';
-import Cards from '../components/cards';
-import Players from '../components/players';
-import MyCards from '../components/my-cards';
-import { makeStyles, Container } from '@material-ui/core';
-import { useAuthState } from 'react-firebase-hooks/auth';
-import auth from '../services/auth';
+import React, { useEffect } from "react";
+import Navbar from "../components/navbar";
+import Cards from "../components/cards";
+import Players from "../components/players";
+import MyCards from "../components/my-cards";
+import { makeStyles, Container } from "@material-ui/core";
+import { useAuthState } from "react-firebase-hooks/auth";
+import auth from "../services/auth";
+import { addMesa } from "../services/dataaccess";
 
 const useStyles = makeStyles({
-    base: {
-        display: 'flex',
-        flexGrow: 1
-    },
-    title: {
-        flexGrow: 1
-    },
+  base: {
+    display: "flex",
+    flexGrow: 1,
+  },
+  title: {
+    flexGrow: 1,
+  },
 });
 
 const Home = () => {
-    const classes = useStyles();
-    const { _, user } = useAuthState(auth);
-    return  <React.Fragment>
-                <Navbar />
-                {(!!auth.currentUser) && 
-                    <React.Fragment>
-                        <Container className={classes.base}>
-                            <MyCards/>
-                            <Players/>
-                        </Container> 
-                        <Cards/>
-                    </React.Fragment>
-                }
-            </React.Fragment>
-}
+  useEffect(() => {
+    addMesa();
+  }, []);
 
-export default Home
+  const classes = useStyles();
+  const { _, user } = useAuthState(auth);
+  return (
+    <React.Fragment>
+      <Navbar />
+      {!!auth.currentUser && (
+        <React.Fragment>
+          <Container className={classes.base}>
+            <MyCards />
+            <Players />
+          </Container>
+          <Cards />
+        </React.Fragment>
+      )}
+    </React.Fragment>
+  );
+};
+
+export default Home;

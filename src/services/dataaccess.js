@@ -2,6 +2,7 @@ import firebase from "firebase/app";
 import "firebase/firestore";
 import "firebase/auth";
 import "firebase/storage";
+import _ from "lodash";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDyIBD-exzBq8LYTDtjhvIZsI-v_zBxUdQ",
@@ -14,6 +15,9 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
+
+export const authClass = firebase.auth; 
+export const auth = firebase.auth();
 
 const naipes = ["♠️", "♣️", "♥️", "♦️"];
 const values = [
@@ -39,6 +43,7 @@ const iniciaJogo = () => {
     values.map((v) => jogo.baralho.push({ naipe: n, value: v, used: false }))
   );
   db.collection("jogo").doc("baralho").set(jogo).then();
+  db.collection("jogo").doc("players").set({ players: [] }).then();
 };
 
 const retornaCarta = async () => {
@@ -66,12 +71,69 @@ const retornaCarta = async () => {
         .doc("baralho")
         .set({ baralho: baralho }, { merge: true })
         .then();
-
-      console.log("------------------------------------");
-      console.log(cartaEscolhida);
-      console.log("------------------------------------");
       return cartaEscolhida;
     });
 };
 
-export { iniciaJogo, retornaCarta };
+const addMesa = async () => {
+  const carta = retornaCarta();
+  db.collection("jogo")
+    .doc("mesa")
+    .get()
+    .then((retorno) => {
+      let cartas = retorno.data().cartas;
+      cartas.push(carta);
+      db.collection("jogo")
+        .doc("mesa")
+        .set({ cartas: cartas }, { merge: true })
+        .then();
+    });
+};
+
+const listMesa = async () => {
+  return await db.collection("jogo")
+    .doc("mesa")
+    .get()
+    .then((retorno) => retorno.data().cartas);
+};
+
+const addPlayer = (UID, name, urlPhoto) => {
+  db.collection("jogo")
+    .doc("players")
+    .get()
+    .then((retorno) => {
+      let players = retorno.data().players;
+      const existePlayer = players.filter((p) => p.UID === UID);
+      if (existePlayer.length === 0) {
+        players.push({ UID, name, urlPhoto });
+        db.collection("jogo")
+          .doc("players")
+          .set({ players: players }, { merge: true })
+          .then();
+      }
+    });
+};
+
+const delPlayer = (UID) => {
+  db.collection("jogo")
+    .doc("players")
+    .get()
+    .then((retorno) => {
+      let players = retorno.data().players;
+      _.remove(players, (p) => p.UID === UID);
+      db.collection("jogo")
+        .doc("players")
+        .set({ players: players }, { merge: true })
+        .then();
+    });
+};
+
+const listPlayer = async () => {
+  return await db.collection("jogo")
+    .doc("players")
+    .get()
+    .then((retorno) => retorno.data().players);
+};
+
+
+export { authClass, auth, iniciaJogo, retornaCarta, addMesa, listMesa, addPlayer, delPlayer, listPlayer };
