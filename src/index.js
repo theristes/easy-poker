@@ -4,7 +4,6 @@ import { ThemeProvider } from '@material-ui/styles';
 import { responsiveFontSizes, colors, createMuiTheme } from '@material-ui/core';
 import  Home from './views/home';
 
-
 const theme = responsiveFontSizes(createMuiTheme({
     palette: {
       primary: {
