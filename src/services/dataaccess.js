@@ -150,6 +150,16 @@ const delPlayer = (UID) => {
     });
 };
 
+const getPlayer = (UID) => {
+  return db.collection("jogo")
+    .doc("players")
+    .get()
+    .then((retorno) => {
+      let players = retorno.data().players;
+      return players.filter((p) => p.UID === UID)[0];
+    });
+};
+
 const getCardsPlayer = (UID) => {
   return db
     .collection("jogo")
@@ -194,6 +204,7 @@ export {
   retornaCarta,
   listMesa,
   addPlayer,
+  getPlayer,
   delPlayer,
   getCardsPlayer,
   listPlayer,
