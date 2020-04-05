@@ -45,7 +45,7 @@ const iniciaJogo = () => {
   db.collection("jogo").doc("baralho").set(jogo).then();
   db.collection("jogo")
     .doc("mesa")
-    .set({ cartas: [], jogoIniciado: false })
+    .set({ cartas: [], jogoIniciado: false, log: [] })
     .then();
   db.collection("jogo")
     .doc("players")
@@ -74,10 +74,11 @@ const iniciaPartida = () => {
     .doc("mesa")
     .set({ jogoIniciado: true }, { merge: true })
     .then();
+  nextPlayer();
 };
 
 const isPartidaIniciada = () => {
-  db.collection("jogo")
+  return db.collection("jogo")
     .doc("mesa")
     .get()
     .then((retorno) => {
