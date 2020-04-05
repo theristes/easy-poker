@@ -21,7 +21,7 @@ const auth = firebase.auth();
 
 const naipes = ["♠️", "♣️", "♥️", "♦️"];
 const values = [
-  "1",
+  "A",
   "2",
   "3",
   "4",
