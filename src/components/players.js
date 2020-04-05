@@ -3,6 +3,7 @@ import { makeStyles, Container, Card, Typography } from '@material-ui/core';
 
 const useStyles = makeStyles({
     cards : {
+        backgroundColor: '#EFECCC',
         margin: '10px 2px',
         padding: '10px 10px',
         width: '50%',

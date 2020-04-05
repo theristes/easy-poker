@@ -4,6 +4,7 @@ import DeckCard from './deck-card';
 
 const useStyles = makeStyles({
     cards: {
+        backgroundColor: '#EFECCC',
         margin: '10px 2px',
         padding: '10px 10px',
         width: '50%',
@@ -17,14 +18,15 @@ const useStyles = makeStyles({
         flexWrap: 'nowrap',
         justifyContent: 'space-between',
         alignItems: 'center',
-        alignContent: 'stretch'
     },
 
     select : {
-        width: '110px'
+    },
+
+    myCards :  {
+        display: 'flex'
     }
 
-     
 
 
 
@@ -56,9 +58,9 @@ const MyCards = () => {
             </Select>
             <Button color="primary" variant="contained">Apostar</Button>
             <Button color="secondary" variant="contained">Dobrar</Button>
-            <Button color="danger" variant="contained">Desistir</Button>
+            <Button color="secondary" variant="contained">Desistir</Button>
         </Container>
-        <Container style={{ display: 'flex' }}>
+        <Container className={classes.myCards}>
             <DeckCard />
             <DeckCard />
         </Container>
