@@ -73,7 +73,6 @@ const Navbar = () => {
                 </Typography>
             </div>
 
-
             {!auth.currentUser && !jogoIniciado &&
                 <Button color="primary" variant="contained" onClick={handleEnter} > Entrar
                     </Button>
