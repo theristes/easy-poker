@@ -43,7 +43,10 @@ const iniciaJogo = () => {
     values.map((v) => jogo.baralho.push({ naipe: n, value: v, used: false }))
   );
   db.collection("jogo").doc("baralho").set(jogo).then();
-  db.collection("jogo").doc("mesa").set({ cartas: [] }).then();
+  db.collection("jogo")
+    .doc("mesa")
+    .set({ cartas: [], jogoIniciado: false })
+    .then();
   db.collection("jogo")
     .doc("players")
     .get()
@@ -62,6 +65,22 @@ const iniciaJogo = () => {
         .doc("players")
         .set({ players: players }, { merge: true })
         .then();
+    });
+};
+
+const iniciaPartida = () => {
+  db.collection("jogo")
+    .doc("mesa")
+    .set({ jogoIniciado: true }, { merge: true })
+    .then();
+};
+
+const isPartidaIniciada = () => {
+  db.collection("jogo")
+    .doc("mesa")
+    .get()
+    .then((retorno) => {
+      return retorno.data().jogoIniciado;
     });
 };
 
@@ -153,9 +172,10 @@ const delPlayer = (UID, cb) => {
 };
 
 const getPlayer = (UID, cb) => {
-  return db.collection("jogo")
+  return db
+    .collection("jogo")
     .doc("players")
-    .onSnapshot({includeMetadataChanges: true}, (retorno) => {
+    .onSnapshot({ includeMetadataChanges: true }, (retorno) => {
       let players = retorno.data().players;
       cb(players.filter((p) => p.UID === UID)[0]);
     });
@@ -201,6 +221,8 @@ export {
   authClass,
   auth,
   iniciaJogo,
+  iniciaPartida,
+  isPartidaIniciada,
   addMesa,
   retornaCarta,
   listMesa,
