@@ -74,7 +74,7 @@ const Navbar = () => {
             </div>
 
 
-            {!auth.currentUser && (!jogoIniciado) &&
+            {!auth.currentUser && !jogoIniciado &&
                 <Button color="primary" variant="contained" onClick={handleEnter} > Entrar
                     </Button>
             }
