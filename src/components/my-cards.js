@@ -1,28 +1,67 @@
 import React from 'react';
-import { makeStyles, Card, Button, Typography } from '@material-ui/core';
+import { makeStyles, Card, Button, Typography, Container, MenuItem, Select } from '@material-ui/core';
 import DeckCard from './deck-card';
 
 const useStyles = makeStyles({
-    cards : {
+    cards: {
         margin: '10px 2px',
         padding: '10px 10px',
         width: '50%',
         height: 300,
+    },
+
+    buttons: {
+        width: '70%',
+        display: 'flex',
+        flexDirection: 'row',
+        flexWrap: 'nowrap',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        alignContent: 'stretch'
+    },
+
+    select : {
+        width: '110px'
     }
-    
+
+     
+
+
+
 })
 
 const MyCards = () => {
-const classes = useStyles();
-return <Card className={classes.cards} >
+    const classes = useStyles();
+    const [aposta, setAposta] = React.useState(10);
+
+    const handleChange = (event) => {
+       setAposta(event.target.value);
+    };
+
+    return <Card className={classes.cards} >
         <Typography variant="h6">Minhas Cartas</Typography>
-        <Button color="primary" variant="contained">Apostar</Button>
-        <Button color="secondary"  variant="contained">Dobrar</Button>
-        <Button color="danger"  variant="contained">Sair</Button>
-        <div style={{display: 'flex'}}>
-            <DeckCard/>
-            <DeckCard/>
-        </div>
+
+        <Container className={classes.buttons}>
+            <Select
+                className={classes.select}
+                labelId="label-select-apostas"
+                id="select-apostas"
+                value={aposta}
+                onChange={handleChange}>
+                <MenuItem value={10}>10</MenuItem>
+                <MenuItem value={50}>50</MenuItem>
+                <MenuItem value={100}>100</MenuItem>
+                <MenuItem value={300}>300</MenuItem>
+                <MenuItem value={0}>All in</MenuItem>
+            </Select>
+            <Button color="primary" variant="contained">Apostar</Button>
+            <Button color="secondary" variant="contained">Dobrar</Button>
+            <Button color="danger" variant="contained">Desistir</Button>
+        </Container>
+        <Container style={{ display: 'flex' }}>
+            <DeckCard />
+            <DeckCard />
+        </Container>
     </Card>
 }
 export default MyCards;
