@@ -19,7 +19,7 @@ const useStyles = makeStyles({
 
 const Home = () => {
   useEffect(() => {
-    // addMesa();
+    addMesa();
   }, []);
 
   const classes = useStyles();
