@@ -49,12 +49,14 @@ const iniciaJogo = () => {
     .get()
     .then(async (retorno) => {
       let players = retorno.data().players;
-      players = players.map(async (player) => {
+      const promises = players.map(async (player) => {
         player.cartas = [];
         player.cartas.push(await retornaCarta());
         player.cartas.push(await retornaCarta());
         return player;
       });
+
+      players = await Promise.all(promises);
 
       db.collection("jogo")
         .doc("players")
