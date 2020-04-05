@@ -103,7 +103,7 @@ const addPlayer = (UID, name, urlPhoto) => {
   db.collection("jogo")
     .doc("players")
     .get()
-    .then((retorno) => {
+    .then(async (retorno) => {
       let players = retorno.data().players;
       const existePlayer = players.filter((p) => p.UID === UID);
       if (existePlayer.length === 0) {
