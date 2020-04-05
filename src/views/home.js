@@ -4,9 +4,8 @@ import Cards from "../components/cards";
 import Players from "../components/players";
 import MyCards from "../components/my-cards";
 import { makeStyles, Container } from "@material-ui/core";
+import { addMesa, auth } from '../services/dataaccess'
 import { useAuthState } from "react-firebase-hooks/auth";
-import auth from "../services/auth";
-import { addMesa } from "../services/dataaccess";
 
 const useStyles = makeStyles({
   base: {
@@ -20,7 +19,7 @@ const useStyles = makeStyles({
 
 const Home = () => {
   useEffect(() => {
-    addMesa();
+    // addMesa();
   }, []);
 
   const classes = useStyles();

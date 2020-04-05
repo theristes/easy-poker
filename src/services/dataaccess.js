@@ -16,8 +16,8 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 
-export const authClass = firebase.auth; 
-export const auth = firebase.auth();
+const authClass = firebase.auth; 
+const auth = firebase.auth();
 
 const naipes = ["♠️", "♣️", "♥️", "♦️"];
 const values = [
@@ -136,4 +136,4 @@ const listPlayer = async () => {
 };
 
 
-export { authClass, auth, iniciaJogo, retornaCarta, addMesa, listMesa, addPlayer, delPlayer, listPlayer };
+export { authClass, auth, iniciaJogo, addMesa, retornaCarta, listMesa, addPlayer, delPlayer, listPlayer };

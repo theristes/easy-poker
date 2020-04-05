@@ -1,16 +1,14 @@
 import React from 'react';
 import { AppBar, Toolbar, Typography, makeStyles, Button, Avatar } from '@material-ui/core';
 import { useAuthState } from 'react-firebase-hooks/auth';
-import auth, { authClass } from '../services/auth';
-
-
+import { iniciaJogo, auth, authClass } from '../services/dataaccess'
 const useStyles = makeStyles({
 
     title: {
         flexGrow: 1
     },
 
-    avatar: { 
+    setMargin: { 
         marginRight: 20
     }
 
@@ -33,7 +31,7 @@ const Navbar = () => {
         auth.signOut().then(() => auth.updateCurrentUser(null));
 
     const handleNewGame = () => {
-
+        iniciaJogo();
     };
     
     return <AppBar position="static" className={classes.flexGrow}>
@@ -45,17 +43,16 @@ const Navbar = () => {
                     <Button  color="primary" variant="contained"  onClick={handleEnter} > Entrar 
                     </Button>}
 
-
                     {!!auth.currentUser && 
-                    <Button  color="primary"  variant="contained"  onClick={handleNewGame} > Iniciar Novo Jogo 
+                    <Button  color="primary"  variant="contained" className={classes.setMargin}  onClick={handleNewGame} > Iniciar Novo Jogo 
                     </Button>}
 
                     {!!auth.currentUser &&
-                    <Avatar src={auth.currentUser.photoURL} className={classes.avatar}>
+                    <Avatar src={auth.currentUser.photoURL} className={classes.setMargin}>
                     </Avatar>}
 
                     {!!auth.currentUser &&
-                    <Typography variant="body2" className={classes.avatar}>
+                    <Typography variant="body2" className={classes.setMargin}>
                         Seja bem vindo, { auth.currentUser.displayName }
                     </Typography>}
 
