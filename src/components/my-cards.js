@@ -1,5 +1,6 @@
 import React from 'react';
 import { makeStyles, Card, Button, Typography, Container, MenuItem, Select } from '@material-ui/core';
+import { getCardsPlayer, auth } from '../services/dataaccess';
 import DeckCard from './deck-card';
 
 const useStyles = makeStyles({
@@ -35,6 +36,17 @@ const useStyles = makeStyles({
 const MyCards = () => {
     const classes = useStyles();
     const [aposta, setAposta] = React.useState(10);
+    const [cartas, setCartas] = React.useState([]);
+
+    React.useEffect(() => {
+        const getCartas = () => {
+            getCardsPlayer(auth.currentUser.uid).then(v => {
+                console.log(v?.cartas);
+                setCartas((v?.cartas));
+            })
+        };
+        getCartas();
+    },[auth.currentUser.uid])
 
     const handleChange = (event) => {
        setAposta(event.target.value);
@@ -61,8 +73,10 @@ const MyCards = () => {
             <Button color="secondary" variant="contained">Desistir</Button>
         </Container>
         <Container className={classes.myCards}>
-            <DeckCard />
-            <DeckCard />
+            {cartas.map( (carta, i) => 
+                <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} />
+            ) }
+            
         </Container>
     </Card>
 }

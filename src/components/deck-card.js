@@ -19,18 +19,10 @@ const useStyles = makeStyles({
 
 })
 
-const naipes = ['♠️', '♣️', '♥️', '♦️'];
-const values = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'K', 'Q'];
 
-
-
-
-const DeckCard = props => {
+const DeckCard = ({naipe, value}) => {
     const classes = useStyles();
-    const [cardValue, setCardValue] = React.useState({
-        naipe: naipes[Math.floor(Math.random() * naipes.length)]
-        , value: values[Math.floor(Math.random() * values.length)]
-    })
+    const [cardValue, setCardValue] = React.useState({ naipe, value})
     return <Card className={classes.deckCard} >
         <CardContent>
             <Typography variant="h6" style={{ color: cardValue.naipe == '♥️' || cardValue.naipe == '♦️' ? '#EE111C' : '#000000' }}>
