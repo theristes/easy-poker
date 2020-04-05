@@ -107,7 +107,11 @@ const addPlayer = (UID, name, urlPhoto) => {
       let players = retorno.data().players;
       const existePlayer = players.filter((p) => p.UID === UID);
       if (existePlayer.length === 0) {
-        players.push({ UID, name, urlPhoto, cartas: [] });
+        let cartas = [];
+        cartas.push(await retornaCarta());
+        cartas.push(await retornaCarta());
+        
+        players.push({ UID, name, urlPhoto, cartas });
         db.collection("jogo")
           .doc("players")
           .set({ players: players }, { merge: true })
