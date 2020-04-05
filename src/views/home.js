@@ -3,6 +3,7 @@ import Navbar from "../components/navbar";
 import Cards from "../components/cards";
 import Players from "../components/players";
 import MyCards from "../components/my-cards";
+import Actions from '../components/actions';
 import { makeStyles, Container } from "@material-ui/core";
 import { addMesa, auth } from '../services/dataaccess'
 import { useAuthState } from "react-firebase-hooks/auth";
@@ -18,10 +19,6 @@ const useStyles = makeStyles({
 });
 
 const Home = () => {
-  useEffect(() => {
-    // addMesa();
-  }, []);
-
   const classes = useStyles();
   const { _, user } = useAuthState(auth);
   return (
@@ -31,6 +28,7 @@ const Home = () => {
         <React.Fragment>
           <Container className={classes.base}>
             <MyCards />
+            <Actions/>
             <Players />
           </Container>
           <Cards />

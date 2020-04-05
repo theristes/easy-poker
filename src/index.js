@@ -6,8 +6,12 @@ import  Home from './views/home';
 
 const theme = responsiveFontSizes(createMuiTheme({
     palette: {
+      
+      background: {
+        paper:'#FFFFFF',
+      },
       primary: {
-        main: '#e2c248',
+        main: '#F4C53E',
         secondary: colors.grey[500],
         error: colors.red,
         contrastThreshold: 3,

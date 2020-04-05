@@ -138,7 +138,7 @@ const addPlayer = (UID, name, urlPhoto) => {
     });
 };
 
-const delPlayer = (UID) => {
+const delPlayer = (UID, cb) => {
   db.collection("jogo")
     .doc("players")
     .get()
@@ -148,17 +148,16 @@ const delPlayer = (UID) => {
       db.collection("jogo")
         .doc("players")
         .set({ players: players }, { merge: true })
-        .then();
+        .then(() => cb(players));
     });
 };
 
-const getPlayer = (UID) => {
+const getPlayer = (UID, cb) => {
   return db.collection("jogo")
     .doc("players")
-    .get()
-    .then((retorno) => {
+    .onSnapshot({includeMetadataChanges: true}, (retorno) => {
       let players = retorno.data().players;
-      return players.filter((p) => p.UID === UID)[0];
+      cb(players.filter((p) => p.UID === UID)[0]);
     });
 };
 

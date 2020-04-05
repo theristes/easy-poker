@@ -6,33 +6,79 @@ const useStyles = makeStyles({
         width: 100,
         height: 200,
         margin: '20px 20px',
+
     },
 
     NaipeValue: {
         width: '100%',
         margin: 'auto'
     },
+
+    cardLineHeader : {
+        display: 'flex',
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'space-between',
+        alignItems: 'baseline',
+        alignContent: 'flex-start',
+    },
+
+    cardLineCenter : {
+        display: 'flex',
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        alignItems: 'center',
+        alignContent: 'center',  
+    },
+    cardLineFooter : {
+        display: 'flex',
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'space-between',
+        alignItems: 'baseline',
+        alignContent: 'flex-end',
+    },
+
     footerValue: {
         float: 'right',
         marginRight: 10
+    },
+    redCard : {
+        color: '#EE111C'
+    }, 
+    blackCard : {
+        color : '#000000'
     }
-
 })
 
 
-const DeckCard = ({naipe, value}) => {
-    const classes = useStyles();
-    const [cardValue, setCardValue] = React.useState({ naipe, value})
-    return <Card className={classes.deckCard} >
-        <CardContent>
-            <Typography variant="h6" style={{ color: cardValue.naipe == '♥️' || cardValue.naipe == '♦️' ? '#EE111C' : '#000000' }}>
-                {cardValue.value}
-            </Typography>
+const getCardClassName = classes => naipe => naipe == '♥️' || naipe == '♦️' ? classes.redCard :classes.blackCard;
 
-            <Typography variant="h1" style={{ color: cardValue.naipe == '♥️' || cardValue.naipe == '♦️' ? '#EE111C' : '#000000' }} className={classes.NaipeValue} > {cardValue.naipe} </Typography>
-            <Typography variant="h6" style={{ color: cardValue.naipe == '♥️' || cardValue.naipe == '♦️' ? '#EE111C' : '#000000' }} className={classes.footerValue}>
-                {cardValue.value}
-            </Typography>
+const DeckCard = ({naipe, value, onClick}) => {
+    const classes = useStyles();
+    const getCardClass = getCardClassName(classes);
+    return <Card elevation={10} className={classes.deckCard} onClick={onClick} >
+        <CardContent>
+            <div className={classes.cardLineHeader}>
+                <Typography variant="h6" className={getCardClass(naipe)}>
+                    {value}
+                </Typography>
+                <Typography variant="h6" className={getCardClass(naipe)}>
+                    {value}
+                </Typography>
+            </div>
+            <div className={classes.cardLineCenter}>
+                <Typography variant="h1" className={getCardClass(naipe)}> {naipe}  </Typography>
+            </div>
+            <div className={classes.cardLineFooter}>
+                <Typography variant="h6" className={getCardClass(naipe)}>
+                    {value}
+                </Typography>
+                <Typography variant="h6" className={getCardClass(naipe)}>
+                    {value}
+                </Typography>
+            </div>
         </CardContent>
     </Card>
 }

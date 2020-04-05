@@ -1,5 +1,5 @@
 import React from 'react';
-import { makeStyles, Container, Card, Typography, Button } from '@material-ui/core';
+import { makeStyles, Container, Divider, Typography,  } from '@material-ui/core';
 import DeckCard from './deck-card';
 import { listMesa, addMesa } from '../services/dataaccess';
 
@@ -29,13 +29,31 @@ const useStyles = makeStyles({
         alignItems: 'center',
     },
 
+    base: {
+        margin: '10px 2px',
+        padding: '10px 10px',
+        width: '100%',
+    },
+
+    myCards: {
+        display: 'flex'
+
+    },
+
+    title: {
+        color: '#FFFFFF'
+    },
+
+    divider: {
+        backgroundColor: '#FFFFFF',
+        flexGrow: 1
+    }
 
 })
 
 const Cards = () => {
     const classes = useStyles();
     const [cartas, setCartas] = React.useState([]);
-    const [refresh, setRefresh] = React.useState(false);
 
     React.useEffect( () => {
         const syncCards = async() => {
@@ -49,16 +67,15 @@ const Cards = () => {
         addMesa(setCartas);
     }
 
-    return <Card className={classes.base} >
-        <Typography variant="h6"> Cartas da Mesa</Typography>
-        <Container className={classes.buttons}>
-        { cartas?.length < 5 && <Button color="primary" variant="contained" onClick={handleNovaCarta}>Nova Carta</Button> }
-        </Container>
-        <Container className={classes.cards}>
-            {cartas?.map && cartas.map( (carta, i) => 
-                <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} />
-            ) }
-        </Container>
-    </Card>
+  return <div className={classes.base}>
+            <Container className={classes.myCards}>
+                {cartas?.map && cartas.map((carta, i) =>
+                    <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} />
+                )}
+                { cartas.length < 5 && <DeckCard  naipe="➕" value="-" onClick={handleNovaCarta}  />}
+            </Container>
+            <Typography variant="h6" className={classes.title}>Cartas do Dealer</Typography>
+            <Divider className={classes.divider} />
+        </div>
 }
 export default Cards;

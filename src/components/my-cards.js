@@ -1,83 +1,50 @@
 import React from 'react';
-import { makeStyles, Card, Button, Typography, Container, MenuItem, Select } from '@material-ui/core';
+import { makeStyles, Card, Button, Typography, Container, MenuItem, Select, Divider } from '@material-ui/core';
 import { getPlayer, auth } from '../services/dataaccess';
 import DeckCard from './deck-card';
 
 const useStyles = makeStyles({
-    cards: {
-        backgroundColor: '#EFECCC',
+    base: {
         margin: '10px 2px',
         padding: '10px 10px',
-        width: '50%',
-        height: 300,
+        width: '100%',
     },
 
-    buttons: {
-        width: '70%',
-        display: 'flex',
-        flexDirection: 'row',
-        flexWrap: 'nowrap',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-    },
-
-    select : {
-    },
-
-    myCards :  {
+    myCards: {
         display: 'flex'
+
+    },
+
+    title: {
+        color: '#FFFFFF'
+    },
+
+    divider: {
+        backgroundColor: '#FFFFFF',
+        flexGrow: 1
     }
-
-
-
 
 })
 
 const MyCards = () => {
     const classes = useStyles();
-    const [aposta, setAposta] = React.useState(10);
     const [cartas, setCartas] = React.useState([]);
 
-    React.useEffect( () => {
-        const syncCards = async() => {
-                const values = await getPlayer(auth.currentUser.uid);
-            setCartas(values?.cartas);
+    React.useEffect(() => {
+        const syncCards = async () => {
+            getPlayer(auth.currentUser.uid, values => setCartas(values?.cartas));
         }
         syncCards();
-    },[auth.currentUser.uid]);
+    }, [auth.currentUser.uid]);
 
-    const handleChange = (event) => {
-       setAposta(event.target.value);
-    };
-
-    return <Card className={classes.cards} >
-        <Typography variant="h6">Minhas Cartas</Typography>
-
-        <Container className={classes.buttons}>
-
-
-            <Select
-                className={classes.select}
-                labelId="label-select-apostas"
-                id="select-apostas"
-                value={aposta}
-                onChange={handleChange}>
-                <MenuItem value={10}>10</MenuItem>
-                <MenuItem value={50}>50</MenuItem>
-                <MenuItem value={100}>100</MenuItem>
-                <MenuItem value={300}>300</MenuItem>
-                <MenuItem value={0}>All in</MenuItem>
-            </Select>
-            <Button color="primary" variant="contained">Apostar</Button>
-            <Button color="secondary" variant="contained">Dobrar</Button>
-            <Button color="secondary" variant="contained">Desistir</Button>
-        </Container>
+    return <div className={classes.base}>
         <Container className={classes.myCards}>
-            {cartas?.map && cartas.map( (carta, i) => 
+            {cartas?.map && cartas.map((carta, i) =>
                 <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} />
-            ) }
-            
+            )}
         </Container>
-    </Card>
+        <Typography variant="h6" className={classes.title}>Minhas Cartas</Typography>
+        <Divider className={classes.divider} />
+    </div>
 }
 export default MyCards;

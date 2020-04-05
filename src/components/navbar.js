@@ -1,15 +1,38 @@
 import React from 'react';
-import { AppBar, Toolbar, Typography, makeStyles, Button, Avatar } from '@material-ui/core';
+import { AppBar, Toolbar, Typography, makeStyles, Button } from '@material-ui/core';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { iniciaJogo, auth, authClass, addPlayer } from '../services/dataaccess'
+import { VideogameAsset } from '@material-ui/icons'
+import IconTic from '../assets/TIC/iOS/icon_40.png';
+import UserInfo from './user-info';
 const useStyles = makeStyles({
 
-    title: {
-        flexGrow: 1
+    icon: {
+        marginRight: 2,
     },
 
-    setMargin: { 
+    titles: {
+        flexGrow: 1,
+        display: 'flex',
+        flexDirection: 'row',
+        alignItems: 'center',
+        alignContent: 'center',
+    },
+    title: {
+        marginLeft: 10,
+        fontSize: 20,
+        marginRight: 10,
+    },
+
+    subtitle: {
+        fontSize: 15,
+    },
+
+    setMargin: {
         marginRight: 20
+    },
+    iconGame : {
+        fontSize: 40
     }
 
 })
@@ -21,47 +44,57 @@ const Navbar = () => {
         const GoogleProvider = new authClass.GoogleAuthProvider();
         auth.setPersistence(authClass.Auth.Persistence.LOCAL).then(() => {
             auth.signInWithPopup(GoogleProvider).then(value => {
-                addPlayer(value.user.uid, value.user.displayName, value.user.photoURL );
+                addPlayer(value.user.uid, value.user.displayName, value.user.photoURL);
                 auth.updateCurrentUser(value.user);
             }).catch(err => {
                 alert('Ocorreu um errro, ao entrar');
             })
         })
     }
-    const handleExit = () => 
+    const handleExit = () =>
         auth.signOut().then(() => auth.updateCurrentUser(null));
 
     const handleNewGame = () => {
         iniciaJogo();
     };
-    
+
+    const ticDescription = <span classname={classes.subtitle}> </span>;
+
     return <AppBar position="static" className={classes.flexGrow}>
-                <Toolbar variant="regular">
-                    <Typography variant="h6" className={classes.title}>
-                        Easy Poker - O Poker da TIC
+        <Toolbar variant="regular">
+            <img src={IconTic} />
+            <div className={classes.titles}>
+                <Typography variant="h6" className={classes.title}>
+                    Easy Poker
                     </Typography>
-                    {!auth.currentUser && 
-                    <Button  color="primary" variant="contained"  onClick={handleEnter} > Entrar 
-                    </Button>}
+                <Typography variant="h6" className={classes.subtitle}>
+                    (O Poker da TIC)
+                    </Typography>
+            </div>
 
-                    {!!auth.currentUser && 
-                    <Button  color="primary"  variant="contained" className={classes.setMargin}  onClick={handleNewGame} > Iniciar Novo Jogo 
-                    </Button>}
 
-                    {!!auth.currentUser &&
-                    <Avatar src={auth.currentUser.photoURL} className={classes.setMargin}>
-                    </Avatar>}
+            {!auth.currentUser &&
+                <Button color="primary" variant="contained" onClick={handleEnter} > Entrar
+                    </Button>
+            }
 
-                    {!!auth.currentUser &&
-                    <Typography variant="body2" className={classes.setMargin}>
-                        Seja bem vindo, { auth.currentUser.displayName }
-                    </Typography>}
+            {!!auth.currentUser &&
 
-                    {!!auth.currentUser && 
-                    <Button  color="primary"  variant="contained"  onClick={handleExit} > Sair 
-                    </Button>}
-                </Toolbar>
-            </AppBar>
+                <Button
+                    variant="contained"
+                    color="primary"
+                    onClick={handleNewGame}
+                    className={classes.setMargin}
+                    startIcon={<VideogameAsset className={classes.iconGame} />}>
+                    Novo Jogo
+                </Button>
+            }
+
+            {!!auth.currentUser &&
+                <UserInfo user={auth.currentUser} onExit={handleExit} />
+            }
+        </Toolbar>
+    </AppBar>
 }
 
 export default Navbar;
