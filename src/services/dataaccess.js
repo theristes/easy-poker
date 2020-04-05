@@ -74,6 +74,7 @@ const iniciaPartida = () => {
     .doc("mesa")
     .set({ jogoIniciado: true }, { merge: true })
     .then();
+  nextPlayer();
 };
 
 const isPartidaIniciada = () => {
