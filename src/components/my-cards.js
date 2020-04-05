@@ -1,6 +1,6 @@
 import React from 'react';
 import { makeStyles, Card, Button, Typography, Container, MenuItem, Select } from '@material-ui/core';
-import { getCardsPlayer, auth } from '../services/dataaccess';
+import { getPlayer, auth } from '../services/dataaccess';
 import DeckCard from './deck-card';
 
 const useStyles = makeStyles({
@@ -38,15 +38,10 @@ const MyCards = () => {
     const [aposta, setAposta] = React.useState(10);
     const [cartas, setCartas] = React.useState([]);
 
-    React.useEffect(() => {
-        const getCartas = () => {
-            getCardsPlayer(auth.currentUser.uid).then(v => {
-                console.log(v?.cartas);
-                setCartas((v?.cartas));
-            })
-        };
-        getCartas();
-    },[auth.currentUser.uid])
+    const handleCartas  = async() => {
+        const values = await getPlayer(auth.currentUser.uid);
+        setCartas(values?.cartas);
+    }
 
     const handleChange = (event) => {
        setAposta(event.target.value);
@@ -56,6 +51,9 @@ const MyCards = () => {
         <Typography variant="h6">Minhas Cartas</Typography>
 
         <Container className={classes.buttons}>
+
+            <Button color="primary" variant="contained" onClick={handleCartas} >Virar cartas</Button>
+
             <Select
                 className={classes.select}
                 labelId="label-select-apostas"
@@ -73,7 +71,7 @@ const MyCards = () => {
             <Button color="secondary" variant="contained">Desistir</Button>
         </Container>
         <Container className={classes.myCards}>
-            {cartas.map( (carta, i) => 
+            {cartas?.map && cartas.map( (carta, i) => 
                 <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} />
             ) }
             
