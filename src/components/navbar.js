@@ -1,7 +1,7 @@
 import React from 'react';
 import { AppBar, Toolbar, Typography, makeStyles, Button, Avatar } from '@material-ui/core';
 import { useAuthState } from 'react-firebase-hooks/auth';
-import { iniciaJogo, auth, authClass } from '../services/dataaccess'
+import { iniciaJogo, auth, authClass, addPlayer } from '../services/dataaccess'
 const useStyles = makeStyles({
 
     title: {
@@ -21,6 +21,7 @@ const Navbar = () => {
         const GoogleProvider = new authClass.GoogleAuthProvider();
         auth.setPersistence(authClass.Auth.Persistence.LOCAL).then(() => {
             auth.signInWithPopup(GoogleProvider).then(value => {
+                addPlayer(value.user.uid, value.user.displayName, value.user.photoURL );
                 auth.updateCurrentUser(value.user);
             }).catch(err => {
                 alert('Ocorreu um errro, ao entrar');
