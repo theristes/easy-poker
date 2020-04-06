@@ -131,12 +131,11 @@ const addMesa = async (cb) => {
     });
 };
 
-const listMesa = () => {
+const listMesa = (cb) => {
   return db
     .collection("jogo")
     .doc("mesa")
-    .get()
-    .then((retorno) => retorno.data().cartas);
+    .onSnapshot({ includeMetadataChanges: true }, (retorno) => cb(retorno.data().cartas));
 };
 
 const addPlayer = (UID, name, urlPhoto) => {
