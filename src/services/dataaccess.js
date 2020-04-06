@@ -78,7 +78,8 @@ const iniciaPartida = () => {
 };
 
 const isPartidaIniciada = () => {
-  return db.collection("jogo")
+  return db
+    .collection("jogo")
     .doc("mesa")
     .get()
     .then((retorno) => {
@@ -146,15 +147,18 @@ const addPlayer = (UID, name, urlPhoto) => {
       let players = retorno.data().players;
       const existePlayer = players.filter((p) => p.UID === UID);
       if (existePlayer.length === 0) {
-        let cartas = [];
-        cartas.push(await retornaCarta());
-        cartas.push(await retornaCarta());
+        const iniciada = await isPartidaIniciada();
+        if (!iniciada) {
+          let cartas = [];
+          cartas.push(await retornaCarta());
+          cartas.push(await retornaCarta());
 
-        players.push({ UID, name, urlPhoto, cartas });
-        db.collection("jogo")
-          .doc("players")
-          .set({ players: players }, { merge: true })
-          .then();
+          players.push({ UID, name, urlPhoto, cartas });
+          db.collection("jogo")
+            .doc("players")
+            .set({ players: players }, { merge: true })
+            .then();
+        }
       }
     });
 };
@@ -232,12 +236,11 @@ const getCardsPlayer = (UID) => {
     });
 };
 
-const listPlayer = async () => {
-  return await db
+const listPlayer = () => {
+  return db
     .collection("jogo")
     .doc("players")
-    .get()
-    .then((retorno) => retorno.data().players);
+    .onSnapshot({ includeMetadataChanges: true }, (retorno) => retorno.data().players);
 };
 
 export {
