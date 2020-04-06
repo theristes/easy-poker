@@ -47,7 +47,7 @@ const Navbar = () => {
         const GoogleProvider = new authClass.GoogleAuthProvider();
         auth.setPersistence(authClass.Auth.Persistence.LOCAL).then(() => {
             auth.signInWithPopup(GoogleProvider).then(value => {
-                addPlayer(value.user.uid, value.user.displayName, value.user.photoURL, false);
+                addPlayer(value.user.uid, value.user.displayName, value.user.photoURL);
                 auth.updateCurrentUser(value.user);
             }).catch(err => {
                 alert('Ocorreu um errro, ao entrar');
@@ -73,7 +73,7 @@ const Navbar = () => {
                 </Typography>
             </div>
 
-            {!auth.currentUser && !jogoIniciado &&
+            {!auth.currentUser && 
                 <Button color="primary" variant="contained" onClick={handleEnter} > Entrar
                     </Button>
             }
