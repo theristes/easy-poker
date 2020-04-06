@@ -236,11 +236,11 @@ const getCardsPlayer = (UID) => {
     });
 };
 
-const listPlayer = () => {
+const listPlayer = (cb) => {
   return db
     .collection("jogo")
     .doc("players")
-    .onSnapshot({ includeMetadataChanges: true }, (retorno) => retorno.data().players);
+    .onSnapshot({ includeMetadataChanges: true }, (retorno) => cb(retorno.data().players));
 };
 
 export {
