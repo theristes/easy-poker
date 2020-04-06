@@ -22,8 +22,16 @@ const useStyles = makeStyles(theme => ({
     },
     large : {
         width: 60,
-        height: 60
-        
+        height: 60  
+    },
+    valor: {
+        fontFamily: theme.typography.fontFamily,
+    },
+    users : {      
+        flexGrow: 1,
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
     }
 }))
 
@@ -46,12 +54,13 @@ const Players = () => {
         <Typography variant="h6">Players</Typography>
         <Container className={classes.buttons}>
         {players?.map && players.map((user, i) =>
-        <React.Fragment key={i} >
-            <Badge badgeContent="❌" onClick={deletePlayer(user.UID)} >
+        <div className={classes.users} key={i} >
+            <Badge badgeContent="❌" onClick={deletePlayer(user.UID)} style={{paddingRight: '5px'}} >
                 <Avatar className={classes.large} alt="Pic do Usuário" src={user.urlPhoto}>
                 </Avatar>
             </Badge>
-            </React.Fragment>
+            <span className={classes.valor} >{`${user.vrBolso}💰`}</span>
+            </div>
         )}
         </Container>
     </Card>
