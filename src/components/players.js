@@ -32,7 +32,8 @@ const Players = () => {
     const [players, setPlayers] = React.useState([]);
     React.useEffect( () => {
         const syncPlayers = async() => {
-            const values = await listPlayer();
+            // const values = await listPlayer();
+            listPlayer(values)
             setPlayers(values);
         }
         syncPlayers();
