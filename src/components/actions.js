@@ -71,7 +71,7 @@ const Actions = () => {
             <Button className={classes.button} onClick={handleNextPlayer} disabled={!player?.meuTurno} color="primary" variant="contained">Aumentar</Button>
             <Button className={classes.button} onClick={handleNextPlayer} disabled={!player?.meuTurno} color="secondary" variant="contained">Pagar</Button>
             <Button className={classes.button} onClick={handleNextPlayer} disabled={!player?.meuTurno} color="secondary" variant="contained">Desistir</Button>
-            <Typography className={classes.subtitle}  variant="subtitle">{`Total de fichas: 600 💰`}</Typography>
+            <Typography className={classes.subtitle}  variant="subtitle">{`Total fichas: ${player?.vrBolso} 💰`}</Typography>
         </Container>
     </Card>
 }
