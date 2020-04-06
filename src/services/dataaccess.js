@@ -220,12 +220,14 @@ const nextPlayer = () => {
 };
 
 const pagarPlayer = (UID) => {
+  debugger;
   db.collection("jogo")
     .doc("players")
     .get()
     .then((retorno) => {
       let players = retorno.data().players;
       const player = players.filter((p) => p.UID === UID)[0];
+      debugger;
       db.collection("jogo")
         .doc("mesa")
         .get()

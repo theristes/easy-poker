@@ -1,6 +1,6 @@
 import React from 'react';
 import { makeStyles, Typography, Container, Divider } from '@material-ui/core';
-import { getPlayer, auth } from '../services/dataaccess';
+import { getPlayer } from '../services/dataaccess';
 import DeckCard from './deck-card';
 
 const useStyles = makeStyles({
@@ -27,16 +27,16 @@ const useStyles = makeStyles({
 
 })
 
-const MyCards = () => {
+const MyCards = ({user}) => {
     const classes = useStyles();
     const [cartas, setCartas] = React.useState([]);
 
     React.useEffect(() => {
         const syncCards = async () => {
-            getPlayer(auth.currentUser.uid, values => setCartas(values?.cartas));
+            getPlayer(user.uid, values => setCartas(values?.cartas));
         }
         syncCards();
-    }, []);
+    }, [user.uid]);
 
     return <div className={classes.base}>
         <Container className={classes.myCards}>

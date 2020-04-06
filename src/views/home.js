@@ -1,28 +1,53 @@
-import React, { useEffect } from "react";
+import React from "react";
 import Navbar from "../components/navbar";
 import Cards from "../components/cards";
 import Players from "../components/players";
 import MyCards from "../components/my-cards";
 import Actions from '../components/actions';
-import { isPartidaIniciada, auth } from '../services/dataaccess'
+import { auth } from '../services/dataaccess'
 import { useAuthState } from "react-firebase-hooks/auth";
 import Logs from "../components/logs";
+import { makeStyles, Container } from '@material-ui/core'
 
+const useStyles = makeStyles(theme => ({
+    loading : {
+        display : 'flex',
+        flexDirection : 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        alignItems: 'center',
+        alignContent: 'center'
+    }
+}));
+ 
 
 const Home = () => {
-  const { _, user } = useAuthState(auth);
+  const classes = useStyles();
+  const  [user, loading, error] = useAuthState(auth);
   return (
     <React.Fragment>
-      <Navbar />
-      {!!auth.currentUser && (
+      <Navbar user={user} />
+      {!!user && (
         <React.Fragment>
-          <MyCards />
+          <MyCards user={user} />
           <Actions />
           <Players />
           <Logs />
           <Cards />
         </React.Fragment>
       )}
+      {!!loading && (
+        <Container className={classes.loading}>
+           'Carregando'
+        </Container>
+      )}
+
+    {!!error && (
+        <Container className={classes.loading}>
+          { error.message }
+        </Container>
+      )}
+
     </React.Fragment>
   );
 };

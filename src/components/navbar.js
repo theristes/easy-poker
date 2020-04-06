@@ -1,7 +1,6 @@
 import React from 'react';
 import { AppBar, Toolbar, Typography, makeStyles, Button } from '@material-ui/core';
-import { useAuthState } from 'react-firebase-hooks/auth';
-import { iniciaJogo, auth, authClass, addPlayer, isPartidaIniciada } from '../services/dataaccess'
+import { iniciaJogo, auth, authClass, addPlayer } from '../services/dataaccess'
 import { VideogameAsset } from '@material-ui/icons'
 import IconTic from '../assets/TIC/iOS/icon_40.png';
 import UserInfo from './user-info';
@@ -37,12 +36,8 @@ const useStyles = makeStyles({
 
 })
 
-const Navbar = () => {
+const Navbar = ({user}) => {
     const classes = useStyles();
-    const { _, user } = useAuthState(auth);
-    const [jogoIniciado, setJogoIniciado] = React.useState(async () =>{
-        return await isPartidaIniciada();
-    }) 
     const handleEnter = () => {
         const GoogleProvider = new authClass.GoogleAuthProvider();
         auth.setPersistence(authClass.Auth.Persistence.LOCAL).then(() => {
@@ -73,12 +68,12 @@ const Navbar = () => {
                 </Typography>
             </div>
 
-            {!auth.currentUser && 
+            {!user && 
                 <Button color="primary" variant="contained" onClick={handleEnter} > Entrar
                     </Button>
             }
 
-            {!!auth.currentUser &&  <Button
+            {!!user &&  <Button
                     variant="contained"
                     color="primary"
                     onClick={handleNewGame}
@@ -88,8 +83,8 @@ const Navbar = () => {
                 </Button>
             }
 
-            {!!auth.currentUser &&
-                <UserInfo user={auth.currentUser} onExit={handleExit} />
+            {!!user &&
+                <UserInfo user={user} onExit={handleExit} />
             }
         </Toolbar>
     </AppBar>
