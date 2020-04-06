@@ -135,7 +135,9 @@ const listMesa = (cb) => {
   return db
     .collection("jogo")
     .doc("mesa")
-    .onSnapshot({ includeMetadataChanges: true }, (retorno) => cb(retorno.data().cartas));
+    .onSnapshot({ includeMetadataChanges: true }, (retorno) =>
+      cb(retorno.data().cartas)
+    );
 };
 
 const addPlayer = (UID, name, urlPhoto) => {
@@ -199,6 +201,7 @@ const nextPlayer = () => {
       } else {
         players[0].meuTurno = true;
         players[players.length - 1].meuTurno = false;
+        addMesa().then();
       }
       db.collection("jogo")
         .doc("players")
@@ -239,7 +242,9 @@ const listPlayer = (cb) => {
   return db
     .collection("jogo")
     .doc("players")
-    .onSnapshot({ includeMetadataChanges: true }, (retorno) => cb(retorno.data().players));
+    .onSnapshot({ includeMetadataChanges: true }, (retorno) =>
+      cb(retorno.data().players)
+    );
 };
 
 export {
