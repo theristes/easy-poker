@@ -153,7 +153,7 @@ const addPlayer = (UID, name, urlPhoto) => {
           cartas.push(await retornaCarta());
           cartas.push(await retornaCarta());
 
-          players.push({ UID, name, urlPhoto, cartas });
+          players.push({ UID, name, urlPhoto, cartas, meuTurno: false });
           db.collection("jogo")
             .doc("players")
             .set({ players: players }, { merge: true })
