@@ -1,6 +1,6 @@
 import firebase from "firebase/app";
-import "firebase/firestore";
 import "firebase/auth";
+import "firebase/firestore";
 import "firebase/storage";
 import _ from "lodash";
 
@@ -45,7 +45,7 @@ const iniciaJogo = () => {
   db.collection("jogo").doc("baralho").set(jogo).then();
   db.collection("jogo")
     .doc("mesa")
-    .set({ cartas: [], jogoIniciado: false, log: [], vrMesa: 0 })
+    .set({ cartas: [], jogoIniciado: false, log: [], vrMesa: 0, vrTurno: 10 })
     .then();
   db.collection("jogo")
     .doc("players")
@@ -155,8 +155,15 @@ const addPlayer = (UID, name, urlPhoto) => {
           let cartas = [];
           cartas.push(await retornaCarta());
           cartas.push(await retornaCarta());
-
-          players.push({ UID, name, urlPhoto, cartas, meuTurno: false });
+          players.push({
+            UID,
+            name,
+            urlPhoto,
+            cartas,
+            meuTurno: false,
+            vrApostado: 0,
+            vrBolso: 1000,
+          });
           db.collection("jogo")
             .doc("players")
             .set({ players: players }, { merge: true })
@@ -203,12 +210,45 @@ const nextPlayer = () => {
       } else {
         players[0].meuTurno = true;
         players[players.length - 1].meuTurno = false;
-        addMesa().then();
       }
       db.collection("jogo")
         .doc("players")
         .set({ players: players }, { merge: true })
         .then();
+    });
+};
+
+const pagarPlayer = (UID) => {
+  db.collection("jogo")
+    .doc("players")
+    .get()
+    .then((retorno) => {
+      let players = retorno.data().players;
+      const player = players.filter((p) => p.UID === UID)[0];
+      db.collection("jogo")
+        .doc("mesa")
+        .get()
+        .then((retorno) => {
+          let mesa = retorno.data().mesa;
+          player.vrBolso = player.vrBolso - mesa.vrTurno;
+          player.vrApostado = mesa.vrTurno;
+
+          mesa.vrMesa = mesa.vrMesa + mesa.vrTurno;
+
+          players = players.map((p) => {
+            if (player.UID === p.UID) {
+              return player;
+            }
+            return p;
+          });
+
+          db.collection("jogo")
+            .doc("players")
+            .set({ players: players }, { merge: true })
+            .then();
+
+          db.collection("jogo").doc("mesa").set(mesa).then();
+        });
     });
 };
 
@@ -264,4 +304,5 @@ export {
   getCardsPlayer,
   listPlayer,
   nextPlayer,
+  pagarPlayer,
 };
