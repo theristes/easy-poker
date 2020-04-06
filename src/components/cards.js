@@ -51,8 +51,7 @@ const Cards = () => {
 
     React.useEffect( () => {
         const syncCards = async() => {
-                const values = await listMesa();
-            setCartas(values);
+            listMesa(setCartas);
         }
         syncCards();
     },[]);
