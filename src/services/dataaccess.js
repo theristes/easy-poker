@@ -69,6 +69,7 @@ const iniciaJogo = () => {
         .set({ players: players }, { merge: true })
         .then();
     });
+  iniciaPartida().then();
 };
 
 const iniciaPartida = () => {
