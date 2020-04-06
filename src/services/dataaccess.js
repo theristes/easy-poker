@@ -45,7 +45,7 @@ const iniciaJogo = () => {
   db.collection("jogo").doc("baralho").set(jogo).then();
   db.collection("jogo")
     .doc("mesa")
-    .set({ cartas: [], jogoIniciado: false, log: [] })
+    .set({ cartas: [], jogoIniciado: false, log: [], vrMesa: 0 })
     .then();
   db.collection("jogo")
     .doc("players")
@@ -57,6 +57,8 @@ const iniciaJogo = () => {
         player.cartas.push(await retornaCarta());
         player.cartas.push(await retornaCarta());
         player.meuTurno = false;
+        player.vrApostado = 0;
+        player.vrBolso = 1000;
         return player;
       });
 
