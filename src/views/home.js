@@ -10,13 +10,6 @@ import Logs from "../components/logs";
 
 
 const Home = () => {
-  useEffect(() => {
-    isPartidaIniciada().then((values) => {
-      console.log("------------------------------------");
-      console.log(values);
-      console.log("------------------------------------");
-    });
-  }, []);
   const { _, user } = useAuthState(auth);
   return (
     <React.Fragment>

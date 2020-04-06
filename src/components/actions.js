@@ -1,5 +1,5 @@
 import React from 'react';
-import { nextPlayer, auth, getPlayer } from '../services/dataaccess';
+import { nextPlayer, auth, getPlayer, pagarPlayer } from '../services/dataaccess';
 import {Container, Select, makeStyles, Card, Typography, MenuItem, Button } from '@material-ui/core';
 
 const useStyles = makeStyles(theme => ({
@@ -52,6 +52,11 @@ const Actions = () => {
      };
 
      const handleNextPlayer = () => nextPlayer();
+
+     const handlePagar = () => {
+         pagarPlayer(auth.currentUser.uid);
+         nextPlayer();
+     }
      
     return <Card className={classes.base} >
         <Typography variant="h6">Ações</Typography>
@@ -68,7 +73,7 @@ const Actions = () => {
                 <MenuItem value={300}>300</MenuItem>
                 <MenuItem value={0}>All in</MenuItem>
             </Select>
-            <Button className={classes.button} onClick={handleNextPlayer} disabled={!player?.meuTurno} color="primary" variant="contained">Aumentar</Button>
+            <Button className={classes.button} onClick={handlePagar} disabled={!player?.meuTurno} color="primary" variant="contained">Aumentar</Button>
             <Button className={classes.button} onClick={handleNextPlayer} disabled={!player?.meuTurno} color="secondary" variant="contained">Pagar</Button>
             <Button className={classes.button} onClick={handleNextPlayer} disabled={!player?.meuTurno} color="secondary" variant="contained">Desistir</Button>
             <Typography className={classes.subtitle}  variant="subtitle">{`Total fichas: ${player?.vrBolso} 💰`}</Typography>
