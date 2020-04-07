@@ -1,5 +1,5 @@
+import { Card, makeStyles, Typography } from '@material-ui/core';
 import React from 'react';
-import { makeStyles, Card, Typography, CardContent } from '@material-ui/core';
 
 const useStyles = makeStyles({
     deckCard: {

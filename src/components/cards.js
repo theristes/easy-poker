@@ -69,7 +69,7 @@ const Cards = () => {
                 {cartas?.map && cartas.map((carta, i) =>
                     <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} />
                 )}
-                { cartas.length < 5 && <DeckCard  naipe="➕" value="-" onClick={handleNovaCarta}  />}
+                { cartas?.length < 5 && <DeckCard  naipe="➕" value="-" onClick={handleNovaCarta}  />}
             </Container>
         </div>
 }

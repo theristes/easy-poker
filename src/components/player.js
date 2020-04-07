@@ -1,6 +1,5 @@
+import { Avatar, Badge, makeStyles, Typography } from '@material-ui/core';
 import React from 'react';
-import { makeStyles, Typography, Badge, Avatar } from '@material-ui/core';
-import { delPlayer,   } from '../services/dataaccess';
 import DeckCard from './mini-deck-card';
 
 const useStyles = makeStyles({

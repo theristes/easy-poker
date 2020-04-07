@@ -1,13 +1,12 @@
+import { Container, makeStyles } from '@material-ui/core';
 import React from "react";
-import Navbar from "../components/navbar";
-import Cards from "../components/cards";
-import Players from "../components/players";
-import MyCards from "../components/my-cards";
-import Actions from '../components/actions';
-import { auth } from '../services/dataaccess'
 import { useAuthState } from "react-firebase-hooks/auth";
-import Logs from "../components/logs";
-import { makeStyles, Container } from '@material-ui/core'
+import Actions from '../components/actions';
+import Cards from "../components/cards";
+import MyCards from "../components/my-cards";
+import Navbar from "../components/navbar";
+import Players from "../components/players";
+import { auth } from '../services/dataaccess';
 
 const useStyles = makeStyles(theme => ({
     loading : {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { nextPlayer, auth, getPlayer, pagarPlayer } from '../services/dataaccess';
+import { nextPlayer, auth, getPlayer, pagarPlayer, aumentarPlayer, desistirPlayer } from '../services/dataaccess';
 import {Container, Select, makeStyles, Card, Typography, MenuItem, Button } from '@material-ui/core';
 
 const useStyles = makeStyles(theme => ({
@@ -51,11 +51,16 @@ const Actions = () => {
         setAposta(event.target.value);
      };
 
-     const handleNextPlayer = () => nextPlayer();
+     const handleAumentar = () => {
+        aumentarPlayer(auth.currentUser.uid, aposta);
+     }
 
      const handlePagar = () => {
          pagarPlayer(auth.currentUser.uid);
-         nextPlayer();
+     }
+
+     const handleDesistir = () => {
+         desistirPlayer(auth.currentUser.uid);
      }
      
     return <Card className={classes.base} >
@@ -73,9 +78,9 @@ const Actions = () => {
                 <MenuItem value={300}>300</MenuItem>
                 <MenuItem value={0}>All in</MenuItem>
             </Select>
-            <Button className={classes.button} onClick={handlePagar} disabled={!player?.meuTurno} color="primary" variant="contained">Aumentar</Button>
-            <Button className={classes.button} onClick={handleNextPlayer} disabled={!player?.meuTurno} color="secondary" variant="contained">Pagar</Button>
-            <Button className={classes.button} onClick={handleNextPlayer} disabled={!player?.meuTurno} color="secondary" variant="contained">Desistir</Button>
+            <Button className={classes.button} onClick={handleAumentar} disabled={!player?.meuTurno} color="primary" variant="contained">Aumentar</Button>
+            <Button className={classes.button} onClick={handlePagar} disabled={!player?.meuTurno} color="secondary" variant="contained">Pagar</Button>
+            <Button className={classes.button} onClick={handleDesistir} disabled={!player?.meuTurno} color="secondary" variant="contained">Desistir</Button>
             <Typography className={classes.subtitle}  variant="subtitle1">{`Total fichas: ${player?.vrBolso} 💰`}</Typography>
         </Container>
     </Card>

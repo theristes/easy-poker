@@ -59,6 +59,7 @@ const iniciaJogo = () => {
         player.meuTurno = false;
         player.vrApostado = 0;
         player.vrBolso = 1000;
+        player.flToFora = false;
         return player;
       });
 
@@ -67,17 +68,15 @@ const iniciaJogo = () => {
       db.collection("jogo")
         .doc("players")
         .set({ players: players }, { merge: true })
-        .then();
+        .then(() => iniciaPartida());
     });
-  iniciaPartida();
 };
 
 const iniciaPartida = () => {
   db.collection("jogo")
     .doc("mesa")
     .set({ jogoIniciado: true }, { merge: true })
-    .then();
-  nextPlayer();
+    .then(() => nextPlayer());
 };
 
 const isPartidaIniciada = () => {
@@ -139,7 +138,7 @@ const listMesa = (cb) => {
     .collection("jogo")
     .doc("mesa")
     .onSnapshot({ includeMetadataChanges: true }, (retorno) =>
-      cb(retorno.data().cartas)
+      cb(retorno.data()?.cartas)
     );
 };
 
@@ -164,6 +163,7 @@ const addPlayer = (UID, name, urlPhoto) => {
             meuTurno: false,
             vrApostado: 0,
             vrBolso: 1000,
+            flToFora: false,
           });
           db.collection("jogo")
             .doc("players")
@@ -193,8 +193,8 @@ const getPlayer = (UID, cb) => {
     .collection("jogo")
     .doc("players")
     .onSnapshot({ includeMetadataChanges: true }, (retorno) => {
-      let players = retorno.data().players;
-      cb(players.filter((p) => p.UID === UID)[0]);
+      let players = retorno.data()?.players;
+      players ? cb(players.filter((p) => p.UID === UID)[0]) : cb(() => {});
     });
 };
 
@@ -204,14 +204,26 @@ const nextPlayer = () => {
     .get()
     .then((retorno) => {
       let players = retorno.data().players;
-      const index = players.findIndex((p) => p.meuTurno);
-      if (index >= 0 && index < players.length - 1) {
-        players[index].meuTurno = false;
-        players[index + 1].meuTurno = true;
+      let playersJogando = retorno.data().players.filter((p) => !p.flToFora);
+
+      const index = playersJogando.findIndex((p) => p.meuTurno);
+      if (index >= 0 && index < playersJogando.length - 1) {
+        playersJogando[index].meuTurno = false;
+        playersJogando[index + 1].meuTurno = true;
       } else {
-        players[0].meuTurno = true;
-        players[players.length - 1].meuTurno = false;
+        playersJogando[0].meuTurno = true;
+        if (playersJogando.length !== 1)
+          playersJogando[playersJogando.length - 1].meuTurno = false;
       }
+
+      players = players.map((p) => {
+        const achou = playersJogando.find((pb) => pb.UID === p.UID);
+        if (achou) {
+          return achou;
+        }
+        return p;
+      });
+
       db.collection("jogo")
         .doc("players")
         .set({ players: players }, { merge: true })
@@ -220,19 +232,17 @@ const nextPlayer = () => {
 };
 
 const pagarPlayer = (UID) => {
-  debugger;
   db.collection("jogo")
     .doc("players")
     .get()
     .then((retorno) => {
       let players = retorno.data().players;
       const player = players.filter((p) => p.UID === UID)[0];
-      debugger;
       db.collection("jogo")
         .doc("mesa")
         .get()
         .then((retorno) => {
-          let mesa = retorno.data().mesa;
+          let mesa = retorno.data();
           player.vrBolso = player.vrBolso - mesa.vrTurno;
           player.vrApostado = mesa.vrTurno;
 
@@ -251,7 +261,67 @@ const pagarPlayer = (UID) => {
             .then();
 
           db.collection("jogo").doc("mesa").set(mesa).then();
+          nextPlayer();
         });
+    });
+};
+
+const aumentarPlayer = (UID, valor) => {
+  db.collection("jogo")
+    .doc("players")
+    .get()
+    .then((retorno) => {
+      let players = retorno.data().players;
+      const player = players.filter((p) => p.UID === UID)[0];
+      db.collection("jogo")
+        .doc("mesa")
+        .get()
+        .then((retorno) => {
+          let mesa = retorno.data();
+          player.vrBolso = player.vrBolso - valor;
+          player.vrApostado = valor;
+
+          mesa.vrMesa = mesa.vrMesa + valor;
+          mesa.vrTurno = valor;
+
+          players = players.map((p) => {
+            if (player.UID === p.UID) {
+              return player;
+            }
+            return p;
+          });
+
+          db.collection("jogo")
+            .doc("players")
+            .set({ players: players }, { merge: true })
+            .then();
+
+          db.collection("jogo").doc("mesa").set(mesa).then();
+          nextPlayer();
+        });
+    });
+};
+
+const desistirPlayer = (UID) => {
+  db.collection("jogo")
+    .doc("players")
+    .get()
+    .then((retorno) => {
+      let players = retorno.data().players;
+      const player = players.filter((p) => p.UID === UID)[0];
+      player.flToFora = true;
+      player.meuTurno = false;
+      players = players.map((p) => {
+        if (player.UID === p.UID) {
+          return player;
+        }
+        return p;
+      });
+      db.collection("jogo")
+        .doc("players")
+        .set({ players: players }, { merge: true })
+        .then();
+      nextPlayer();
     });
 };
 
@@ -288,7 +358,7 @@ const listPlayer = (cb) => {
     .collection("jogo")
     .doc("players")
     .onSnapshot({ includeMetadataChanges: true }, (retorno) =>
-      cb(retorno.data().players)
+      cb(retorno.data()?.players)
     );
 };
 
@@ -308,4 +378,6 @@ export {
   listPlayer,
   nextPlayer,
   pagarPlayer,
+  aumentarPlayer,
+  desistirPlayer,
 };
