@@ -30,8 +30,8 @@ const Home = () => {
       {!!user && (
         <React.Fragment>
           <MyCards user={user} />
+          <Players/>
           <Actions />
-          <Players />
           <Logs />
           <Cards />
         </React.Fragment>

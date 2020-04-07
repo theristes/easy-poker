@@ -1,5 +1,5 @@
 import React from 'react';
-import { makeStyles, Container, Divider, Typography,  } from '@material-ui/core';
+import { makeStyles, Container, Typography,  } from '@material-ui/core';
 import DeckCard from './deck-card';
 import { listMesa, addMesa } from '../services/dataaccess';
 
@@ -24,9 +24,12 @@ const useStyles = makeStyles({
     },
 
     base: {
+        borderColor:'#FFFFFF',
+        borderWidth: '2px',
+        borderStyle: 'dashed',
         margin: '10px 2px',
         padding: '10px 10px',
-        width: '100%',
+        height: 280,
     },
 
     myCards: {
@@ -61,14 +64,13 @@ const Cards = () => {
     }
 
   return <div className={classes.base}>
+            <Typography variant="h6" className={classes.title}>Cartas do Dealer</Typography>
             <Container className={classes.myCards}>
                 {cartas?.map && cartas.map((carta, i) =>
                     <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} />
                 )}
                 { cartas.length < 5 && <DeckCard  naipe="➕" value="-" onClick={handleNovaCarta}  />}
             </Container>
-            <Typography variant="h6" className={classes.title}>Cartas do Dealer</Typography>
-            <Divider className={classes.divider} />
         </div>
 }
 export default Cards;
