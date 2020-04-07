@@ -31,8 +31,7 @@ const Home = () => {
         <React.Fragment>
           <MyCards user={user} />
           <Players/>
-          <Actions />
-          <Logs />
+          <Actions /> 
           <Cards />
         </React.Fragment>
       )}
