@@ -10,9 +10,7 @@ const useStyles = makeStyles({
         borderStyle: 'dashed',
         display: 'flex',
         flexDirection: 'column',
-        flexWrap: 'wrap',
         justifyContent: 'space-between',
-        alignItems: 'baseline',
         alignContent: 'flex-start',
         margin: '0px 10px',
         padding: '10px 10px'
@@ -23,19 +21,17 @@ const useStyles = makeStyles({
         borderStyle: 'dashed',
         display: 'flex',
         flexDirection: 'column',
-        flexWrap: 'wrap',
         justifyContent: 'space-between',
-        alignItems: 'baseline',
         alignContent: 'flex-start',
         margin: '0px 10px',
         padding: '10px 10px'
     }, large : {
         width: 80,
-        height: 80  
+        height: 80,
+        alignSelf: 'center',
     },
     vrBolso: {
-        margin: '2px 2px',
-        flexGrow: 1,
+        margin: '5px 5px',
         textAlign:'end',
         fontSize: 15,
         color: '#FFFFFF'
@@ -45,8 +41,6 @@ const useStyles = makeStyles({
     },
     badge : {
         float: 'right',
-        left :  10,
-        top: 5
     }
 })
 
@@ -54,11 +48,8 @@ const useStyles = makeStyles({
 const Player = ({user, deletePlayer}) => {
     const classes = useStyles();
     return  <div className={!user?.meuTurno ? classes.base : classes.baseLight }>
-                <Badge badgeContent="❌" onClick={deletePlayer}  className={classes.badge} >
-                    <Avatar className={classes.large} alt="Pic do Usuário" src={user.urlPhoto}>
-                    </Avatar>
-                </Badge>
-                <Typography className={classes.vrBolso} component="subtitle1" >{`${user.vrBolso}💰`}</Typography>
+                <Badge badgeContent="❌" onClick={deletePlayer}  className={classes.badge}/>
+                <Avatar className={classes.large} alt="Pic do Usuário" src={user.urlPhoto}/>
                 <div className={classes.miniDecks}>
                     {user.cartas?.map && user.cartas.map((carta, i) =>
                         (user.mostrarCartas) ? 
@@ -66,6 +57,7 @@ const Player = ({user, deletePlayer}) => {
                             <DeckCard key={i} naipe='?' value="#" /> 
                     )}
                 </div>
+                <Typography className={classes.vrBolso} component="subtitle1" >{`${user.vrBolso}💰`}</Typography>
             </div>
 }
 

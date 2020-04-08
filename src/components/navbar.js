@@ -32,6 +32,9 @@ const useStyles = makeStyles({
     },
     iconGame : {
         fontSize: 40
+    },
+    navbar : {
+        marginBottom: 10,
     }
 
 })
@@ -56,7 +59,7 @@ const Navbar = ({user}) => {
         iniciaJogo();
     };
 
-    return <AppBar position="static" className={classes.flexGrow}>
+    return <AppBar position="static" className={classes.navbar}>
         <Toolbar variant="regular">
             <img src={IconTic} alt="TIC" />
             <div className={classes.titles}>
