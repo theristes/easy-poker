@@ -62,7 +62,6 @@ const Cards = () => {
                     <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} />
                 )}
                 { cartas?.length < 5 && <DeckCard  naipe="➕" value="-" onClick={handleNovaCarta}  />}
-                {/* <Typography variant="h6" className={classes.title}>{`Valor das apostas: ${vlMesa}💰`}</Typography> */}
             </Container>
         </div>
 }

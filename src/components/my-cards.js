@@ -35,6 +35,5 @@ const MyCards = ({user}) => {
                     )}
                 </Container>
             </div>
-            //    {/* <Divider className={classes.divider} /> */}
 }
 export default MyCards;

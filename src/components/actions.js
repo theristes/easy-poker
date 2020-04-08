@@ -62,7 +62,7 @@ const Actions = ({user}) => {
      
     return <Card className={classes.base} >
         <Typography variant="h6">Ações</Typography>
-        <Container className={classes.buttons}>
+        <div className={classes.buttons}>
             <Select
                 className={classes.select}
                 labelId="label-select-apostas"
@@ -78,8 +78,8 @@ const Actions = ({user}) => {
             <Button className={classes.button} onClick={handleAumentar} disabled={!player?.meuTurno} color="primary" variant="contained">Aumentar</Button>
             <Button className={classes.button} onClick={handlePagar} disabled={!player?.meuTurno} color="secondary" variant="contained">Pagar</Button>
             <Button className={classes.button} onClick={handleDesistir} disabled={!player?.meuTurno} color="secondary" variant="contained">Desistir</Button>
-            <Typography className={classes.subtitle}  variant="subtitle1">{`Total fichas: ${player?.vrBolso} 💰`}</Typography>
-        </Container>
+            <Button className={classes.button} onClick={handleDesistir} disabled={!player?.meuTurno} color="secondary" variant="contained">Mostrar Cartas</Button>
+        </div>
     </Card>
 }
 

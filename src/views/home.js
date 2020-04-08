@@ -1,4 +1,4 @@
-import { Container, makeStyles } from '@material-ui/core';
+import { Container, makeStyles, useRadioGroup } from '@material-ui/core';
 import React from "react";
 import { useAuthState } from "react-firebase-hooks/auth";
 import Actions from '../components/actions';
@@ -32,7 +32,7 @@ const Home = () => {
           <div style={{display: 'flex'}}>
             <MyCards user={user} />
             <Cards />
-            <InfoMesa/>
+            <InfoMesa user={user}/>
           </div>
           <div style={{display: 'flex'}}>
             <Actions user={user}/> 
