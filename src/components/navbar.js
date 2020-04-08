@@ -35,6 +35,10 @@ const useStyles = makeStyles({
     },
     navbar : {
         marginBottom: 10,
+        flexGrow: 1,
+    },
+    toolbar : {
+        flexGrow: 1,
     }
 
 })
@@ -60,7 +64,7 @@ const Navbar = ({user}) => {
     };
 
     return <AppBar position="static" className={classes.navbar}>
-        <Toolbar variant="regular">
+        <Toolbar variant="regular"className={classes.toolbar}>
             <img src={IconTic} alt="TIC" />
             <div className={classes.titles}>
                 <Typography variant="h6" className={classes.title}>
