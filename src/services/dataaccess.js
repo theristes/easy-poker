@@ -37,7 +37,7 @@ const values = [
 ];
 const db = firebase.firestore();
 
-const iniciaJogo = () => {
+const iniciaJogo = (valor) => {
   const jogo = { baralho: [] };
   naipes.map((n) =>
     values.map((v) => jogo.baralho.push({ naipe: n, value: v, used: false }))
@@ -58,7 +58,7 @@ const iniciaJogo = () => {
         player.cartas.push(await retornaCarta());
         player.meuTurno = false;
         player.vrApostado = 0;
-        player.vrBolso = 1000;
+        player.vrBolso = valor;
         player.flToFora = false;
         return player;
       });
