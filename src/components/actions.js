@@ -7,7 +7,7 @@ const useStyles = makeStyles(theme => ({
         borderColor:'#FFFFFF',
         borderWidth: '2px',
         borderStyle: 'dashed none dashed dashed',
-        margin: '10px 2px',
+        margin: '10px 0px',
         padding: '10px 10px',
     },
     buttons: {
@@ -21,15 +21,20 @@ const useStyles = makeStyles(theme => ({
         width: 200,
         marginTop: 10
     },
+    disabled : {
+        
+    },
     select: {
         width: 200,
-        marginTop: 10
+        marginTop: 10,
+        backgroundColor: '#FFFFFF'
     },
     subtitle : {
         marginTop: 4,
         fontFamily: theme.typography.fontFamily,
         fontSize: 16,
-    }
+    },
+    title: { color: '#FFFFFF' }
 }))
 
 const Actions = ({user}) => {
@@ -60,27 +65,27 @@ const Actions = ({user}) => {
          desistirPlayer(user.uid);
      }
      
-    return <Card className={classes.base} >
-        <Typography variant="h6">Ações</Typography>
-        <div className={classes.buttons}>
-            <Select
-                className={classes.select}
-                labelId="label-select-apostas"
-                id="select-apostas"
-                value={aposta}
-                onChange={handleChange}>
-                <MenuItem value={10}>10</MenuItem>
-                <MenuItem value={50}>50</MenuItem>
-                <MenuItem value={100}>100</MenuItem>
-                <MenuItem value={300}>300</MenuItem>
-                <MenuItem value={0}>All in</MenuItem>
-            </Select>
-            <Button className={classes.button} onClick={handleAumentar} disabled={!player?.meuTurno} color="primary" variant="contained">Aumentar</Button>
-            <Button className={classes.button} onClick={handlePagar} disabled={!player?.meuTurno} color="secondary" variant="contained">Pagar</Button>
-            <Button className={classes.button} onClick={handleDesistir} disabled={!player?.meuTurno} color="secondary" variant="contained">Desistir</Button>
-            <Button className={classes.button} onClick={handleDesistir} disabled={!player?.meuTurno} color="secondary" variant="contained">Mostrar Cartas</Button>
-        </div>
-    </Card>
+    return <div className={classes.base} >
+                <Typography variant="h6"  className={classes.title} >Ações</Typography>
+                <div className={classes.buttons}>
+                    <Select
+                        className={classes.select}
+                        labelId="label-select-apostas"
+                        id="select-apostas"
+                        value={aposta}
+                        onChange={handleChange}>
+                        <MenuItem value={10}>10</MenuItem>
+                        <MenuItem value={50}>50</MenuItem>
+                        <MenuItem value={100}>100</MenuItem>
+                        <MenuItem value={300}>300</MenuItem>
+                        <MenuItem value={0}>All in</MenuItem>
+                    </Select>
+                    <Button className={classes.button} onClick={handleAumentar} disabled={!player?.meuTurno} color="primary" variant="contained">Aumentar</Button>
+                    <Button className={classes.button} onClick={handlePagar} disabled={!player?.meuTurno} color="secondary" variant="contained">Pagar</Button>
+                    <Button className={classes.button} onClick={handleDesistir} disabled={!player?.meuTurno} color="secondary" variant="contained">Desistir</Button>
+                    <Button className={classes.button} onClick={handleDesistir} disabled={!player?.meuTurno} color="secondary" variant="contained">Mostrar Cartas</Button>
+                </div>
+            </div>
 }
 
 export default Actions;

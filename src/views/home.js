@@ -17,6 +17,9 @@ const useStyles = makeStyles(theme => ({
         justifyContent: 'center',
         alignItems: 'center',
         alignContent: 'center'
+    },
+    flexContainer : {
+      display: 'flex',
     }
 }));
  
@@ -29,12 +32,12 @@ const Home = () => {
       <Navbar user={user} />
       {!!user && (
         <React.Fragment>
-          <div style={{display: 'flex'}}>
+          <div className={classes.flexContainer}>
             <MyCards user={user} />
             <Cards />
             <InfoMesa user={user}/>
           </div>
-          <div style={{display: 'flex'}}>
+          <div className={classes.flexContainer}>
             <Actions user={user}/> 
             <Players/>            
           </div>

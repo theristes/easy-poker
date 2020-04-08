@@ -336,7 +336,7 @@ const getCardsPlayer = (UID) => {
       player.cartas = [];
       player.cartas.push(await retornaCarta());
       player.cartas.push(await retornaCarta());
-
+      player.mostrarCartas = false;
       players = players.map((p) => {
         if (player.UID === p.UID) {
           return player;
