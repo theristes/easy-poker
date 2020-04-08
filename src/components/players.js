@@ -10,11 +10,7 @@ const useStyles = makeStyles({
         borderStyle: 'dashed',
         margin: '10px 2px',
         padding: '10px 10px',
-        width: 600,
-        height: 500,
     },
-
-    
 
     myCards: {
         display: 'flex',

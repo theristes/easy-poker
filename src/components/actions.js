@@ -4,14 +4,11 @@ import {Container, Select, makeStyles, Card, Typography, MenuItem, Button } from
 
 const useStyles = makeStyles(theme => ({
     base: {
-        display: 'float',
+        borderColor:'#FFFFFF',
+        borderWidth: '2px',
+        borderStyle: 'dashed none dashed dashed',
         margin: '10px 2px',
         padding: '10px 10px',
-        height: 250,
-        width: 220,
-        left: 900,
-        top: 100,
-        position: 'absolute'
     },
     buttons: {
         display: 'flex',

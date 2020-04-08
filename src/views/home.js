@@ -7,6 +7,7 @@ import MyCards from "../components/my-cards";
 import Navbar from "../components/navbar";
 import Players from "../components/players";
 import { auth } from '../services/dataaccess';
+import  InfoMesa  from '../components/info-mesa';
 
 const useStyles = makeStyles(theme => ({
     loading : {
@@ -28,10 +29,16 @@ const Home = () => {
       <Navbar user={user} />
       {!!user && (
         <React.Fragment>
-          <MyCards user={user} />
-          <Players/>  
-          <Actions user={user}/> 
-          <Cards />
+          <div style={{display: 'flex'}}>
+            <MyCards user={user} />
+            <Cards />
+            <InfoMesa/>
+          </div>
+          <div style={{display: 'flex'}}>
+            <Actions user={user}/> 
+            <Players/>            
+          </div>
+          
         </React.Fragment>
       )}
       {!!loading && (
