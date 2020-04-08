@@ -1,5 +1,5 @@
 import React from 'react';
-import { nextPlayer, auth, getPlayer, pagarPlayer, aumentarPlayer, desistirPlayer } from '../services/dataaccess';
+import { getPlayer, pagarPlayer, aumentarPlayer, desistirPlayer } from '../services/dataaccess';
 import {Container, Select, makeStyles, Card, Typography, MenuItem, Button } from '@material-ui/core';
 
 const useStyles = makeStyles(theme => ({
@@ -35,32 +35,32 @@ const useStyles = makeStyles(theme => ({
     }
 }))
 
-const Actions = () => {
+const Actions = ({user}) => {
     const classes = useStyles();
     const [aposta, setAposta] = React.useState(10);
     const [player,setPlayer] = React.useState({});
 
     React.useEffect(() => {
         const syncPlayer = async () => {
-            getPlayer(auth.currentUser.uid, value => setPlayer(value));
+            getPlayer(user.uid, value => setPlayer(value));
         }
         syncPlayer();
-    }, []);
+    }, [user.uid]);
     
     const handleChange = (event) => {
         setAposta(event.target.value);
      };
 
      const handleAumentar = () => {
-        aumentarPlayer(auth.currentUser.uid, aposta);
+        aumentarPlayer(user.uid, aposta);
      }
 
      const handlePagar = () => {
-         pagarPlayer(auth.currentUser.uid);
+         pagarPlayer(user.uid);
      }
 
      const handleDesistir = () => {
-         desistirPlayer(auth.currentUser.uid);
+         desistirPlayer(user.uid);
      }
      
     return <Card className={classes.base} >

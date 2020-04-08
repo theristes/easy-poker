@@ -1,7 +1,7 @@
 import React from 'react';
 import { makeStyles, Container, Typography,  } from '@material-ui/core';
 import DeckCard from './deck-card';
-import { listMesa, addMesa } from '../services/dataaccess';
+import { getMesa, addMesa } from '../services/dataaccess';
 
 const useStyles = makeStyles({
     
@@ -51,10 +51,14 @@ const useStyles = makeStyles({
 const Cards = () => {
     const classes = useStyles();
     const [cartas, setCartas] = React.useState([]);
+    const [vlMesa, setVlMesa] = React.useState(0);
 
     React.useEffect( () => {
         const syncCards = async() => {
-            listMesa(setCartas);
+            getMesa(mesa => {
+                setCartas(mesa.cartas);
+                setVlMesa(mesa.vrMesa);
+            });
         }
         syncCards();
     },[]);
@@ -70,6 +74,7 @@ const Cards = () => {
                     <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} />
                 )}
                 { cartas?.length < 5 && <DeckCard  naipe="➕" value="-" onClick={handleNovaCarta}  />}
+                <Typography variant="h6" className={classes.title}>{`Valor das apostas: ${vlMesa}💰`}</Typography>
             </Container>
         </div>
 }
