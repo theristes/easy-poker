@@ -35,11 +35,13 @@ const Home = () => {
           <div className={classes.flexContainer}>
             <MyCards user={user} />
             <Cards />
-            <InfoMesa user={user}/>
           </div>
           <div className={classes.flexContainer}>
             <Actions user={user}/> 
-            <Players/>            
+            <Players/>
+          </div>
+          <div className={classes.flexContainer}>
+            <InfoMesa user={user}/>
           </div>
           
         </React.Fragment>

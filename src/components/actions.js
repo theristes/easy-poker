@@ -6,8 +6,8 @@ const useStyles = makeStyles(theme => ({
     base: {
         borderColor:'#FFFFFF',
         borderWidth: '2px',
-        borderStyle: 'dashed none dashed dashed',
-        margin: '10px 0px',
+        borderStyle: 'none none dashed dashed',
+        // margin: '10px 0px',
         padding: '10px 10px',
     },
     buttons: {
@@ -20,9 +20,6 @@ const useStyles = makeStyles(theme => ({
     button : {
         width: 200,
         marginTop: 10
-    },
-    disabled : {
-        
     },
     select: {
         width: 200,

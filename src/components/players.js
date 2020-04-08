@@ -7,15 +7,18 @@ const useStyles = makeStyles({
     base: {
         borderColor:'#FFFFFF',
         borderWidth: '2px',
-        borderStyle: 'dashed',
-        margin: '10px 2px',
+        borderStyle: 'none dashed dashed dashed',
         padding: '10px 10px',
+        flexGrow: 1,
     },
 
-    myCards: {
+    myPlayers: {
         display: 'flex',
-        flexWrap: 'wrap',
-        paddingTop: 10
+	    flexdirection: 'row',
+	    flexWrap: 'nowrap',
+	    alignItems: 'center',
+        alignContent: 'space-around',
+        padding: '10px 10px'
     },
 
     title: {
@@ -44,7 +47,7 @@ const Players = () => {
     }
     return <div className={classes.base}>
         <Typography variant="h6" className={classes.title}>Players</Typography>
-        <Container className={classes.myCards}>
+        <Container className={classes.myPlayers}>
             {players?.map && players.map((player, i) =>
                 <Player user={player} deletePlayer={deletePlayer(player.uid)} key={i} />
             )}

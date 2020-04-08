@@ -8,12 +8,10 @@ const useStyles = makeStyles({
         borderColor:'#FFFFFF',
         borderWidth: '2px',
         borderStyle: 'dashed none dashed dashed',
-        margin: '10px 2px',
         padding: '10px 10px',
     },
     myCards: { display: 'flex' },
     title: { color: '#FFFFFF' },
-    divider: { backgroundColor: '#FFFFFF', flexGrow: 1 }
 })
 
 const MyCards = ({user}) => {

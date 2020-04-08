@@ -14,8 +14,8 @@ const useStyles = makeStyles({
         justifyContent: 'space-between',
         alignItems: 'baseline',
         alignContent: 'flex-start',
-        marginLeft: 10,
-        padding: 10,
+        margin: '0px 10px',
+        padding: '10px 10px'
     }, baseLight : {
         backgroundColor:'#F4C53E',
         borderColor:'#FFFFFF',
@@ -27,19 +27,26 @@ const useStyles = makeStyles({
         justifyContent: 'space-between',
         alignItems: 'baseline',
         alignContent: 'flex-start',
-        marginLeft: 10,
-        padding: 10,
+        margin: '0px 10px',
+        padding: '10px 10px'
     }, large : {
         width: 80,
         height: 80  
     },
     vrBolso: {
-        margin: 'auto',
+        margin: '2px 2px',
+        flexGrow: 1,
+        textAlign:'end',
         fontSize: 15,
         color: '#FFFFFF'
     },
     miniDecks : {
         display: 'flex'
+    },
+    badge : {
+        float: 'right',
+        left :  10,
+        top: 5
     }
 })
 
@@ -47,7 +54,7 @@ const useStyles = makeStyles({
 const Player = ({user, deletePlayer}) => {
     const classes = useStyles();
     return  <div className={!user?.meuTurno ? classes.base : classes.baseLight }>
-                <Badge badgeContent="❌" onClick={deletePlayer} style={{paddingRight: '5px'}} >
+                <Badge badgeContent="❌" onClick={deletePlayer}  className={classes.badge} >
                     <Avatar className={classes.large} alt="Pic do Usuário" src={user.urlPhoto}>
                     </Avatar>
                 </Badge>

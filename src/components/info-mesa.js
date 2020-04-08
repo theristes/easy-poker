@@ -6,16 +6,17 @@ const useStyles = makeStyles({
     base: {
         borderColor:'#FFFFFF',
         borderWidth: '2px',
-        borderStyle: 'dashed dashed dashed none',
+        borderStyle: 'dashed dashed dashed dashed',
         margin: '10px 2px',
         padding: '10px 10px',
-
+        flexGrow: 1,
         display: 'flex',
-        flexDirection: 'column',
+        flexDirection: 'row',
         flexWrap: 'nowrap',
         justifyContent: 'space-around',
         alignItems: 'stretch',
-        alignContent: 'stretch'
+        alignContent: 'space-around'
+
 
     },
     title : {
@@ -59,12 +60,9 @@ const InfoMesa = ({user}) => {
     }, [user.uid]);
 
     return <div className={classes.base}>
-                <Typography variant="h6" className={classes.title}>Tota de Apostas</Typography>
-                <Typography variant="h6" className={classes.centerTitle}>{`${vrMesa} 💰`}</Typography>
-                <Typography variant="h6" className={classes.title}>Valor da Rodada</Typography>
-                <Typography variant="h6" className={classes.centerTitle}>{`${vrTurno} 💰`}</Typography>
-                <Typography variant="h6" className={classes.titleYellow}>Minhas Fichas</Typography>
-                <Typography variant="h6" className={classes.centerTitleYellow}>{`${vrBolso} 💰`}</Typography>
+                <Typography variant="h6" className={classes.title}>{`Tota de Apostas: ${vrMesa} 💰`}</Typography>
+                <Typography variant="h6" className={classes.title}>{`Valor da Rodada: ${vrTurno} 💰`}</Typography>
+                <Typography variant="h6" className={classes.titleYellow}>{`Minhas Fichas: ${vrBolso} 💰`}</Typography>
             </div>
 }
 

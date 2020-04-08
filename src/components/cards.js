@@ -17,8 +17,8 @@ const useStyles = makeStyles({
         borderColor:'#FFFFFF',
         borderWidth: '2px',
         borderStyle: 'dashed',
-        margin: '10px 2px',
         padding: '10px 10px',
+        flexGrow: 1,
     },
 
     myCards: {
