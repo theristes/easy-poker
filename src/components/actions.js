@@ -86,7 +86,7 @@ const Actions = ({user}) => {
     return <div className={classes.base} >
                 <Typography variant="h6"  className={classes.title} >Ações</Typography>
                 <div className={classes.buttons}>
-                    <TextField value={aposta}  className={classes.textAposta} onChange={handleChangeAposta}  ></TextField>
+                    <TextField value={aposta}  disabled={!player?.meuTurno} className={classes.textAposta} onChange={handleChangeAposta}  ></TextField>
                     <Button className={classes.button} onClick={handleAumentar} disabled={!player?.meuTurno} color="primary" variant="contained">Aumentar</Button>
                     <Button className={classes.button} onClick={handleContinuar} disabled={!(player?.meuTurno && player?.vrApostado === vrTurno)} color="secondary" variant="contained">Continuar</Button>
                     <Button className={classes.button} onClick={handlePagar} disabled={!(player?.meuTurno && player?.vrApostado !== vrTurno)} color="secondary" variant="contained">Pagar</Button>

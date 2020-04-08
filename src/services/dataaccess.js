@@ -296,7 +296,8 @@ const aumentarPlayer = (UID, valor) => {
           //vrMesa = 350
           //vrApostado = 50
           //vrBolso = 950
-          mesa.vrTurno = mesa.vrTurno + valor;
+          valor = parseInt(valor);
+          mesa.vrTurno =  mesa.vrTurno + valor;
           //vrTurno = 110
           mesa.vrMesa = mesa.vrMesa + (player.vrApostado + valor);
           //vrMesa = 410
