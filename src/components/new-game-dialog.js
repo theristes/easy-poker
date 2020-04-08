@@ -43,7 +43,7 @@ const NewGame = ()  => {
     const [open, setOpen] = React.useState(false);
     const classes = useStyles();
     const handleClickOpen = () =>  setOpen(true);
-    const handleClose = value => iniciaJogo(value);
+    const handleClose = value => { iniciaJogo(value); setOpen(false) };
 
     return (
         <React.Fragment>
