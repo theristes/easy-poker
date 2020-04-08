@@ -48,6 +48,15 @@ const Players = () => {
             {players?.map && players.map((player, i) =>
                 <Player user={player} deletePlayer={deletePlayer(player.uid)} key={i} />
             )}
+            {players?.map && players.map((player, i) =>
+                <Player user={player} deletePlayer={deletePlayer(player.uid)} key={i} />
+            )}
+            {players?.map && players.map((player, i) =>
+                <Player user={player} deletePlayer={deletePlayer(player.uid)} key={i} />
+            )}
+            {players?.map && players.map((player, i) =>
+                <Player user={player} deletePlayer={deletePlayer(player.uid)} key={i} />
+            )}
         </Container>
         
     </div>
