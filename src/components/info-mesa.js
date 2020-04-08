@@ -60,8 +60,8 @@ const InfoMesa = ({user}) => {
     }, [user.uid]);
 
     return <div className={classes.base}>
-                <Typography variant="h6" className={classes.title}>{`Tota de Apostas: ${vrMesa} 💰`}</Typography>
-                <Typography variant="h6" className={classes.title}>{`Valor da Rodada: ${vrTurno} 💰`}</Typography>
+                <Typography variant="h6" className={classes.title}>{`Valor Total da Mesa: ${vrMesa} 💰`}</Typography>
+                <Typography variant="h6" className={classes.title}>{`Valor da Aposta: ${vrTurno} 💰`}</Typography>
                 <Typography variant="h6" className={classes.titleYellow}>{`Minhas Fichas: ${vrBolso} 💰`}</Typography>
             </div>
 }
