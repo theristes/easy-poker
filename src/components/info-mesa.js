@@ -41,9 +41,13 @@ const InfoMesa = ({user}) => {
     const classes = useStyles();
     const [vrMesa, setVrMesa] = React.useState(0);
     const [vrBolso, setVrBolso] = React.useState(0);
+    const [vrTurno, setVrTurno] = React.useState(0);
 
     React.useEffect( () => {
-        const syncCards = async() => getMesa(mesa =>  setVrMesa(mesa.vrMesa));
+        const syncCards = async() => getMesa(mesa =>  {
+            setVrMesa(mesa.vrMesa);
+            setVrTurno(mesa.vrTurno)
+        })
         return syncCards();
     },[]);
 
@@ -57,6 +61,8 @@ const InfoMesa = ({user}) => {
     return <div className={classes.base}>
                 <Typography variant="h6" className={classes.title}>Tota de Apostas</Typography>
                 <Typography variant="h6" className={classes.centerTitle}>{`${vrMesa} 💰`}</Typography>
+                <Typography variant="h6" className={classes.title}>Valor da Rodada</Typography>
+                <Typography variant="h6" className={classes.centerTitle}>{`${vrTurno} 💰`}</Typography>
                 <Typography variant="h6" className={classes.titleYellow}>Minhas Fichas</Typography>
                 <Typography variant="h6" className={classes.centerTitleYellow}>{`${vrBolso} 💰`}</Typography>
             </div>
