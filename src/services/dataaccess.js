@@ -45,7 +45,15 @@ const iniciaJogo = (valor) => {
   db.collection("jogo").doc("baralho").set(jogo).then();
   db.collection("jogo")
     .doc("mesa")
-    .set({ cartas: [], jogoIniciado: false, log: [], vrMesa: 0, vrTurno: 10 })
+    .set({
+      cartas: [],
+      jogoIniciado: false,
+      allIn: false,
+      log: [],
+      vrMesa: 0,
+      vrMenorBolso: valor,
+      vrTurno: 10,
+    })
     .then();
   db.collection("jogo")
     .doc("players")
@@ -243,10 +251,15 @@ const pagarPlayer = (UID) => {
         .get()
         .then((retorno) => {
           let mesa = retorno.data();
-          player.vrBolso = player.vrBolso - mesa.vrTurno;
+          mesa.vrMesa = mesa.vrMesa + (mesa.vrTurno - player.vrApostado);
+          player.vrBolso = player.vrBolso - (mesa.vrTurno - player.vrApostado);
           player.vrApostado = mesa.vrTurno;
+          
+          mesa.allIn = player.vrBolso === 0 ? true : false;
 
-          mesa.vrMesa = mesa.vrMesa + mesa.vrTurno;
+          if (player.vrBolso < mesa.vrMenorBolso) {
+            mesa.vrMenorBolso = player.vrBolso;
+          }
 
           players = players.map((p) => {
             if (player.UID === p.UID) {
@@ -278,11 +291,23 @@ const aumentarPlayer = (UID, valor) => {
         .get()
         .then((retorno) => {
           let mesa = retorno.data();
-          player.vrBolso = player.vrBolso - valor;
-          player.vrApostado = valor;
+          //valor = 10
+          //vrTurno = 100
+          //vrMesa = 350
+          //vrApostado = 50
+          //vrBolso = 950
+          mesa.vrTurno = mesa.vrTurno + valor;
+          //vrTurno = 110
+          mesa.vrMesa = mesa.vrMesa + (player.vrApostado + valor);
+          //vrMesa = 410
+          player.vrBolso = player.vrBolso - (mesa.vrTurno - player.vrApostado);
+          player.vrApostado = mesa.vrTurno;
 
-          mesa.vrMesa = mesa.vrMesa + valor;
-          mesa.vrTurno = valor;
+          mesa.allIn = valor === 0 || player.vrBolso === 0 ? true : false;
+
+          if (player.vrBolso < mesa.vrMenorBolso) {
+            mesa.vrMenorBolso = player.vrBolso;
+          }
 
           players = players.map((p) => {
             if (player.UID === p.UID) {
@@ -304,25 +329,24 @@ const aumentarPlayer = (UID, valor) => {
 
 const mostrarCartasPlayer = (UID) => {
   db.collection("jogo")
-  .doc("players")
-  .get()
-  .then((retorno) => {
-    let players = retorno.data().players;
-    const player = players.filter((p) => p.UID === UID)[0];
-    player.mostrarCartas = true;
-    players = players.map((p) => {
-      if (player.UID === p.UID) {
-        return player;
-      }
-      return p;
+    .doc("players")
+    .get()
+    .then((retorno) => {
+      let players = retorno.data().players;
+      const player = players.filter((p) => p.UID === UID)[0];
+      player.mostrarCartas = true;
+      players = players.map((p) => {
+        if (player.UID === p.UID) {
+          return player;
+        }
+        return p;
+      });
+      db.collection("jogo")
+        .doc("players")
+        .set({ players: players }, { merge: true })
+        .then();
     });
-    db.collection("jogo")
-      .doc("players")
-      .set({ players: players }, { merge: true })
-      .then();
-  });
-
-}
+};
 
 const desistirPlayer = (UID) => {
   db.collection("jogo")
@@ -384,7 +408,6 @@ const listPlayer = (cb) => {
     );
 };
 
-
 export {
   authClass,
   auth,
@@ -403,5 +426,5 @@ export {
   pagarPlayer,
   aumentarPlayer,
   desistirPlayer,
-  mostrarCartasPlayer
+  mostrarCartasPlayer,
 };
