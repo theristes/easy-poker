@@ -26,7 +26,6 @@ const useStyles = makeStyles({
     subtitle: {
         fontSize: 15,
     },
-
     setMargin: {
         marginRight: 20
     },
