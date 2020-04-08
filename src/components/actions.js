@@ -85,7 +85,7 @@ const Actions = ({user}) => {
                     <Button className={classes.button} onClick={handleAumentar} disabled={!player?.meuTurno} color="primary" variant="contained">Aumentar</Button>
                     <Button className={classes.button} onClick={handlePagar} disabled={!player?.meuTurno} color="secondary" variant="contained">Pagar</Button>
                     <Button className={classes.button} onClick={handleDesistir} disabled={!player?.meuTurno} color="secondary" variant="contained">Desistir</Button>
-                    <Button className={classes.button} onClick={handleMostrarCartas} color="secondary" variant="contained">Mostrar Cartas</Button>
+                    <Button className={classes.button} onClick={handleMostrarCartas} disabled={player?.mostrarCartas} color="secondary" variant="contained">Mostrar Cartas</Button>
                 </div>
             </div>
 }
