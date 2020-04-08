@@ -1,6 +1,7 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { makeStyles, TextField } from '@material-ui/core';
+import { VideogameAsset } from '@material-ui/icons'
+import { makeStyles, TextField, Dialog, Button, DialogTitle, DialogActions, DialogContent, DialogContentText } from '@material-ui/core';
+import { iniciaJogo } from '../services/dataaccess';
 
 
 const useStyles = makeStyles({
@@ -23,11 +24,18 @@ const NewGameDialog = props => {
     const handleChange = e => setValue(e.target.value)
 
     return (<Dialog onClose={handleClose} aria-labelledby="simple-dialog-title" open={open}>
-                <DialogTitle id="simple-dialog-title">Numero de fichas por Jogador💰</DialogTitle>
+                <DialogTitle id="simple-dialog-title">Novo Jogo</DialogTitle>
+                <DialogContent>
+                <DialogContentText id="alert-dialog-description">
+                    Numero de fichas por Player💰
                 <TextField value={value} onChange={handleChange} ></TextField>
-                <Button onClick={handleClose} color="primary">
+                </DialogContentText>
+                </DialogContent>
+                <DialogActions>
+                <Button variant="contained" onClick={handleClose} color="primary">
                     OK
                 </Button>
+                </DialogActions>
             </Dialog>);
 }
 
@@ -52,4 +60,4 @@ const NewGame = ()  => {
     );
 }
 
-export {NewGame}
+export default NewGame;

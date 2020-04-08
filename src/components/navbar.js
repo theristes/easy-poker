@@ -1,7 +1,7 @@
 import React from 'react';
 import { AppBar, Toolbar, Typography, makeStyles, Button } from '@material-ui/core';
 import { iniciaJogo, auth, authClass, addPlayer } from '../services/dataaccess'
-import { VideogameAsset } from '@material-ui/icons'
+import NewGame from '../components/new-game-dialog';
 import IconTic from '../assets/TIC/iOS/icon_40.png';
 import UserInfo from './user-info';
 const useStyles = makeStyles({
@@ -79,14 +79,16 @@ const Navbar = ({user}) => {
                     </Button>
             }
 
-            {!!user &&  <Button
-                    variant="contained"
-                    color="primary"
-                    onClick={handleNewGame}
-                    className={classes.setMargin}
-                    startIcon={<VideogameAsset className={classes.iconGame} />}>
-                    Novo Jogo
-                </Button>
+            {!!user &&  
+                <NewGame/>
+            // <Button
+            //         variant="contained"
+            //         color="primary"
+            //         onClick={handleNewGame}
+            //         className={classes.setMargin}
+            //         startIcon={<VideogameAsset className={classes.iconGame} />}>
+            //         Novo Jogo
+            //     </Button>
             }
 
             {!!user &&
