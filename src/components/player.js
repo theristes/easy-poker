@@ -54,7 +54,9 @@ const Player = ({user, deletePlayer}) => {
                 <Typography className={classes.vrBolso} component="subtitle1" >{`${user.vrBolso}💰`}</Typography>
                 <div className={classes.miniDecks}>
                     {user.cartas?.map && user.cartas.map((carta, i) =>
-                        <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} />
+                        (user.mostrarCartas) ? 
+                            <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} /> :
+                            <DeckCard key={i} naipe='?' value="#" /> 
                     )}
                 </div>
             </div>

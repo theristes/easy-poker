@@ -1,6 +1,6 @@
 import React from 'react';
-import { getPlayer, pagarPlayer, aumentarPlayer, desistirPlayer } from '../services/dataaccess';
-import {Container, Select, makeStyles, Card, Typography, MenuItem, Button } from '@material-ui/core';
+import { getPlayer, pagarPlayer, aumentarPlayer, desistirPlayer, mostrarCartasPlayer } from '../services/dataaccess';
+import { Select, makeStyles, Typography, MenuItem, Button } from '@material-ui/core';
 
 const useStyles = makeStyles(theme => ({
     base: {
@@ -64,6 +64,11 @@ const Actions = ({user}) => {
      const handleDesistir = () => {
          desistirPlayer(user.uid);
      }
+
+     const handleMostrarCartas = () => {
+        mostrarCartasPlayer(user.uid);
+    }
+    
      
     return <div className={classes.base} >
                 <Typography variant="h6"  className={classes.title} >Ações</Typography>
@@ -83,7 +88,7 @@ const Actions = ({user}) => {
                     <Button className={classes.button} onClick={handleAumentar} disabled={!player?.meuTurno} color="primary" variant="contained">Aumentar</Button>
                     <Button className={classes.button} onClick={handlePagar} disabled={!player?.meuTurno} color="secondary" variant="contained">Pagar</Button>
                     <Button className={classes.button} onClick={handleDesistir} disabled={!player?.meuTurno} color="secondary" variant="contained">Desistir</Button>
-                    <Button className={classes.button} onClick={handleDesistir} disabled={!player?.meuTurno} color="secondary" variant="contained">Mostrar Cartas</Button>
+                    <Button className={classes.button} onClick={handleMostrarCartas} color="secondary" variant="contained">Mostrar Cartas</Button>
                 </div>
             </div>
 }

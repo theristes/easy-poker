@@ -302,6 +302,28 @@ const aumentarPlayer = (UID, valor) => {
     });
 };
 
+const mostrarCartasPlayer = (UID) => {
+  db.collection("jogo")
+  .doc("players")
+  .get()
+  .then((retorno) => {
+    let players = retorno.data().players;
+    const player = players.filter((p) => p.UID === UID)[0];
+    player.mostrarCartas = true;
+    players = players.map((p) => {
+      if (player.UID === p.UID) {
+        return player;
+      }
+      return p;
+    });
+    db.collection("jogo")
+      .doc("players")
+      .set({ players: players }, { merge: true })
+      .then();
+  });
+
+}
+
 const desistirPlayer = (UID) => {
   db.collection("jogo")
     .doc("players")
@@ -362,6 +384,7 @@ const listPlayer = (cb) => {
     );
 };
 
+
 export {
   authClass,
   auth,
@@ -380,4 +403,5 @@ export {
   pagarPlayer,
   aumentarPlayer,
   desistirPlayer,
+  mostrarCartasPlayer
 };
