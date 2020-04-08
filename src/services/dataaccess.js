@@ -133,12 +133,12 @@ const addMesa = async (cb) => {
     });
 };
 
-const listMesa = (cb) => {
+const getMesa = (cb) => {
   return db
     .collection("jogo")
     .doc("mesa")
     .onSnapshot({ includeMetadataChanges: true }, (retorno) =>
-      cb(retorno.data()?.cartas)
+      cb(retorno.data())
     );
 };
 
@@ -370,7 +370,7 @@ export {
   isPartidaIniciada,
   addMesa,
   retornaCarta,
-  listMesa,
+  getMesa,
   addPlayer,
   getPlayer,
   delPlayer,
