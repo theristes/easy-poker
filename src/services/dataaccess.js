@@ -291,14 +291,14 @@ const aumentarPlayer = (UID, valor) => {
         .get()
         .then((retorno) => {
           let mesa = retorno.data();
-          //valor = 10
-          //vrTurno = 100
-          //vrMesa = 350
-          //vrApostado = 50
-          //vrBolso = 950
+          //valor = 20
+          //vrTurno = 10
+          //vrMesa = 10
+          //vrApostado = 0
+          //vrBolso = 2000
           mesa.vrTurno = mesa.vrTurno + valor;
-          //vrTurno = 110
-          mesa.vrMesa = mesa.vrMesa + (player.vrApostado + valor);
+          //vrTurno = 30
+          mesa.vrMesa = mesa.vrMesa + (mesa.vrTurno - player.vrApostado);
           //vrMesa = 410
           player.vrBolso = player.vrBolso - (mesa.vrTurno - player.vrApostado);
           player.vrApostado = mesa.vrTurno;
