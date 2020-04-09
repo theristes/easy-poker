@@ -416,9 +416,13 @@ const desistirPlayer = (UID) => {
             if(vencedor.UID === p.UID){
               return vencedor;
             }
-    
             return p;
-          });
+          });      
+
+          db.collection("jogo")
+              .doc("players")
+              .set({ players: players }, { merge: true })
+              .then();
         });
       } else {
         players = players.map((p) => {
@@ -426,15 +430,15 @@ const desistirPlayer = (UID) => {
             return player;
           }
           return p;
-        });
+        });      
+
+        db.collection("jogo")
+            .doc("players")
+            .set({ players: players }, { merge: true })
+            .then();
 
         nextPlayer();
-      }      
-
-      db.collection("jogo")
-          .doc("players")
-          .set({ players: players }, { merge: true })
-          .then();
+      }
     });
 };
 
