@@ -1,6 +1,6 @@
 import React from 'react';
-import { getPlayer, pagarPlayer, aumentarPlayer, desistirPlayer, mostrarCartasPlayer } from '../services/dataaccess';
-import { Select, makeStyles, Typography, MenuItem, Button } from '@material-ui/core';
+import { getPlayer, pagarPlayer, aumentarPlayer, desistirPlayer, mostrarCartasPlayer, getMesa, nextPlayer } from '../services/dataaccess';
+import { Select, makeStyles, Typography, MenuItem, Button, TextField } from '@material-ui/core';
 
 const useStyles = makeStyles(theme => ({
     base: {
@@ -21,7 +21,7 @@ const useStyles = makeStyles(theme => ({
         width: 200,
         marginTop: 10
     },
-    select: {
+    textAposta: {
         width: 200,
         marginTop: 10,
         backgroundColor: '#FFFFFF'
@@ -37,6 +37,9 @@ const useStyles = makeStyles(theme => ({
 const Actions = ({user}) => {
     const classes = useStyles();
     const [aposta, setAposta] = React.useState(10);
+    const [vrTurno, setVrTurno] = React.useState(0);
+    const [vrMenorBolso, setMenorBolso] = React.useState(0);
+
     const [player,setPlayer] = React.useState({});
 
     React.useEffect(() => {
@@ -45,13 +48,21 @@ const Actions = ({user}) => {
         }
         syncPlayer();
     }, [user.uid]);
-    
-    const handleChange = (event) => {
-        setAposta(event.target.value);
-     };
+
+    React.useEffect( () => {
+        const syncCards = async() => getMesa(mesa =>  {
+            setVrTurno(mesa.vrTurno);
+            setMenorBolso(mesa.vrMenorBolso);
+        })
+        return syncCards();
+    },[]);
 
      const handleAumentar = () => {
-        aumentarPlayer(user.uid, aposta);
+        if (aposta > vrMenorBolso) {
+            alert(`Valor da aposta não pode ser maior do que ${vrMenorBolso}`)
+        } else {
+            aumentarPlayer(user.uid, aposta);
+        }
      }
 
      const handlePagar = () => {
@@ -65,25 +76,20 @@ const Actions = ({user}) => {
      const handleMostrarCartas = () => {
         mostrarCartasPlayer(user.uid);
     }
-    
+    const handleContinuar = () => {
+        nextPlayer();
+    }
      
+    const handleChangeAposta = (e) => {
+        setAposta(e.target.value);
+    }
     return <div className={classes.base} >
                 <Typography variant="h6"  className={classes.title} >Ações</Typography>
                 <div className={classes.buttons}>
-                    <Select
-                        className={classes.select}
-                        labelId="label-select-apostas"
-                        id="select-apostas"
-                        value={aposta}
-                        onChange={handleChange}>
-                        <MenuItem value={10}>10</MenuItem>
-                        <MenuItem value={50}>50</MenuItem>
-                        <MenuItem value={100}>100</MenuItem>
-                        <MenuItem value={300}>300</MenuItem>
-                        <MenuItem value={0}>All in</MenuItem>
-                    </Select>
+                    <TextField value={aposta}  disabled={!player?.meuTurno} className={classes.textAposta} onChange={handleChangeAposta}  ></TextField>
                     <Button className={classes.button} onClick={handleAumentar} disabled={!player?.meuTurno} color="primary" variant="contained">Aumentar</Button>
-                    <Button className={classes.button} onClick={handlePagar} disabled={!player?.meuTurno} color="secondary" variant="contained">Pagar</Button>
+                    <Button className={classes.button} onClick={handleContinuar} disabled={!(player?.meuTurno && player?.vrApostado === vrTurno)} color="secondary" variant="contained">Continuar</Button>
+                    <Button className={classes.button} onClick={handlePagar} disabled={!(player?.meuTurno && player?.vrApostado !== vrTurno)} color="secondary" variant="contained">Pagar</Button>
                     <Button className={classes.button} onClick={handleDesistir} disabled={!player?.meuTurno} color="secondary" variant="contained">Desistir</Button>
                     <Button className={classes.button} onClick={handleMostrarCartas} disabled={player?.mostrarCartas} color="secondary" variant="contained">Mostrar Cartas</Button>
                 </div>
