@@ -51,7 +51,7 @@ const iniciaJogo = (valor) => {
       allIn: false,
       log: [],
       vrMesa: 0,
-      vrMenorBolso: valor,
+      vrMenorBolso: parseInt(valor),
       vrTurno: 10,
     })
     .then();
