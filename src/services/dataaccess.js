@@ -81,6 +81,7 @@ const iniciaJogo = (valor) => {
 };
 
 const iniciaPartida = () => {
+  const jogo = { baralho: [] };
   naipes.map((n) =>
     values.map((v) => jogo.baralho.push({ naipe: n, value: v, used: false }))
   );
