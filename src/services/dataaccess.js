@@ -66,6 +66,7 @@ const iniciaJogo = (valor) => {
         player.cartas.push(await retornaCarta());
         player.meuTurno = false;
         player.vrApostado = 0;
+        player.mostrarCartas = false;
         player.vrBolso = parseInt(valor);
         player.flToFora = false;
         return player;
