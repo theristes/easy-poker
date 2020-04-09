@@ -435,9 +435,7 @@ const desistirPlayer = (UID) => {
         db.collection("jogo")
             .doc("players")
             .set({ players: players }, { merge: true })
-            .then();
-
-        nextPlayer();
+            .then(() => nextPlayer());
       }
     });
 };
