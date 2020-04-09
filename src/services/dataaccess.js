@@ -93,10 +93,11 @@ const iniciaPartida = () => {
       allIn: false,
       vrMesa: 0,
       vrTurno: 10,
-      jogoIniciado: true
+      jogoIniciado: true,
+      vencedor: null,
     })
     .then();
-  
+
   db.collection("jogo")
     .doc("players")
     .get()
@@ -288,7 +289,7 @@ const pagarPlayer = (UID) => {
           mesa.vrMesa = mesa.vrMesa + (mesa.vrTurno - player.vrApostado);
           player.vrBolso = player.vrBolso - (mesa.vrTurno - player.vrApostado);
           player.vrApostado = mesa.vrTurno;
-          
+
           mesa.allIn = player.vrBolso === 0 ? true : false;
 
           if (player.vrBolso < mesa.vrMenorBolso) {
@@ -331,7 +332,7 @@ const aumentarPlayer = (UID, valor) => {
           //vrApostado = 50
           //vrBolso = 950
           valor = parseInt(valor);
-          mesa.vrTurno =  mesa.vrTurno + valor;
+          mesa.vrTurno = mesa.vrTurno + valor;
           //vrTurno = 110
           mesa.vrMesa = mesa.vrMesa + (mesa.vrTurno - player.vrApostado);
           //vrMesa = 410
@@ -392,17 +393,48 @@ const desistirPlayer = (UID) => {
       const player = players.filter((p) => p.UID === UID)[0];
       player.flToFora = true;
       player.meuTurno = false;
-      players = players.map((p) => {
-        if (player.UID === p.UID) {
-          return player;
-        }
-        return p;
-      });
+
+      const listPlayer = players.filter((p) => !p.flToFora);
+      if (listPlayer.length === 1) {
+        const vencedor = listPlayer[0];
+        db.collection("jogo")
+        .doc("mesa")
+        .get()
+        .then((retorno) => {
+          let mesa = retorno.data();
+          vencedor.vrBolso = vencedor.vrBolso + mesa.vrMesa;
+
+          db.collection("jogo")
+            .doc("mesa")
+            .set({ vencedor: vencedor }, { merge: true })
+            .then();
+
+          players = players.map((p) => {
+            if (player.UID === p.UID) {
+              return player;
+            }
+            if(vencedor.UID === p.UID){
+              return vencedor;
+            }
+    
+            return p;
+          });
+        });
+      } else {
+        players = players.map((p) => {
+          if (player.UID === p.UID) {
+            return player;
+          }
+          return p;
+        });
+
+        nextPlayer();
+      }      
+
       db.collection("jogo")
-        .doc("players")
-        .set({ players: players }, { merge: true })
-        .then();
-      nextPlayer();
+          .doc("players")
+          .set({ players: players }, { merge: true })
+          .then();
     });
 };
 
