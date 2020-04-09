@@ -1,9 +1,10 @@
 import React from 'react';
 import { AppBar, Toolbar, Typography, makeStyles, Button } from '@material-ui/core';
-import { iniciaJogo, auth, authClass, addPlayer } from '../services/dataaccess'
+import { auth, authClass, addPlayer, iniciaPartida } from '../services/dataaccess'
 import NewGame from '../components/new-game-dialog';
 import IconTic from '../assets/TIC/iOS/icon_40.png';
 import UserInfo from './user-info';
+import { VideogameAssetOutlined } from '@material-ui/icons';
 const useStyles = makeStyles({
 
     icon: {
@@ -58,8 +59,8 @@ const Navbar = ({user}) => {
     const handleExit = () =>
         auth.signOut().then(() => auth.updateCurrentUser(null));
 
-    const handleNewGame = () => {
-        iniciaJogo();
+    const handleIniciarPartida = () => {
+        iniciaPartida();
     };
 
     return <AppBar position="static" className={classes.navbar}>
@@ -81,14 +82,17 @@ const Navbar = ({user}) => {
 
             {!!user &&  
                 <NewGame/>
-            // <Button
-            //         variant="contained"
-            //         color="primary"
-            //         onClick={handleNewGame}
-            //         className={classes.setMargin}
-            //         startIcon={<VideogameAsset className={classes.iconGame} />}>
-            //         Novo Jogo
-            //     </Button>
+            }
+            {!!user  &&
+
+            <Button
+            variant="contained"
+            color="primary"
+            onClick={handleIniciarPartida}
+            className={classes.setMargin}
+            startIcon={<VideogameAssetOutlined className={classes.iconGame} />}>
+            Iniciar Partida
+            </Button>
             }
 
             {!!user &&
