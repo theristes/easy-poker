@@ -47,9 +47,8 @@ const iniciaJogo = (valor) => {
     .doc("mesa")
     .set({
       cartas: [],
-      jogoIniciado: false,
+      jogoIniciado: true,
       allIn: false,
-      log: [],
       vrMesa: 0,
       vrMenorBolso: parseInt(valor),
       vrTurno: 10,
@@ -77,15 +76,49 @@ const iniciaJogo = (valor) => {
       db.collection("jogo")
         .doc("players")
         .set({ players: players }, { merge: true })
-        .then(() => iniciaPartida());
+        .then();
     });
 };
 
 const iniciaPartida = () => {
+  naipes.map((n) =>
+    values.map((v) => jogo.baralho.push({ naipe: n, value: v, used: false }))
+  );
+  db.collection("jogo").doc("baralho").set(jogo).then();
   db.collection("jogo")
     .doc("mesa")
-    .set({ jogoIniciado: true }, { merge: true })
-    .then(() => nextPlayer());
+    .set({
+      cartas: [],
+      allIn: false,
+      vrMesa: 0,
+      vrMenorBolso: parseInt(valor),
+      vrTurno: 10,
+      jogoIniciado: true
+    })
+    .then();
+  
+  db.collection("jogo")
+    .doc("players")
+    .get()
+    .then(async (retorno) => {
+      let players = retorno.data().players;
+      const promises = players.map(async (player) => {
+        player.cartas = [];
+        player.cartas.push(await retornaCarta());
+        player.cartas.push(await retornaCarta());
+        player.vrApostado = 0;
+        player.mostrarCartas = false;
+        player.flToFora = false;
+        return player;
+      });
+
+      players = await Promise.all(promises);
+
+      db.collection("jogo")
+        .doc("players")
+        .set({ players: players }, { merge: true })
+        .then();
+    });
 };
 
 const isPartidaIniciada = () => {
