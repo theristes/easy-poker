@@ -119,6 +119,8 @@ const iniciaPartida = () => {
         .doc("players")
         .set({ players: players }, { merge: true })
         .then();
+      
+      nextPlayer();
     });
 };
 
