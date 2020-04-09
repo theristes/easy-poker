@@ -92,7 +92,7 @@ const iniciaPartida = () => {
       cartas: [],
       allIn: false,
       vrMesa: 0,
-      vrMenorBolso: parseInt(valor),
+      vrMenorBolso: 999999,
       vrTurno: 10,
       jogoIniciado: true
     })
