@@ -54,7 +54,7 @@ const InfoMesa = ({user}) => {
 
     React.useEffect(() => {
         const syncPlayer = async () => {
-            getPlayer(user.uid, value => setVrBolso(value.vrBolso));
+            getPlayer(user.uid, value => value?.vrBolso && setVrBolso(value.vrBolso));
         }
         syncPlayer();
     }, [user.uid]);
