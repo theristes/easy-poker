@@ -2,6 +2,7 @@ import React from 'react';
 import { makeStyles, Container, Typography,  } from '@material-ui/core';
 import DeckCard from './deck-card';
 import { getMesa, addMesa } from '../services/dataaccess';
+import Winner from '../components/winner-dialog';
 
 const useStyles = makeStyles({
     
@@ -39,13 +40,13 @@ const useStyles = makeStyles({
 const Cards = () => {
     const classes = useStyles();
     const [cartas, setCartas] = React.useState([]);
-    const [vlMesa, setVlMesa] = React.useState(0);
+    const [vencedor, setVencedor] = React.useState(null);
 
     React.useEffect( () => {
         const syncCards = async() => {
             getMesa(mesa => {
                 setCartas(mesa.cartas);
-                setVlMesa(mesa.vrMesa);
+                setVencedor(mesa.vencedor);
             });
         }
         syncCards();
@@ -56,6 +57,7 @@ const Cards = () => {
     }
 
   return <div className={classes.base}>
+            {vencedor && <Winner  player={vencedor} /> }
             <Typography variant="h6" className={classes.title}>Cartas do Dealer</Typography>
             <Container className={classes.myCards}>
                 {cartas?.map && cartas.map((carta, i) =>
