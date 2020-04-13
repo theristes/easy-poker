@@ -1,6 +1,6 @@
 import React from 'react';
 import { AppBar, Toolbar, Typography, makeStyles, Button } from '@material-ui/core';
-import { auth, authClass, addPlayer, iniciaPartida } from '../services/dataaccess'
+import { auth, authClass, addPlayer, iniciaPartida, delPlayer } from '../services/dataaccess'
 import NewGame from '../components/new-game-dialog';
 import IconTic from '../assets/TIC/iOS/icon_40.png';
 import UserInfo from './user-info';
@@ -57,7 +57,8 @@ const Navbar = ({user}) => {
         })
     }
     const handleExit = () =>
-        auth.signOut().then(() => auth.updateCurrentUser(null));
+    delPlayer( auth.currentUser.uid, () => 
+        auth.signOut().then(() => auth.updateCurrentUser(null)));
 
     const handleIniciarPartida = () => {
         iniciaPartida();
