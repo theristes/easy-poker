@@ -56,9 +56,7 @@ const Navbar = ({user}) => {
             })
         })
     }
-    const handleExit = () =>
-    delPlayer( auth.currentUser.uid, () => 
-        auth.signOut());
+    const handleExit = () => delPlayer( auth.currentUser?.uid, () =>  auth.signOut());
 
     const handleIniciarPartida = () => {
         iniciaPartida();
