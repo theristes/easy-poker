@@ -46,6 +46,7 @@ const useStyles = makeStyles({
 const Navbar = ({user}) => {
     const classes = useStyles();
     const handleEnter = () => {
+        console.log('AAAAH ')
         const GoogleProvider = new authClass.GoogleAuthProvider();
         auth.setPersistence(authClass.Auth.Persistence.LOCAL).then(() => {
             auth.signInWithPopup(GoogleProvider).then(value => {
