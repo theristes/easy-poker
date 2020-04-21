@@ -185,39 +185,25 @@ const getMesa = (cb) => {
     );
 };
 
-const addPlayer = (UID, name, urlPhoto) => {
-  db.collection("jogo")
-    .doc("players")
-    .get()
-    .then(async (retorno) => {
-      let players = retorno.data().players;
-      const existePlayer = players.filter((p) => p.UID === UID);
-      if (existePlayer.length === 0) {
-        const iniciada = await isPartidaIniciada();
-        if (!iniciada) {
-          let cartas = [];
-          cartas.push(await retornaCarta());
-          cartas.push(await retornaCarta());
-          players.push({
-            UID,
-            name,
-            urlPhoto,
-            cartas,
-            meuTurno: false,
-            vrApostado: 0,
-            vrBolso: 1000,
-            flToFora: false,
-          });
-          db.collection("jogo")
-            .doc("players")
-            .set({ players: players }, { merge: true })
-            .then();
-        }
-      }
-    });
+const addPlayer = async(UID, name, urlPhoto) => {
+  const retorno = await db.collection("jogo").doc("players").get();
+  let players = retorno.data().players;
+  const existePlayer = players.filter((p) => p.UID === UID);
+  if (existePlayer.length === 0) {
+    if (!await isPartidaIniciada()) {
+      let cartas = [];
+      cartas.push(await retornaCarta());
+      cartas.push(await retornaCarta());
+      players.push({ UID, name, urlPhoto, cartas, meuTurno: false, vrApostado: 0, vrBolso: 1000, flToFora: false, });
+      await db.collection("jogo").doc("players").set({ players: players }, { merge: true });
+      return true;
+    }
+  }
+  return false;
 };
 
 const delPlayer = (UID, cb) => {
+  debugger;
   db.collection("jogo")
     .doc("players")
     .get()

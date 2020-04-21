@@ -26,11 +26,12 @@ const useStyles = makeStyles(theme => ({
 
 const Home = () => {
   const classes = useStyles();
+  const [enabled, setEnabled] = React.useState(false);
   const  [user, loading, error] = useAuthState(auth);
   return (
     <React.Fragment>
-      <Navbar user={user} />
-      {!!user && (
+      <Navbar user={user} setEnabled={setEnabled} enabled={enabled} />
+      {!!user && enabled && (
         <React.Fragment>
           <div className={classes.flexContainer}>
             <MyCards user={user} />

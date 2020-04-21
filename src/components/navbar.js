@@ -43,19 +43,26 @@ const useStyles = makeStyles({
 
 })
 
-const Navbar = ({user}) => {
+const Navbar = ({user, enabled, setEnabled}) => {
     const classes = useStyles();
-    const handleEnter = () => {
-        console.log('AAAAH ')
-        const GoogleProvider = new authClass.GoogleAuthProvider();
-        auth.setPersistence(authClass.Auth.Persistence.LOCAL).then(() => {
-            auth.signInWithPopup(GoogleProvider).then(value => {
-                addPlayer(value.user.uid, value.user.displayName, value.user.photoURL);
-                auth.updateCurrentUser(value.user);
-            }).catch(err => {
-                alert('Ocorreu um errro, ao entrar');
-            })
-        })
+    const handleEnter = async () => {
+        try {
+            const GoogleProvider = new authClass.GoogleAuthProvider();
+            await auth.setPersistence(authClass.Auth.Persistence.LOCAL);
+            const value = await auth.signInWithPopup(GoogleProvider);
+            const enabled = await addPlayer(value.user.uid, value.user.displayName, value.user.photoURL);
+
+            if (enabled) {
+                setEnabled(true);
+            } else {
+                setEnabled(false);
+                auth.signOut();
+                alert(`Atenção ${value.user.displayName}! Você não pode entrar pois o jogo já começou`);
+            } 
+
+        } catch (error) {
+            alert('Ocorreu um errro, ao entrar');            
+        }
     }
     const handleExit = () => delPlayer( auth.currentUser?.uid, () =>  auth.signOut());
 
@@ -80,10 +87,10 @@ const Navbar = ({user}) => {
                     </Button>
             }
 
-            {!!user &&  
+            {!!user && enabled &&
                 <NewGame/>
             }
-            {!!user  &&
+            {!!user && enabled &&
 
             <Button
             variant="contained"
@@ -95,7 +102,7 @@ const Navbar = ({user}) => {
             </Button>
             }
 
-            {!!user &&
+            {!!user  && enabled &&
                 <UserInfo user={user} onExit={handleExit} />
             }
         </Toolbar>
