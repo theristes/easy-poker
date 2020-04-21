@@ -185,34 +185,6 @@ const getMesa = (cb) => {
     );
 };
 
-
-/*
-   try {
-      const GoogleProvider = new authClass.GoogleAuthProvider();
-      await auth.setPersistence(authClass.Auth.Persistence.LOCAL);
-      const value = await auth.signInWithPopup(GoogleProvider);
-      const enabled = await addPlayer(
-        value.user.uid,
-        value.user.displayName,
-        value.user.photoURL
-      );
-
-      if (enabled) {
-        setEnabled(true);
-      } else {
-        setEnabled(false);
-        auth.signOut();
-        alert(
-          `Atenção ${value.user.displayName}! Você não pode entrar pois o jogo já começou`
-        );
-      }
-    } catch (error) {
-      alert("Ocorreu um errro, ao entrar");
-    }
-
-*/
-
-
 const addPlayer = async () => {
   try {
     const GoogleProvider = new authClass.GoogleAuthProvider();
