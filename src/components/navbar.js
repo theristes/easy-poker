@@ -54,34 +54,13 @@ const useStyles = makeStyles({
   },
 });
 
-const Navbar = ({ user, enabled, setEnabled }) => {
+const Navbar = ({ user, setUser }) => {
   const classes = useStyles();
   const handleEnter = async () => {
-    try {
-      const GoogleProvider = new authClass.GoogleAuthProvider();
-      await auth.setPersistence(authClass.Auth.Persistence.LOCAL);
-      const value = await auth.signInWithPopup(GoogleProvider);
-      const enabled = await addPlayer(
-        value.user.uid,
-        value.user.displayName,
-        value.user.photoURL
-      );
-
-      if (enabled) {
-        setEnabled(true);
-      } else {
-        setEnabled(false);
-        auth.signOut();
-        alert(
-          `Atenção ${value.user.displayName}! Você não pode entrar pois o jogo já começou`
-        );
-      }
-    } catch (error) {
-      alert("Ocorreu um errro, ao entrar");
-    }
+    setUser(await addPlayer());
   };
   const handleExit = () => {
-      setEnabled(false)
+    //   setEnabled(false)
       exitPlayer(user.UID)
   };
 
@@ -102,27 +81,26 @@ const Navbar = ({ user, enabled, setEnabled }) => {
           </Typography>
         </div>
 
-        {!enabled && (
+        {!user && (
           <Button color="primary" variant="contained" onClick={handleEnter}>
             {" "}
             Entrar
           </Button>
         )}
 
-        {!!user && enabled && <NewGame />}
-        {!!user && enabled && (
+        {!!user && <NewGame />}
+        {!!user && (
           <Button
             variant="contained"
             color="primary"
             onClick={handleIniciarPartida}
             className={classes.setMargin}
-            startIcon={<VideogameAssetOutlined className={classes.iconGame} />}
-          >
+            startIcon={<VideogameAssetOutlined className={classes.iconGame} />}>
             Iniciar Partida
           </Button>
         )}
 
-        {!!user && enabled && <UserInfo user={user} onExit={handleExit} />}
+        {!!user && <UserInfo user={user} onExit={handleExit} />}
       </Toolbar>
     </AppBar>
   );

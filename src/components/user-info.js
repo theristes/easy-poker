@@ -38,7 +38,7 @@ const UserInfo = ({ user , onExit}) => {
     return (
         <div>
             <IconButton onClick={handlePopper}>
-                <Avatar alt="Pic do Usuário" src={user.photoURL}  aria-describedby={id}  onMouseOver={handlePopper}>
+                <Avatar alt="Pic do Usuário" src={user.urlPhoto}  aria-describedby={id}  onMouseOver={handlePopper}>
                 </Avatar>
             </IconButton>
             <Popper id={id} open={open} anchorEl={anchorEl} transition>
@@ -51,7 +51,7 @@ const UserInfo = ({ user , onExit}) => {
                                         Seja bem vindo,
                                     </Typography>
                                     <Typography variant="h5" component="h2">
-                                        {user.displayName}
+                                        {user.name}
                                     </Typography>
                                     <Typography className={classes.pos} color="textSecondary">
                                         {user.email}

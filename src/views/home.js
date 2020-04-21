@@ -26,12 +26,12 @@ const useStyles = makeStyles(theme => ({
 
 const Home = () => {
   const classes = useStyles();
-  const [enabled, setEnabled] = React.useState(false);
-  const  [user, loading, error] = useAuthState(auth);
+  const [user, setUser] = React.useState(false);
+
   return (
     <React.Fragment>
-      <Navbar user={user} setEnabled={setEnabled} enabled={enabled} />
-      {!!user && enabled && (
+      <Navbar user={user} setUser={setUser} />
+      {!!user && (
         <React.Fragment>
           <div className={classes.flexContainer}>
             <MyCards user={user} />
@@ -47,7 +47,7 @@ const Home = () => {
           
         </React.Fragment>
       )}
-      {!!loading && (
+      {/* {!!loading && (
         <Container className={classes.loading}>
            'Carregando'
         </Container>
@@ -57,7 +57,7 @@ const Home = () => {
         <Container className={classes.loading}>
           { error.message }
         </Container>
-      )}
+      )} */}
 
     </React.Fragment>
   );

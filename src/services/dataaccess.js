@@ -185,34 +185,75 @@ const getMesa = (cb) => {
     );
 };
 
-const addPlayer = async (UID, name, urlPhoto) => {
-  const retorno = await db.collection("jogo").doc("players").get();
-  let players = retorno.data().players;
-  const existePlayer = players.filter((p) => p.UID === UID);
-  if (existePlayer.length === 0) {
-    if (!(await isPartidaIniciada())) {
-      let cartas = [];
-      cartas.push(await retornaCarta());
-      cartas.push(await retornaCarta());
-      players.push({
-        UID,
-        name,
-        urlPhoto,
-        cartas,
-        meuTurno: false,
-        vrApostado: 0,
-        vrBolso: 1000,
-        flToFora: false,
-      });
-      await db
-        .collection("jogo")
-        .doc("players")
-        .set({ players: players }, { merge: true });
-      return true;
+
+/*
+   try {
+      const GoogleProvider = new authClass.GoogleAuthProvider();
+      await auth.setPersistence(authClass.Auth.Persistence.LOCAL);
+      const value = await auth.signInWithPopup(GoogleProvider);
+      const enabled = await addPlayer(
+        value.user.uid,
+        value.user.displayName,
+        value.user.photoURL
+      );
+
+      if (enabled) {
+        setEnabled(true);
+      } else {
+        setEnabled(false);
+        auth.signOut();
+        alert(
+          `Atenção ${value.user.displayName}! Você não pode entrar pois o jogo já começou`
+        );
+      }
+    } catch (error) {
+      alert("Ocorreu um errro, ao entrar");
     }
+
+*/
+
+
+const addPlayer = async () => {
+  try {
+    const GoogleProvider = new authClass.GoogleAuthProvider();
+    await auth.setPersistence(authClass.Auth.Persistence.LOCAL);
+    const value = await auth.signInWithPopup(GoogleProvider);
+    const { uid, displayName, photoURL } = value.user;
+
+    const retorno = await db.collection("jogo").doc("players").get();
+    let players = retorno.data().players;
+
+    const existePlayer = players.filter((p) => p.UID === uid);
+    if (existePlayer.length === 0) {
+      if (!(await isPartidaIniciada())) {
+        let cartas = [];
+        cartas.push(await retornaCarta());
+        cartas.push(await retornaCarta());
+        const player = {
+          UID: uid,
+          name: displayName,
+          urlPhoto: photoURL,
+          cartas,
+          meuTurno: false,
+          vrApostado: 0,
+          vrBolso: 1000,
+          flToFora: false,
+        };
+        players.push(player);
+        await db
+          .collection("jogo")
+          .doc("players")
+          .set({ players: players }, { merge: true });
+        return player;
+      }
+      return false;
+    }
+    return existePlayer[0];
+  } catch (error) {
+    alert(`Erro na hora de entrar ${error}`);
     return false;
   }
-  return true;
+
 };
 
 const delPlayer = (UID, cb) => {
@@ -240,7 +281,7 @@ const exitPlayer = (UID) => {
       db.collection("jogo")
         .doc("players")
         .set({ players: players }, { merge: true })
-        //.then(() => cb(false));
+      //.then(() => cb(false));
     });
 };
 
@@ -250,7 +291,7 @@ const getPlayer = (UID, cb) => {
     .doc("players")
     .onSnapshot({ includeMetadataChanges: true }, (retorno) => {
       let players = retorno.data()?.players;
-      players ? cb(players.filter((p) => p.UID === UID)[0]) : cb(() => {});
+      players ? cb(players.filter((p) => p.UID === UID)[0]) : cb(() => { });
     });
 };
 
