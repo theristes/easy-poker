@@ -27,7 +27,7 @@ const NewGameDialog = props => {
                 <DialogTitle id="simple-dialog-title">Novo Jogo</DialogTitle>
                 <DialogContent>
                 <DialogContentText id="alert-dialog-description">
-                    Numero de fichas por Player 💰
+                    Numero de fichas por Player <span role='img' aria-label="grana">💰</span>
                 <TextField value={value} onChange={handleChange} ></TextField>
                 </DialogContentText>
                 </DialogContent>

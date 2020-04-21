@@ -1,37 +1,39 @@
-import React from 'react';
-import { makeStyles, Typography, Container } from '@material-ui/core';
-import { getPlayer } from '../services/dataaccess';
-import DeckCard from './deck-card';
+import { Container, makeStyles, Typography } from "@material-ui/core";
+import React from "react";
+import { getPlayer } from "../services/dataaccess";
+import DeckCard from "./deck-card";
 
 const useStyles = makeStyles({
-    base: {
-        borderColor:'#FFFFFF',
-        borderWidth: '2px',
-        borderStyle: 'dashed none dashed dashed',
-        padding: '10px 10px',
-    },
-    myCards: { display: 'flex' },
-    title: { color: '#FFFFFF' },
-})
+  base: {
+    borderColor: "#FFFFFF",
+    borderWidth: "2px",
+    borderStyle: "dashed none dashed dashed",
+    padding: "10px 10px",
+  },
+  myCards: { display: "flex" },
+  title: { color: "#FFFFFF" },
+});
 
-const MyCards = ({user}) => {
-    const classes = useStyles();
-    const [cartas, setCartas] = React.useState([]);
+const MyCards = ({ user }) => {
+  const classes = useStyles();
+  const [cartas, setCartas] = React.useState([]);
+  const syncCards = (UID) =>
+    getPlayer(UID, (values) => setCartas(values?.cartas));
 
-    React.useEffect(() => {
-        const syncCards = async () => {
-            getPlayer(user.uid, values => setCartas(values?.cartas));
-        }
-        syncCards();
-    }, [user.uid]);
+  React.useEffect(() => syncCards(user.UID), [user.UID]);
 
-    return <div className={classes.base}>
-                <Typography variant="h6" className={classes.title}>Minhas Cartas</Typography>
-                <Container className={classes.myCards}>
-                    {cartas?.map && cartas.map((carta, i) =>
-                        <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} />
-                    )}
-                </Container>
-            </div>
-}
+  return (
+    <div className={classes.base}>
+      <Typography variant="h6" className={classes.title}>
+        Minhas Cartas
+      </Typography>
+      <Container className={classes.myCards}>
+        {cartas?.map &&
+          cartas.map((carta, i) => (
+            <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} />
+          ))}
+      </Container>
+    </div>
+  );
+};
 export default MyCards;
