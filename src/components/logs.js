@@ -64,9 +64,7 @@ const Logs = () => {
     const classes = useStyles();
     const [logs, setLogs] = React.useState([]);
 
-    React.useEffect(() => {
-        setLogs([]);
-    }, []);
+    React.useEffect(() => setLogs([]), []);
 
     return <Card className={classes.base} >
                 <Typography variant="h6">Logs</Typography>

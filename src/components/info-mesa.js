@@ -1,5 +1,5 @@
-import React from "react";
 import { makeStyles, Typography } from "@material-ui/core";
+import React from "react";
 import { getMesa, getPlayer } from "../services/dataaccess";
 
 const useStyles = makeStyles({
@@ -51,13 +51,8 @@ const InfoMesa = ({ user }) => {
   const syncPlayer = (UID) =>
     getPlayer(UID, (value) => value?.vrBolso && setVrBolso(value.vrBolso));
 
-  React.useEffect(() => {
-    syncCards();
-  }, []);
-
-  React.useEffect(() => {
-    syncPlayer(user.UID);
-  }, [user.UID]);
+  React.useEffect(() => syncCards(), []);
+  React.useEffect(() => syncPlayer(user.UID), [user.UID]);
 
   return (
     <div className={classes.base}>

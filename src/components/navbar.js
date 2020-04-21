@@ -102,7 +102,7 @@ const Navbar = ({ user, enabled, setEnabled }) => {
           </Typography>
         </div>
 
-        {!user && (
+        {!enabled && (
           <Button color="primary" variant="contained" onClick={handleEnter}>
             {" "}
             Entrar

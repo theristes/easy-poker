@@ -58,7 +58,7 @@ const Player = ({user, deletePlayer}) => {
                             <DeckCard key={i} naipe='?' value="#" /> 
                     )}
                 </div>
-                <Typography className={classes.vrBolso} component="subtitle1" >{`${user.vrBolso}💰`}</Typography>
+                <Typography className={classes.vrBolso} variant="subtitle1" >{`${user.vrBolso}💰`}</Typography>
             </div>
 }
 
