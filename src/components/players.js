@@ -50,7 +50,7 @@ const Players = () => {
           players.map((player, i) => (
             <Player
               user={player}
-              deletePlayer={deletePlayer(player.uid)}
+              deletePlayer={deletePlayer(player.UID)}
               key={i}
             />
           ))}

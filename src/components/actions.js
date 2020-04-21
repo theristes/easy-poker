@@ -59,20 +59,20 @@ const Actions = ({ user }) => {
     if (aposta > vrMenorBolso) {
       alert(`Valor da aposta não pode ser maior do que ${vrMenorBolso}`);
     } else {
-      aumentarPlayer(user.uid, aposta);
+      aumentarPlayer(user.UID, aposta);
     }
   };
 
   const handlePagar = () => {
-    pagarPlayer(user.uid);
+    pagarPlayer(user.UID);
   };
 
   const handleDesistir = () => {
-    desistirPlayer(user.uid);
+    desistirPlayer(user.UID);
   };
 
   const handleMostrarCartas = () => {
-    mostrarCartasPlayer(user.uid);
+    mostrarCartasPlayer(user.UID);
   };
   const handleContinuar = () => {
     nextPlayer();
