@@ -528,8 +528,6 @@ const listPlayer = (cb) => {
 };
 
 export {
-  authClass,
-  auth,
   iniciaJogo,
   iniciaPartida,
   isPartidaIniciada,

@@ -1,13 +1,11 @@
 import { Container, makeStyles } from '@material-ui/core';
 import React from "react";
-import { useAuthState } from "react-firebase-hooks/auth";
 import Actions from '../components/actions';
 import Cards from "../components/cards";
 import InfoMesa from '../components/info-mesa';
 import MyCards from "../components/my-cards";
 import Navbar from "../components/navbar";
 import Players from "../components/players";
-import { auth } from '../services/dataaccess';
 
 const useStyles = makeStyles(theme => ({
     loading : {
@@ -47,17 +45,6 @@ const Home = () => {
           
         </React.Fragment>
       )}
-      {/* {!!loading && (
-        <Container className={classes.loading}>
-           'Carregando'
-        </Container>
-      )}
-
-    {!!error && (
-        <Container className={classes.loading}>
-          { error.message }
-        </Container>
-      )} */}
 
     </React.Fragment>
   );

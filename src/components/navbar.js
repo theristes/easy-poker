@@ -1,21 +1,9 @@
-import {
-  AppBar,
-  Button,
-  makeStyles,
-  Toolbar,
-  Typography,
-} from "@material-ui/core";
+import { AppBar, Button, makeStyles, Toolbar, Typography } from "@material-ui/core";
 import { VideogameAssetOutlined } from "@material-ui/icons";
 import React from "react";
 import IconTic from "../assets/TIC/iOS/icon_40.png";
 import NewGame from "../components/new-game-dialog";
-import {
-  addPlayer,
-  auth,
-  authClass,
-  exitPlayer,
-  iniciaPartida,
-} from "../services/dataaccess";
+import { addPlayer, exitPlayer, iniciaPartida } from "../services/dataaccess";
 import UserInfo from "./user-info";
 
 const useStyles = makeStyles({
