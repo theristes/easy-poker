@@ -187,10 +187,12 @@ const getMesa = (cb) => {
 
 const addPlayer = async () => {
   try {
-    const GoogleProvider = new authClass.GoogleAuthProvider();
-    await auth.setPersistence(authClass.Auth.Persistence.LOCAL);
-    const value = await auth.signInWithPopup(GoogleProvider);
-    const { uid, displayName, photoURL } = value.user;
+    const getUser = async() => {
+      const GoogleProvider = new authClass.GoogleAuthProvider();
+      await auth.setPersistence(authClass.Auth.Persistence.LOCAL);
+      return await (await auth.signInWithPopup(GoogleProvider)).user;
+    }
+    const { uid, displayName, photoURL } = auth.currentUser ?  auth.currentUser  : await getUser().user;
 
     const retorno = await db.collection("jogo").doc("players").get();
     let players = retorno.data().players;

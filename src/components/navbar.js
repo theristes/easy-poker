@@ -48,7 +48,6 @@ const Navbar = ({ user, setUser }) => {
     setUser(await addPlayer());
   };
   const handleExit = () => {
-    //   setEnabled(false)
       exitPlayer(user.UID)
   };
 
