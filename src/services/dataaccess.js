@@ -190,9 +190,10 @@ const addPlayer = async () => {
     const getUser = async() => {
       const GoogleProvider = new authClass.GoogleAuthProvider();
       await auth.setPersistence(authClass.Auth.Persistence.LOCAL);
-      return await (await auth.signInWithPopup(GoogleProvider)).user;
+      const userSigned = await auth.signInWithPopup(GoogleProvider);
+      return userSigned.user;
     }
-    const { uid, displayName, photoURL } = auth.currentUser ?  auth.currentUser  : await getUser().user;
+    const { uid, displayName, photoURL } = auth.currentUser ?  auth.currentUser : (await getUser());
 
     const retorno = await db.collection("jogo").doc("players").get();
     let players = retorno.data().players;
