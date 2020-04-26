@@ -193,7 +193,11 @@ const addPlayer = async () => {
       const userSigned = await auth.signInWithPopup(GoogleProvider);
       return userSigned.user;
     }
-    const { uid, displayName, photoURL } = auth.currentUser ?  auth.currentUser : (await getUser());
+
+    let user = auth.currentUser;
+    if (!user) user = await getUser();
+    
+    const { uid, displayName, photoURL } = user;
 
     const retorno = await db.collection("jogo").doc("players").get();
     let players = retorno.data().players;
@@ -215,10 +219,7 @@ const addPlayer = async () => {
           flToFora: false,
         };
         players.push(player);
-        await db
-          .collection("jogo")
-          .doc("players")
-          .set({ players: players }, { merge: true });
+        await db.collection("jogo").doc("players").set({ players: players }, { merge: true });
         return player;
       }
       return false;
@@ -245,19 +246,22 @@ const delPlayer = (UID, cb) => {
     });
 };
 
-const exitPlayer = (UID) => {
-  db.collection("jogo")
-    .doc("players")
-    .get()
-    .then((retorno) => {
-      let players = retorno.data().players;
-      _.remove(players, (p) => p.UID === UID);
-      auth.signOut();
-      db.collection("jogo")
-        .doc("players")
-        .set({ players: players }, { merge: true })
-      //.then(() => cb(false));
-    });
+const exitPlayer = async (UID, cb) => {
+  
+  let retorno = await db.collection("jogo").doc("players").get();
+  let players = retorno.data().players;
+  _.remove(players, (p) => p.UID === UID);
+      
+  await auth.signOut();
+  await db.collection("jogo").doc("players").set({ players: players }, { merge: true });
+
+  if (players.length == 0) {
+    let _retorno = await db.collection("jogo").doc("mesa").get();
+    let mesa = _retorno.data();
+    mesa = {...mesa, jogoIniciado : false };
+    db.collection("jogo").doc("mesa").set(mesa);
+  }
+  
 };
 
 const getPlayer = (UID, cb) => {

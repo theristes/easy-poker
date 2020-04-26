@@ -44,11 +44,14 @@ const useStyles = makeStyles({
 
 const Navbar = ({ user, setUser }) => {
   const classes = useStyles();
+
   const handleEnter = async () => {
-    setUser(await addPlayer());
+    const player = await addPlayer();
+    setUser(player);
   };
-  const handleExit = () => {
-      exitPlayer(user.UID)
+  const handleExit = async () => {
+    await exitPlayer(user.UID);
+    setUser(false);
   };
 
   const handleIniciarPartida = () => {
