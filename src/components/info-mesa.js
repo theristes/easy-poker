@@ -56,15 +56,20 @@ const InfoMesa = ({ user, jogoIniciado }) => {
 
   return (
     <div className={classes.base}>
-      <Typography variant="h6" className={classes.title}>
-        {`Valor Total da Mesa: ${!jogoIniciado ? 0 : vrMesa} 💰`}
-      </Typography>
-      <Typography variant="h6" className={classes.title}>
-        {`Valor da Aposta: ${!jogoIniciado ? 0 : vrTurno} 💰`}
-      </Typography>
-      <Typography variant="h6" className={classes.titleYellow}>
-        {`Minhas Fichas: ${!jogoIniciado ? 0 : vrBolso} 💰`}
-      </Typography>
+      {!jogoIniciado ? <Typography variant="h5" className={classes.title}>
+        O JOGO AINDA NÃO COMEÇOU
+      </Typography> :
+      <React.Fragment>
+        <Typography variant="h6" className={classes.title}>
+          {`Valor Total da Mesa: ${!jogoIniciado ? 0 : vrMesa} 💰`}
+        </Typography>
+        <Typography variant="h6" className={classes.title}>
+          {`Valor da Aposta: ${!jogoIniciado ? 0 : vrTurno} 💰`}
+        </Typography>
+        <Typography variant="h6" className={classes.titleYellow}>
+          {`Minhas Fichas: ${!jogoIniciado ? 0 : vrBolso} 💰`}
+        </Typography>
+      </React.Fragment>}
     </div>
   );
 };
