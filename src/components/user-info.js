@@ -57,7 +57,7 @@ const UserInfo = ({ user , onExit}) => {
                                         {user.email}
                                     </Typography>
                                     <Typography variant="body2" component="p">
-                                        Você está em 1º lugar
+                                        {/* Você está em 1º lugar */}
                                     </Typography>
                                     <br />
                                     <Divider />
