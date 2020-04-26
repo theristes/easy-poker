@@ -36,7 +36,7 @@ const useStyles = makeStyles({
   },
 });
 
-const InfoMesa = ({ user }) => {
+const InfoMesa = ({ user, jogoIniciado }) => {
   const classes = useStyles();
   const [vrMesa, setVrMesa] = React.useState(0);
   const [vrBolso, setVrBolso] = React.useState(0);
@@ -56,18 +56,15 @@ const InfoMesa = ({ user }) => {
 
   return (
     <div className={classes.base}>
-      <Typography
-        variant="h6"
-        className={classes.title}
-      >{`Valor Total da Mesa: ${vrMesa} 💰`}</Typography>
-      <Typography
-        variant="h6"
-        className={classes.title}
-      >{`Valor da Aposta: ${vrTurno} 💰`}</Typography>
-      <Typography
-        variant="h6"
-        className={classes.titleYellow}
-      >{`Minhas Fichas: ${vrBolso} 💰`}</Typography>
+      <Typography variant="h6" className={classes.title}>
+        {`Valor Total da Mesa: ${!jogoIniciado ? 0 : vrMesa} 💰`}
+      </Typography>
+      <Typography variant="h6" className={classes.title}>
+        {`Valor da Aposta: ${!jogoIniciado ? 0 : vrTurno} 💰`}
+      </Typography>
+      <Typography variant="h6" className={classes.titleYellow}>
+        {`Minhas Fichas: ${!jogoIniciado ? 0 : vrBolso} 💰`}
+      </Typography>
     </div>
   );
 };

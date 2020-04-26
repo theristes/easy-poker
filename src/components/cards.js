@@ -35,7 +35,7 @@ const useStyles = makeStyles({
   },
 });
 
-const Cards = () => {
+const Cards = ({jogoIniciado}) => {
   const classes = useStyles();
   const [cartas, setCartas] = React.useState([]);
   const [vencedor, setVencedor] = React.useState(null);
@@ -45,6 +45,7 @@ const Cards = () => {
       setCartas(mesa.cartas);
       setVencedor(mesa.vencedor);
     });
+
   React.useEffect(() => syncCards(), []);
 
   const handleNovaCarta = () => addMesa(setCartas);
@@ -56,13 +57,16 @@ const Cards = () => {
         Cartas do Dealer
       </Typography>
       <Container className={classes.myCards}>
-        {cartas?.map &&
-          cartas.map((carta, i) => (
-            <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} />
-          ))}
-        {cartas?.length < 5 && (
-          <DeckCard naipe="➕" value="-" onClick={handleNovaCarta} />
-        )}
+        { jogoIniciado && ( cartas?.map && cartas.map((carta, i) => <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} /> ))}
+        { jogoIniciado && ( cartas?.length < 5 && <DeckCard naipe="➕" value="-" onClick={handleNovaCarta}/>)}
+        { (!jogoIniciado) && 
+          <React.Fragment>
+            <DeckCard naipe="🤣" value="😂" />
+            <DeckCard naipe="🤣" value="😂" />
+            <DeckCard naipe="🤣" value="🤣" />
+            <DeckCard naipe="🤣" value="😂" />
+            <DeckCard naipe="🤣" value="😂" />
+          </React.Fragment>}
       </Container>
     </div>
   );

@@ -14,7 +14,7 @@ const useStyles = makeStyles({
   title: { color: "#FFFFFF" },
 });
 
-const MyCards = ({ user }) => {
+const MyCards = ({ user, jogoIniciado }) => {
   const classes = useStyles();
   const [cartas, setCartas] = React.useState([]);
   const syncCards = (UID) =>
@@ -28,13 +28,18 @@ const MyCards = ({ user }) => {
         Minhas Cartas
       </Typography>
       <Container className={classes.myCards}>
-        {cartas?.map ? (
-          cartas.map((carta, i) => (
-            <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} />
-          ))
-        ) : (
-          <DeckCard naipe="?" value="?" />
-        )}
+        { jogoIniciado && ( cartas?.map ? (
+            cartas.map((carta, i) => (
+              <DeckCard key={i} naipe={carta?.naipe} value={carta?.value} />
+            ))
+          ) : (<DeckCard naipe="?" value="?" />) )
+        }
+
+        { (!jogoIniciado) && 
+          <React.Fragment>
+            <DeckCard naipe="🤣" value="😂" />
+            <DeckCard naipe="🤣" value="😂" />
+          </React.Fragment>}
       </Container>
     </div>
   );
