@@ -395,51 +395,43 @@ const aumentarPlayer = (UID, valor) => {
 
 const obterMeuResultado = data => {
   const { players, playersCartas, mesaCartas } = data;
-  const resultado = {
+  let cartas = [...playersCartas, ...mesaCartas];
+
+  let resultado = {
       cartaAlta : { naipe: "?", used: false, value: "?" },
       pontos : 0,
-      cartas : [...playersCartas, ...mesaCartas]
+      valorCarta: 0
   }
 
-  if (detectarCartaAlta(resultado.cartas)) {
-    resultado.pontos = 1;
-  }
+  let cartaAlta = detectarCartaAlta(cartas);
+  if (cartaAlta) resultado = cartaAlta;
+
+  let par = detectarPar(cartas);
+  if (par) resultado = par;
+
+  let doisPares = detectarDoisPares(cartas);
+  if (doisPares) resultado = doisPares;
+
+  let trinca = detectarTrinca(cartas);
+  if (trinca) resultado = trinca;
+
+  let sequencia = detectarSequencia(cartas);
+  if (sequencia) resultado = sequencia;
   
-  if (detectarPar(resultado.cartas)) {
-    resultado.pontos = 2;
-  }
+  let flush = detectarFlush(cartas);
+  if (flush) resultado = flush;
 
-  if (detectarDoisPares(resultado.cartas)) {
-    resultado.pontos = 3;
-  }
+  let fullHouse = detectarFullHouse(cartas);
+  if (fullHouse) resultado = fullHouse;
 
-  if (detectarTrinca(resultado.cartas)) {
-    resultado.pontos = 4;
-  }
+  let quadra = detectarQuadra(cartas);
+  if (quadra) resultado = quadra;
+  
+  let straightFlush = detectarStraightFlush(cartas);
+  if (straightFlush) resultado = straightFlush;
 
-  if (detectarSequencia(resultado.cartas)) {
-    resultado.pontos = 5;
-  }
-
-  if (detectarFlush(resultado.cartas)) {
-    resultado.pontos = 6;
-  }
-
-  if (detectarFullHouse(resultado.cartas)) {
-    resultado.pontos = 7;
-  }
-
-  if (detectarQuadra(resultado.cartas)) {
-    resultado.pontos = 8;
-  }
-
-  if (detectarStraightFlush(resultado.cartas)) {
-    resultado.pontos = 9;
-  }
-
-  if (detectarRoyalFlush(resultado.cartas)) {
-    resultado.pontos = 10;
-  }
+  let royalFlush = detectarRoyalFlush(cartas);
+  if (royalFlush) resultado = royalFlush;
 
   return resultado;
 }
