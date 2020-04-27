@@ -12,8 +12,29 @@ const detectarRoyalFlush = (cartas ) => {
 }
 
 
+const ordenarCartas = cartas => {
+   let numbers =  cartas.map( x => {
+            if (x === "A") return 14 
+            else if (x === "K") return 13
+            else if (x === "Q") return 12
+            else if (x === "J" ) return 11
+            else return parseInt(x)
+        });
+
+   numbers = numbers.sort((a,b) => a-b);
+
+   return numbers.map( x => {
+        if (x === 14) return "A"
+        else if (x === 13) return "K"
+        else if (x === 12) return "Q"
+        else if (x === 11 ) return  "J"
+        else return `${x}`
+    });
+}
+
 
 const detectarStraightFlush = (cartas) => {
+
     return false;
 }
 
