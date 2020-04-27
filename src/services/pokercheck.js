@@ -222,6 +222,7 @@ const detectarPar = (cartas) => {
         pontos: 2,
     });
 }
+
 const detectarCartaAlta = (cartas) => {
 
     let cartasOrdenadas = ordenarCartas(cartas);
@@ -233,7 +234,6 @@ const detectarCartaAlta = (cartas) => {
         pontos: 1,
     });
 }
-
 
 
 ///////////////// AUXILIAR

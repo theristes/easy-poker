@@ -79,7 +79,24 @@ module.exports = {
         {value: "2", used: false, naipe: "♥️"},
         {value: "J", used: false, naipe: "♠️"},
     ],
-    
+    PAR : [
+        {value: "3", used: false, naipe: "♠️"}, 
+        {value: "3", used: false, naipe: "♦️"}, 
+        {value: "7", used: false, naipe: "♥️"}, 
+        {value: "2", used: false, naipe: "♦️"}, 
+        {value: "8", used: false, naipe: "♥️"}, 
+        {value: "9", used: false, naipe: "♥️"},
+        {value: "J", used: false, naipe: "♠️"},
+    ],
+    CARTAALTA : [
+        {value: "3", used: false, naipe: "♠️"}, 
+        {value: "5", used: false, naipe: "♦️"}, 
+        {value: "7", used: false, naipe: "♥️"}, 
+        {value: "2", used: false, naipe: "♦️"}, 
+        {value: "10", used: false, naipe: "♥️"}, 
+        {value: "9", used: false, naipe: "♥️"},
+        {value: "J", used: false, naipe: "♠️"},
+    ],
 }
 
 
