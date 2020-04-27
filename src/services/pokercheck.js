@@ -5,11 +5,11 @@ const OURO = "♦️";
 
 const detectarRoyalFlush = (cartas ) => {
     const detectRoyalFlushNaipe = naipe => 
-          cartas.filter(carta => carta.naipe === naipe && carta.value === "A")
-                          .filter(carta => carta.naipe === naipe && carta.value === "K")
-                          .filter(carta => carta.naipe === naipe && carta.value === "Q")
-                          .filter(carta => carta.naipe === naipe && carta.value === "J")
-                          .filter(carta => carta.naipe === naipe && carta.value === "10").length === 5  
+          [...cartas.filter(carta => carta.naipe === naipe && carta.value === "A"),
+           ...cartas.filter(carta => carta.naipe === naipe && carta.value === "K"),
+           ...cartas.filter(carta => carta.naipe === naipe && carta.value === "Q"),
+           ...cartas.filter(carta => carta.naipe === naipe && carta.value === "J"),
+           ...cartas.filter(carta => carta.naipe === naipe && carta.value === "10")].length === 5  
     
     return  detectRoyalFlushNaipe(ESPADA) || 
             detectRoyalFlushNaipe(PAUS) || 
@@ -52,6 +52,7 @@ const detectarQuadra = (cartas) => {
 }
 
 const detectarFullHouse = (cartas) => {
+    
     return false;
 }
 

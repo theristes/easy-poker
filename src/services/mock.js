@@ -3,8 +3,8 @@ let ROYALFLUSH = [
     {value: "K", used: false, naipe: "♥️"}, 
     {value: "Q", used: false, naipe: "♥️"}, 
     {value: "J", used: false, naipe: "♥️"}, 
-    {value: "10", used: false, naipe: "♥️"}, 
-    {value: "2", used: false, naipe: "♦️"}, 
+    {value:"10", used: false, naipe: "♥️"}, 
+    {value: "2", used: false, naipe: "♥️"}, 
     {value: "A", used: false, naipe: "♥️"},
     {value: "J", used: false, naipe: "♠️"},  
 ]
