@@ -3,7 +3,7 @@ import "firebase/auth";
 import "firebase/firestore";
 import "firebase/storage";
 import _ from "lodash";
-import { detectarRoyalFlush } from './pokercheck';
+import {detectarRoyalFlush, detectarStraightFlush, detectarQuadra, detectarFullHouse, detectarFlush, detectarSequencia, detectarTrinca, detectarDoisPares, detectarPar, detectarCartaAlta}from './pokercheck';
 
 const firebaseConfig = {
   apiKey: "AIzaSyDyIBD-exzBq8LYTDtjhvIZsI-v_zBxUdQ",
@@ -401,16 +401,47 @@ const obterMeuResultado = data => {
       cartas : [...playersCartas, ...mesaCartas]
   }
 
+  if (detectarCartaAlta(resultado.cartas)) {
+    resultado.pontos = 1;
+  }
+  
+  if (detectarPar(resultado.cartas)) {
+    resultado.pontos = 2;
+  }
+
+  if (detectarDoisPares(resultado.cartas)) {
+    resultado.pontos = 3;
+  }
+
+  if (detectarTrinca(resultado.cartas)) {
+    resultado.pontos = 4;
+  }
+
+  if (detectarSequencia(resultado.cartas)) {
+    resultado.pontos = 5;
+  }
+
+  if (detectarFlush(resultado.cartas)) {
+    resultado.pontos = 6;
+  }
+
+  if (detectarFullHouse(resultado.cartas)) {
+    resultado.pontos = 7;
+  }
+
+  if (detectarQuadra(resultado.cartas)) {
+    resultado.pontos = 8;
+  }
 
   if (detectarStraightFlush(resultado.cartas)) {
-    resultado.pontos = 9
+    resultado.pontos = 9;
   }
 
   if (detectarRoyalFlush(resultado.cartas)) {
-    resultado.pontos = 10
+    resultado.pontos = 10;
   }
 
-
+  return resultado;
 }
 
 const mostrarCartasPlayer = (UID) => {

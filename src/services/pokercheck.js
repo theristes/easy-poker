@@ -12,10 +12,40 @@ const detectarRoyalFlush = (cartas ) => {
 }
 
 
+
 const detectarStraightFlush = (cartas) => {
     return false;
 }
 
+const detectarQuadra = (cartas) => {
+    return false;
+}
 
+const detectarFullHouse = (cartas) => {
+    return false;
+}
 
-export {detectarRoyalFlush, detectarStraightFlush}
+const detectarFlush = (cartas) => {
+    return false;
+}
+
+const detectarSequencia = (cartas) => {
+    return false;
+}
+
+const detectarTrinca = (cartas) => {
+    return false;
+}
+
+const detectarDoisPares = (cartas) => {
+    return false;
+}
+
+const detectarPar = (cartas) => {
+    return false;
+}
+const detectarCartaAlta = (cartas) => {
+    return false;
+}
+
+export {detectarRoyalFlush, detectarStraightFlush, detectarQuadra, detectarFullHouse, detectarFlush, detectarSequencia, detectarTrinca, detectarDoisPares, detectarPar, detectarCartaAlta}
