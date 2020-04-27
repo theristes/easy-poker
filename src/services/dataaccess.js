@@ -3,6 +3,7 @@ import "firebase/auth";
 import "firebase/firestore";
 import "firebase/storage";
 import _ from "lodash";
+import { detectarRoyalFlush } from './pokercheck';
 
 const firebaseConfig = {
   apiKey: "AIzaSyDyIBD-exzBq8LYTDtjhvIZsI-v_zBxUdQ",
@@ -392,24 +393,50 @@ const aumentarPlayer = (UID, valor) => {
     });
 };
 
+const obterMeuResultado = data => {
+  const { players, playersCartas, mesaCartas } = data;
+  const resultado = {
+      cartaAlta : { naipe: "?", used: false, value: "?" },
+      pontos : 0,
+      cartas : [...playersCartas, ...mesaCartas]
+  }
+
+
+  if (detectarStraightFlush(resultado.cartas)) {
+    resultado.pontos = 9
+  }
+
+  if (detectarRoyalFlush(resultado.cartas)) {
+    resultado.pontos = 10
+  }
+
+
+}
+
 const mostrarCartasPlayer = (UID) => {
+
   db.collection("jogo")
     .doc("players")
     .get()
     .then((retorno) => {
-      let players = retorno.data().players;
-      const player = players.filter((p) => p.UID === UID)[0];
-      player.mostrarCartas = true;
-      players = players.map((p) => {
-        if (player.UID === p.UID) {
-          return player;
-        }
-        return p;
-      });
       db.collection("jogo")
-        .doc("players")
-        .set({ players: players }, { merge: true })
-        .then();
+      .doc("mesa")
+      .get()
+      .then( _retorno => {
+        let players = retorno.data().players;
+        let mesaCartas = _retorno.data().cartas;
+
+        const player = players.filter((p) => p.UID === UID)[0];
+        player.mostrarCartas = true;
+        player.meuResultado = obterMeuResultado({
+                              players: players
+                              , playerCartas: player.cartas
+                              , mesaCartas: mesaCartas});
+        players = players.map((p) => (player.UID === p.UID) ? player : p  );
+        db.collection("jogo")
+          .doc("players")
+          .set({ players: players }, { merge: true });
+      })
     });
 };
 
