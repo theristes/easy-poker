@@ -172,19 +172,16 @@ const detectarTrinca = (cartas) => {
 
 const detectarDoisPares = (cartas) => {
 
-    const detectarParValue = value => 
-    ([...cartas.filter(carta => carta.naipe === ESPADA && carta.value === value),
-    ...cartas.filter(carta => carta.naipe === COPAS && carta.value === value),
-    ...cartas.filter(carta => carta.naipe === PAUS && carta.value === value),
-    ...cartas.filter(carta => carta.naipe === OURO && carta.value === value)].length === 2 )
+    const detectarParValue = value => cartas.filter(carta => carta.value === value).length === 2;
 
+    let cartasFirstPar = cartas.filter(x => detectarParValue(x.value));
+    if ( cartasFirstPar.length === 0)
+    return false;
 
-     let cartasFirstPar = cartas.filter(x => detectarParValue(x.value));
      let firstParValue = cartasFirstPar[0].value;
      let cartasSecondPar = cartas.filter(x => x.value !== firstParValue && detectarParValue(x.value) );
      
-     if ( cartasFirstPar.length === 0)
-        return false;
+
 
     if ( cartasSecondPar.length === 0)
         return false;
@@ -201,12 +198,7 @@ const detectarDoisPares = (cartas) => {
 
 const detectarPar = (cartas) => {
     
-    const detectarParValue = value => 
-    ([...cartas.filter(carta => carta.naipe === ESPADA && carta.value === value),
-    ...cartas.filter(carta => carta.naipe === COPAS && carta.value === value),
-    ...cartas.filter(carta => carta.naipe === PAUS && carta.value === value),
-    ...cartas.filter(carta => carta.naipe === OURO && carta.value === value)].length === 2 )
-
+    const detectarParValue = value => cartas.filter(carta => carta.value === value).length === 2;
 
      let cartasPar = cartas.filter(x => detectarParValue(x.value));
     
@@ -311,4 +303,4 @@ const ordenarCartas = cartas => {
     return removeValorCartas(_cartas);
 }
 
- export {detectarRoyalFlush, detectarStraightFlush, detectarQuadra, detectarFullHouse, detectarFlush, detectarSequencia, detectarTrinca, detectarDoisPares, detectarPar, detectarCartaAlta}
+ module.exports = { detectarRoyalFlush, detectarStraightFlush, detectarQuadra, detectarFullHouse, detectarFlush, detectarSequencia, detectarTrinca, detectarDoisPares, detectarPar, detectarCartaAlta}

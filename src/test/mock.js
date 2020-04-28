@@ -1,5 +1,5 @@
 
-export default {
+module.exports = {
     ROYALFLUSH : [
         {value: "K", used: false, naipe: "♥️"}, 
         {value: "Q", used: false, naipe: "♥️"}, 
