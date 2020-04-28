@@ -238,7 +238,7 @@ const detectarCartaAlta = (cartas) => {
 
 ///////////////// AUXILIAR
 const isSequential = (values) => {
-  debugger
+
   let numbers = valuesToNumbers(values);
 
   if (!!numbers.find((n) => n === 14)) {
