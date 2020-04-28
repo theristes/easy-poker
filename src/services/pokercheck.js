@@ -275,20 +275,20 @@ const valueToNumber = x => {
     else return parseInt(x)
 }
 
-///////////////// AUXILIAR
-const numberTovalue = x => {
-    if (x === 14) return "A"
-    else if (x === 13) return "K"
-    else if (x === 12) return "Q"
-    else if (x === 11 ) return  "J"
-    else return `${x}`
-}
+// ///////////////// AUXILIAR
+// const numberTovalue = x => {
+//     if (x === 14) return "A"
+//     else if (x === 13) return "K"
+//     else if (x === 12) return "Q"
+//     else if (x === 11 ) return  "J"
+//     else return `${x}`
+// }
 
 ///////////////// AUXILIAR
 const valuesToNumbers = values => values.map(valueToNumber);
 
 ///////////////// AUXILIAR
-const numbersToValues = numbers =>  numbers.map(numberTovalue);
+// const numbersToValues = numbers =>  numbers.map(numberTovalue);
 
 ///////////////// AUXILIAR
 const addValorCartas = cartas => cartas.map( x =>  ({ valorCarta:valueToNumber(x.value), ...x }))
@@ -303,4 +303,4 @@ const ordenarCartas = cartas => {
     return removeValorCartas(_cartas);
 }
 
- export default { detectarRoyalFlush, detectarStraightFlush, detectarQuadra, detectarFullHouse, detectarFlush, detectarSequencia, detectarTrinca, detectarDoisPares, detectarPar, detectarCartaAlta}
+ export { detectarRoyalFlush, detectarStraightFlush, detectarQuadra, detectarFullHouse, detectarFlush, detectarSequencia, detectarTrinca, detectarDoisPares, detectarPar, detectarCartaAlta}

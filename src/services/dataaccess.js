@@ -256,7 +256,7 @@ const exitPlayer = async (UID, cb) => {
   await auth.signOut();
   await db.collection("jogo").doc("players").set({ players: players }, { merge: true });
 
-  if (players.length == 0) {
+  if (players.length === 0) {
     let _retorno = await db.collection("jogo").doc("mesa").get();
     let mesa = _retorno.data();
     mesa = {...mesa, jogoIniciado : false };
@@ -394,7 +394,7 @@ const aumentarPlayer = (UID, valor) => {
 };
 
 const obterMeuResultado = data => {
-  const { players, playersCartas, mesaCartas } = data;
+  const { playersCartas, mesaCartas } = data;
   let cartas = [...playersCartas, ...mesaCartas];
 
   let resultado = {
@@ -452,8 +452,7 @@ const mostrarCartasPlayer = (UID) => {
         const player = players.filter((p) => p.UID === UID)[0];
         player.mostrarCartas = true;
         player.meuResultado = obterMeuResultado({
-                              players: players
-                              , playerCartas: player.cartas
+                              playerCartas: player.cartas
                               , mesaCartas: mesaCartas});
         players = players.map((p) => (player.UID === p.UID) ? player : p  );
         db.collection("jogo")
