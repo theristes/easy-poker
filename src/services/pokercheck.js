@@ -250,7 +250,7 @@ const isSequential = (values) => {
     numbers[i - 1] + 1 === numbers[i] ? count++ : (count = 1);
   }
 
-  return count === 5;
+  return count >= 5;
 };
 
 ///////////////// AUXILIAR
