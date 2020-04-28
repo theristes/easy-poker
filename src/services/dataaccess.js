@@ -433,7 +433,7 @@ const obterMeuResultado = (playersCartas, mesaCartas) => {
   let par = detectarPar(cartas);
   if (par) return par;
 
-  let cartaAlta = detectarCartaAlta(cartas);
+  let cartaAlta = detectarCartaAlta(playersCartas);
   if (cartaAlta) return cartaAlta;
 
   return resultado;
