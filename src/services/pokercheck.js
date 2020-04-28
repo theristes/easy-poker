@@ -248,6 +248,8 @@ const isSequential = (values) => {
   let count = 1;
 
   for (let i = 1; i < numbers.length; i++) {
+    if (numbers[i-1] === numbers[i]) continue;
+
     numbers[i - 1] + 1 === numbers[i] ? count++ : (count = 1);
 
     if (count === 5) break;
