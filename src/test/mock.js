@@ -1,5 +1,5 @@
 
-export default {
+module.exports = {
     ROYALFLUSH : [
         {value: "K", used: false, naipe: "♥️"}, 
         {value: "Q", used: false, naipe: "♥️"}, 
@@ -54,10 +54,10 @@ export default {
         {value: "2", used: false, naipe: "♠️"}, 
         {value: "3", used: false, naipe: "♠️"}, 
         {value: "4", used: false, naipe: "♥️"}, 
+        {value: "4", used: false, naipe: "♠️"}, 
         {value: "5", used: false, naipe: "♦️"}, 
         {value: "6", used: false, naipe: "♥️"}, 
-        {value: "A", used: false, naipe: "♦️"},
-        {value: "J", used: false, naipe: "♠️"},  
+        {value: "A", used: false, naipe: "♦️"}, 
     ],
 
     TRINCA : [
