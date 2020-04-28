@@ -81,25 +81,19 @@ const detectarQuadra = (cartas) => {
 
 const detectarFullHouse = (cartas) => {
 
-    const detectarTrincaValue = value => 
-    ([...cartas.filter(carta => carta.naipe === ESPADA && carta.value === value),
-    ...cartas.filter(carta => carta.naipe === COPAS && carta.value === value),
-    ...cartas.filter(carta => carta.naipe === PAUS && carta.value === value),
-    ...cartas.filter(carta => carta.naipe === OURO && carta.value === value)].length === 3 )
+    const detectarTrincaValue  = value => cartas.filter(carta => carta.value === value).length === 3;
 
-    const detectarParValue = value => 
-    ([...cartas.filter(carta => carta.naipe === ESPADA && carta.value === value),
-    ...cartas.filter(carta => carta.naipe === COPAS && carta.value === value),
-    ...cartas.filter(carta => carta.naipe === PAUS && carta.value === value),
-    ...cartas.filter(carta => carta.naipe === OURO && carta.value === value)].length >= 2 )
+    const detectarParValue = value => cartas.filter(carta => carta.value === value).length >= 2;
 
 
      let cartasTrinca = cartas.filter(x => detectarTrincaValue(x.value));
-     let trincaValue = cartasTrinca[0].value;
-     let cartasPar = cartas.filter(x => x.value !== trincaValue && detectarParValue(x.value) );
      
      if ( cartasTrinca.length === 0)
         return false;
+     
+     let trincaValue = cartasTrinca[0].value;
+     let cartasPar = cartas.filter(x => x.value !== trincaValue && detectarParValue(x.value) );
+     
 
     if (cartasPar.length === 0)
         return false;

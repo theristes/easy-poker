@@ -3,7 +3,7 @@ import "firebase/auth";
 import "firebase/firestore";
 import "firebase/storage";
 import _ from "lodash";
-import {detectarRoyalFlush, detectarStraightFlush, detectarQuadra, detectarFullHouse, detectarFlush, detectarSequencia, detectarTrinca, detectarDoisPares, detectarPar, detectarCartaAlta}from './pokercheck';
+import { detectarCartaAlta, detectarDoisPares, detectarFlush, detectarFullHouse, detectarPar, detectarQuadra, detectarRoyalFlush, detectarSequencia, detectarStraightFlush, detectarTrinca } from "./pokercheck";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDyIBD-exzBq8LYTDtjhvIZsI-v_zBxUdQ",
@@ -188,16 +188,16 @@ const getMesa = (cb) => {
 
 const addPlayer = async () => {
   try {
-    const getUser = async() => {
+    const getUser = async () => {
       const GoogleProvider = new authClass.GoogleAuthProvider();
       await auth.setPersistence(authClass.Auth.Persistence.LOCAL);
       const userSigned = await auth.signInWithPopup(GoogleProvider);
       return userSigned.user;
-    }
+    };
 
     let user = auth.currentUser;
     if (!user) user = await getUser();
-    
+
     const { uid, displayName, photoURL } = user;
 
     const retorno = await db.collection("jogo").doc("players").get();
@@ -220,7 +220,10 @@ const addPlayer = async () => {
           flToFora: false,
         };
         players.push(player);
-        await db.collection("jogo").doc("players").set({ players: players }, { merge: true });
+        await db
+          .collection("jogo")
+          .doc("players")
+          .set({ players: players }, { merge: true });
         return player;
       }
       return false;
@@ -230,7 +233,6 @@ const addPlayer = async () => {
     alert(`Erro na hora de entrar ${error}`);
     return false;
   }
-
 };
 
 const delPlayer = (UID, cb) => {
@@ -248,21 +250,22 @@ const delPlayer = (UID, cb) => {
 };
 
 const exitPlayer = async (UID, cb) => {
-  
   let retorno = await db.collection("jogo").doc("players").get();
   let players = retorno.data().players;
   _.remove(players, (p) => p.UID === UID);
-      
+
   await auth.signOut();
-  await db.collection("jogo").doc("players").set({ players: players }, { merge: true });
+  await db
+    .collection("jogo")
+    .doc("players")
+    .set({ players: players }, { merge: true });
 
   if (players.length === 0) {
     let _retorno = await db.collection("jogo").doc("mesa").get();
     let mesa = _retorno.data();
-    mesa = {...mesa, jogoIniciado : false };
+    mesa = { ...mesa, jogoIniciado: false };
     db.collection("jogo").doc("mesa").set(mesa);
   }
-  
 };
 
 const getPlayer = (UID, cb) => {
@@ -271,7 +274,7 @@ const getPlayer = (UID, cb) => {
     .doc("players")
     .onSnapshot({ includeMetadataChanges: true }, (retorno) => {
       let players = retorno.data()?.players;
-      players ? cb(players.filter((p) => p.UID === UID)[0]) : cb(() => { });
+      players ? cb(players.filter((p) => p.UID === UID)[0]) : cb(() => {});
     });
 };
 
@@ -393,72 +396,69 @@ const aumentarPlayer = (UID, valor) => {
     });
 };
 
-const obterMeuResultado = data => {
-  const { playersCartas, mesaCartas } = data;
+const obterMeuResultado = (playersCartas, mesaCartas) => {
   let cartas = [...playersCartas, ...mesaCartas];
 
   let resultado = {
-      cartaAlta : { naipe: "?", used: false, value: "?" },
-      pontos : 0,
-      valorCarta: 0
-  }
+    cartaAlta: { naipe: "?", used: false, value: "?" },
+    pontos: 0,
+    valorCarta: 0,
+  };
 
-  let cartaAlta = detectarCartaAlta(cartas);
-  if (cartaAlta) resultado = cartaAlta;
-
-  let par = detectarPar(cartas);
-  if (par) resultado = par;
-
-  let doisPares = detectarDoisPares(cartas);
-  if (doisPares) resultado = doisPares;
-
-  let trinca = detectarTrinca(cartas);
-  if (trinca) resultado = trinca;
-
-  let sequencia = detectarSequencia(cartas);
-  if (sequencia) resultado = sequencia;
-  
-  let flush = detectarFlush(cartas);
-  if (flush) resultado = flush;
-
-  let fullHouse = detectarFullHouse(cartas);
-  if (fullHouse) resultado = fullHouse;
-
-  let quadra = detectarQuadra(cartas);
-  if (quadra) resultado = quadra;
-  
-  let straightFlush = detectarStraightFlush(cartas);
-  if (straightFlush) resultado = straightFlush;
 
   let royalFlush = detectarRoyalFlush(cartas);
-  if (royalFlush) resultado = royalFlush;
+  if (royalFlush) return royalFlush;
+
+  let straightFlush = detectarStraightFlush(cartas);
+  if (straightFlush) return straightFlush;
+
+  let quadra = detectarQuadra(cartas);
+  if (quadra) return quadra;
+
+  let fullHouse = detectarFullHouse(cartas);
+  if (fullHouse) return fullHouse;
+
+  let flush = detectarFlush(cartas);
+  if (flush) return flush;
+
+  let sequencia = detectarSequencia(cartas);
+  if (sequencia) return sequencia;
+
+  let trinca = detectarTrinca(cartas);
+  if (trinca) return trinca;
+
+  let doisPares = detectarDoisPares(cartas);
+  if (doisPares) return doisPares;
+
+  let par = detectarPar(cartas);
+  if (par) return par;
+
+  let cartaAlta = detectarCartaAlta(cartas);
+  if (cartaAlta) return cartaAlta;
 
   return resultado;
-}
+};
 
 const mostrarCartasPlayer = (UID) => {
-
   db.collection("jogo")
     .doc("players")
     .get()
     .then((retorno) => {
       db.collection("jogo")
-      .doc("mesa")
-      .get()
-      .then( _retorno => {
-        let players = retorno.data().players;
-        let mesaCartas = _retorno.data().cartas;
+        .doc("mesa")
+        .get()
+        .then((_retorno) => {
+          let players = retorno.data().players;
+          let mesaCartas = _retorno.data().cartas;
 
-        const player = players.filter((p) => p.UID === UID)[0];
-        player.mostrarCartas = true;
-        player.meuResultado = obterMeuResultado({
-                              playerCartas: player.cartas
-                              , mesaCartas: mesaCartas});
-        players = players.map((p) => (player.UID === p.UID) ? player : p  );
-        db.collection("jogo")
-          .doc("players")
-          .set({ players: players }, { merge: true });
-      })
+          const player = players.filter((p) => p.UID === UID)[0];
+          player.mostrarCartas = true;
+          player.meuResultado = obterMeuResultado(player.cartas, mesaCartas);
+          players = players.map((p) => (player.UID === p.UID ? player : p));
+          db.collection("jogo")
+            .doc("players")
+            .set({ players: players }, { merge: true });
+        });
     });
 };
 
@@ -555,22 +555,5 @@ const listPlayer = (cb) => {
     );
 };
 
-export {
-  iniciaJogo,
-  iniciaPartida,
-  isPartidaIniciada,
-  addMesa,
-  retornaCarta,
-  getMesa,
-  addPlayer,
-  getPlayer,
-  delPlayer,
-  exitPlayer,
-  getCardsPlayer,
-  listPlayer,
-  nextPlayer,
-  pagarPlayer,
-  aumentarPlayer,
-  desistirPlayer,
-  mostrarCartasPlayer,
-};
+export { iniciaJogo, iniciaPartida, isPartidaIniciada, addMesa, retornaCarta, getMesa, addPlayer, getPlayer, delPlayer, exitPlayer, getCardsPlayer, listPlayer, nextPlayer, pagarPlayer, aumentarPlayer, desistirPlayer, mostrarCartasPlayer, };
+
