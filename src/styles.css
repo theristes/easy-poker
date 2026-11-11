@@ -1,0 +1,52 @@
+:root {
+  font-family: "Trebuchet MS", sans-serif;
+  color: #f3f5f2;
+  background: #163c32;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input { font: inherit; }
+main { max-width: 1120px; margin: auto; padding: 24px; }
+section { padding: 20px 0; border-bottom: 1px solid #6d8c80; }
+.toolbar { flex-wrap: wrap; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+.brand { flex: 1; white-space: nowrap; }
+.table-status, .section-heading, .table-totals, .action-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.table-status { justify-content: space-between; }
+.table-totals strong { display: block; font-size: 24px; }
+.section-heading { margin-bottom: 16px; }
+.section-heading h2 { flex: 1; }
+.cards-row { display: flex; gap: 10px; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 100px)); }
+.deck-card { width: 100px; aspect-ratio: 5 / 7; flex-shrink: 0; border: 1px solid #c5cdc8; border-radius: 4px; background: #fff; color: #182b25; display: flex; flex-direction: column; justify-content: space-between; padding: 8px; }
+.deck-card strong { align-self: center; font-size: 32px; }
+.card-footer { align-self: flex-end; transform: rotate(180deg); }
+.red-card { color: #b82032; }
+.hidden-card { background: repeating-linear-gradient(45deg, #dae7e3, #dae7e3 4px, #b6cdc4 4px, #b6cdc4 6px); }
+.players-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 16px; }
+.player { border: 1px solid #8a9e95; border-radius: 4px; padding: 12px; min-width: 0; }
+.player h3 { margin: 0; overflow-wrap: anywhere; }
+.player p { font-size: 14px; }
+.active-player { border: 2px solid #edbd45; padding: 11px; }
+.small-cards .deck-card { width: 54px; padding: 4px; font-size: 12px; }
+.small-cards .deck-card strong { font-size: 20px; }
+.actions-section { color: #172e26; background: #edf2ef; padding: 20px; margin-top: 20px; border: 0; }
+.player-select { width: 240px; max-width: 100%; margin-top: 16px !important; }
+.private-cards { margin: 16px 0; }
+.room-lobby { max-width: 460px; margin: 24px auto; }
+.room-form { display: grid; gap: 24px; padding: 24px; background: #edf2ef; color: #172e26; }
+.room-lobby .MuiTabs-root { margin-top: 16px; }
+.room-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.room-id { overflow-wrap: anywhere; user-select: all; }
+.action-controls > div { max-width: 180px; }
+@media (max-width: 600px) {
+  main { padding: 12px; }
+  .brand { flex-basis: 100%; }
+  .board { gap: 6px; }
+  .board .deck-card { width: 100%; padding: 4px; font-size: 12px; }
+  .board .deck-card strong { font-size: 24px; }
+  .players-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .table-totals { width: 100%; justify-content: space-between; }
+  .action-controls { gap: 12px; }
+}
