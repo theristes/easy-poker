@@ -1,15 +1,15 @@
 # Easy Poker Specification
 
-Status: shared room-ID multiplayer implemented; complete mobile UX and production hardening planned.
+Status: browser-hosted WebRTC multiplayer and static GitHub Pages deployment implemented; complete mobile UX planned.
 Reviewed: 2026-11-11.
 
 ## 1. Purpose And Scope
 
 Easy Poker is a casual, play-chip community-card poker application. The original implementation combined Google sign-in, a single cloud-backed game, direct client writes, manual dealer controls, and custom hand detection.
 
-This phase removes the cloud dependency and login, translates the application into English, standardizes naming, and preserves multiplayer using a Node.js server with isolated room state.
+This phase removes the original cloud dependency and login, translates the application into English, standardizes naming, and preserves multiplayer using a trusted friend's browser as the game host.
 
-The replacement data layer lives on the server, not in each browser. All participants connect to the same process, using a room ID to select the table and a separate session credential to identify their seat. No database was specified; server restart loses rooms. Historical cloud records are not migrated.
+The host runs the game engine in memory. Guests connect through reliable PeerJS/WebRTC data channels using the host's peer ID as the room ID. External signaling is required, and restrictive networks may need TURN. No dedicated game server, database, or Node process is needed for deployed play. Historical cloud records are not migrated.
 
 ### Delivered
 
@@ -17,7 +17,8 @@ The replacement data layer lives on the server, not in each browser. All partici
 - Kebab-case source and asset filenames; camelCase JavaScript fields and operations. React components use JSX-required PascalCase. Standard tool filenames and `.test.js` suffixes are filename exceptions.
 - Named players with generated `playerId` values and independent session credentials rather than external accounts.
 - Shared isolated rooms, create/join links, host-only dealer commands, and private per-player snapshots.
-- Browser refresh recovery, reconnect polling, stale-version rejection, and bounded action-ID deduplication.
+- Guest refresh recovery, peer reconnection, stale-version rejection, and bounded action-ID deduplication.
+- Static build with repository-relative assets and room links, plus a GitHub Pages deployment workflow.
 - Initialized state, explicit mutations, cloned snapshots, and unsubscribe callbacks.
 - Unique draws and standard best-five-of-seven hand evaluation through `pokersolver`.
 - Input validation, turn checks, fold settlement, showdown, ties, and chip conservation.
@@ -25,8 +26,8 @@ The replacement data layer lives on the server, not in each browser. All partici
 
 ### Not Delivered
 
-- Durable persistence, multiple server replicas, automatic room expiration, and abandoned-seat cleanup.
-- Disconnect deadlines, automatic folds, host succession after an unannounced disconnect, room closure, or kicks.
+- Durable persistence, host refresh recovery, host migration, and abandoned-seat cleanup.
+- Disconnect deadlines, automatic folds, and kicks. An explicit host leave does end the room.
 - Public-service hardening such as rate limiting, resource quotas, and production session policies.
 - A complete Hold'em betting engine or real-money support.
 - A full mobile-first redesign or a React/Material UI major-version upgrade.
@@ -43,24 +44,28 @@ The replacement data layer lives on the server, not in each browser. All partici
 8. A single remaining player wins immediately. Otherwise, the host triggers showdown after the fifth community card and matched bets.
 9. Award and clear the pot exactly once. Tied players split equally; integer remainder chips go to winners in seat order.
 10. Start the next hand without resetting balances, or start a new game to reset them. Players below ten chips sit out of subsequent hands. At least two eligible players are required.
-11. Players may join or leave only between hands. Host departure transfers host to the next seated player. The last departure deletes the room. Refresh resumes the saved session without duplicating seats. Server restart deletes all rooms.
+11. Players may join or leave only between hands. Guest refresh resumes their seat while the host remains open. Host leave, refresh, navigation, or closure ends the room. There is no host migration. Closing a guest tab may lose the credential needed to recover its seat.
 
-Closing the new-game dialog cancels it. Invalid operations display an English error and must not apply partial mutations. Temporary network failures show Reconnecting and disable actions; sessions remain valid while the server retains the room. Closing a tab does not automatically remove its seat and may lose its session credential.
+Closing the new-game dialog cancels it. Invalid operations display an English error and must not apply partial mutations. Lost data-channel connections show Reconnecting and disable actions; Leave Room remains available. A disconnected guest's seat is retained until explicit leave or the end of the host session. An abrupt host loss may show Reconnecting indefinitely because an unavailable host cannot confirm room closure.
 
 ## 3. Current Architecture
 
 ```text
-React Home -> room-client -> same-origin JSON HTTP API
-  -> room-store -> per-room data-access engine
-  -> private versioned snapshot -> browser render
+Guest React Home -> room-client -> WebRTC DataChannel
+  -> host room-host -> room-store -> data-access engine
+  -> per-guest private versioned snapshot -> guest render
+
+Host React Home -> local RoomClient -> room-host
+PeerJS signaling -> connection discovery / SDP and ICE exchange
+Optional TURN -> relay data when a direct route is unavailable
 
 data-access -> deck helpers
 data-access -> poker-check adapter -> pokersolver
 ```
 
-`createRoomStore()` owns a map of rooms, each with a separate `createDataStore()` engine, sessions, host identity, version, and recent command IDs. The browser never imports the engine. `server.js` serves the API and Vite development middleware, or the built app in production. Clients poll once per second after each completed request; one poll is in flight at a time. Commands also return immediate snapshots. Delayed older snapshots cannot replace newer versions.
+`createRoomHost()` owns a `createRoomStore()` and a host session, accepts guest data connections, binds them to credentials, and pushes individually filtered snapshots after successful mutations. The host browser imports and executes the engine. Guests download the same static app, but do not execute an authoritative engine for the joined room. No HTTP game API or polling remains. Old snapshot versions cannot replace newer ones.
 
-Session credentials live in per-tab sessionStorage, survive reload, and are sent in the Authorization header. Room links contain only `roomId`. They do not authenticate a player. Network reconnection resumes polling; missing rooms or invalid sessions return the user to the lobby.
+Per-tab sessionStorage holds `roomId`, `sessionToken`, and `isHost`. Guest reload opens a new peer connection and resumes with that token; host reload cannot reconstruct the game and returns to the lobby with an error. Links contain only `roomId`. After authentication, commands use the identity bound to their connection, not a client-selected player/token. Reusing a token on another connection replaces the prior connection and tells its tab that the seat moved.
 
 ### State Contract
 
@@ -72,7 +77,7 @@ Session credentials live in per-tab sessionStorage, survive reload, and are sent
 | Winner | `playerId`, `name` |
 | Store | `players`, remaining `deck`, `table` |
 | Client view | `roomId`, `hostId`, own `playerId`, `version`, `players`, `table`; no deck |
-| Credentials | `roomId`, private `sessionToken`; stored separately from rendered game state |
+| Credentials | `roomId`, private `sessionToken`, `isHost`; stored separately from rendered game state |
 
 All chip amounts are integer units. Opponents' unrevealed cards are replaced with null placeholders in client views. Tokens and the deck never appear in ordinary snapshots. Create/join responses return only the new participant's own token.
 
@@ -109,7 +114,7 @@ This is a multiplayer manual poker table, not a standards-complete Texas Hold'em
 - Cards are dealt one at a time, not automatically as flop/turn/river with burn cards.
 - Raises have positive-integer and affordability validation, but no minimum-raise or reopening rules.
 - All-in is possible when a player can exactly meet the target. Short calls and side pots are unsupported.
-- Host restrictions and private-card projections are enforced server-side. There is no action timeout or automatic disconnect handling.
+- Host restrictions and private-card projections are enforced by the host controller. There is no betting-turn timeout or automatic fold on disconnect.
 - Current pseudorandom draws are not certified for adversarial or real-money play.
 
 ## 5. Bugs And Errors
@@ -119,7 +124,7 @@ These legacy findings were identified by reading the original implementation. Fi
 | Priority | Legacy finding | Disposition |
 | --- | --- | --- |
 | High | Rounded random indexes could select past the final available card | Fixed: floor-based draw, exhaustion guard, boundary regression |
-| High | Parallel cloud reads/writes could deal duplicate cards and lose state changes | Replaced: synchronous per-room server mutations, version checks, and action-ID deduplication |
+| High | Parallel cloud reads/writes could deal duplicate cards and lose state changes | Replaced: synchronous host mutations, version checks, and action-ID deduplication |
 | High | Missing initial table/player documents could cause undefined-access failures | Fixed: initialized state and empty-table tests |
 | High | Straight detection used unrelated high cards and mishandled wheel ranking | Fixed: maintained evaluator and wheel comparison regression |
 | High | Full houses were ranked by an arbitrary highest card instead of the triple | Fixed: full-house comparison regression |
@@ -142,9 +147,11 @@ These legacy findings were identified by reading the original implementation. Fi
 
 | Priority | Current limitation | Required follow-up |
 | --- | --- | --- |
-| High | Server restart loses every room; replicas cannot share rooms | Durable storage and an atomic shared-room authority |
-| High | Departed/closed-tab players can strand a turn or host role | Disconnect grace periods, automatic folding, and host succession |
-| High | No rate limits, room quotas, expiry, or hardened public deployment | Lifecycle/resource controls, HTTPS, and production session policy |
+| High | Host can inspect every card and alter the game | Accepted trusted-friends model; not suitable for real money or untrusted hosts |
+| High | Host refresh/closure loses the room; mobile suspension can freeze it | Keep the host awake; migration/persistence is future work |
+| High | Some networks cannot establish a direct peer path | Configure and test a TURN relay; no guaranteed relay is bundled |
+| Medium | Departed guests can strand a turn | Disconnect grace periods and automatic folding |
+| Medium | Signaling service outage, limits, or public TURN credentials can affect availability | Configurable providers, restricted short-lived credentials, and deployment monitoring |
 | High | Manual betting is not complete Hold'em | Proven rules engine or explicitly scoped tested implementation |
 | Medium | React 16 / Material UI 4 are deprecated | Separate framework migration with interaction tests |
 | Medium | Mobile has basic wrapping only | Full workflow, touch, accessibility, and device acceptance testing |
@@ -159,49 +166,61 @@ These legacy findings were identified by reading the original implementation. Fi
 - Creating a room returns a unique opaque `roomId` and makes its creator the host.
 - The host can copy the ID and share a link containing it. Participants enter that ID or open the link, provide a display name, and join the same room.
 - The ID selects a room; it is not a player identity or an authorization credential.
-- Each participant receives a separate unguessable session credential. Refresh/reconnect restores their existing seat rather than creating a duplicate.
+- Each guest receives a separate unguessable session credential. Guest refresh/reconnect restores their seat while the original host remains available.
 - Players join the lobby; active hands reject new seats until an agreed hand-boundary policy is implemented.
 - Rooms accept up to ten players, require two eligible seats to start, and expose waiting/playing/finished state through table fields. Explicit closed/expired states are not implemented.
-- Explicit host leave between hands transfers the role. Temporary disconnect retains the seat and polls on recovery. Kicks, closure, expiration, and disconnect deadlines remain follow-up work.
+- Explicit host leave ends the room and notifies connected guests. Host refresh/navigation/closure discards the room; no authority migration occurs. Temporary guest disconnect retains the seat and attempts WebRTC resumption. Kicks and disconnect deadlines remain follow-up work.
 - The host starts games and controls dealer operations; each participant may act only for their own seat.
 
-### HTTP Service Contract
+### Data-Channel Protocol
 
-Implemented with Node's HTTP server and same-origin JSON requests. Every POST requires `Content-Type: application/json`; request bodies are limited to 8 KiB. Authenticated requests use `Authorization: Bearer <sessionToken>`. Error bodies contain `message`.
+Each guest opens one reliable JSON PeerJS data connection to the host. There is no full mesh: five players require four guest-to-host connections. Capacity remains ten seats. The host tracks at most twenty current connections, allows fifteen seconds to authenticate, and rejects request objects over 8 KiB after receipt. These are basic safeguards, not hardened denial-of-service protection.
 
-| Route | Input | Result |
+Requests contain `kind: "request"`, a 32-character random `requestId`, and an `operation`. Responses echo `requestId` with `ok` and either `result` or an English `error`. Snapshots are pushed as `kind: "snapshot"` with a private `view`. They contain no credentials.
+
+| Operation | Input | Result |
 | --- | --- | --- |
-| `POST /api/rooms` | `name` | HTTP 201: new room view plus own `sessionToken` |
-| `POST /api/rooms/:roomId/join` | `name` | HTTP 201: joined view plus own `sessionToken` |
-| `GET /api/rooms/:roomId` | Authenticated session | Current private view; also resumes a saved session |
-| `POST /api/rooms/:roomId/commands` | `actionId`, `expectedVersion`, `action`, optional `raiseAmount` / `startingChips` | Updated private view or rejection |
+| Local create | Host name | Host controller, random room/peer ID, and local host session |
+| `join` | `name` | Private view and newly issued guest token |
+| `resume` | Guest `sessionToken` | Existing seat/view, bound to the new connection |
+| `command` | `command` object | Updated private view or rule/authorization rejection |
+| Host event | `kind: "roomClosed"` | Guest clears its session and returns to the lobby |
+| Host event | `kind: "sessionReplaced"` | Prior tab clears its session when its seat resumes elsewhere |
 
-Host actions are `newGame`, `nextHand`, `dealCard`, and `showdown`. Player actions are `call`, `check`, `raise`, `fold`, `revealCards`, and `leave`. The server derives the actor from the credential and ignores client-supplied player identities. `newGame` requires `startingChips`. Invalid sessions return 401; forbidden dealer commands return 403; missing rooms return 404; stale versions return 409; rule violations return 400.
+Command objects contain `actionId`, `expectedVersion`, `action`, and optional `raiseAmount` / `startingChips`. Host actions are `newGame`, `nextHand`, `dealCard`, and `showdown`. Player actions are `call`, `check`, `raise`, `fold`, `revealCards`, and `leave`. The host derives the actor from the connection's bound token and ignores supplied actor identities. Guests cannot resume the host token. `newGame` requires `startingChips`.
 
-Mutations are synchronous within one process and advance the room version once. Each room remembers the latest 2,000 successful action IDs scoped to the participant; retrying a remembered ID returns the current view without repeating the mutation. This bounded cache is not indefinite idempotency. Client controls block duplicate in-flight submissions. Empty rooms are removed after the final explicit leave.
+Successful mutations advance the version once. The engine remembers the latest 2,000 successful action IDs scoped to participants; a remembered ID cannot spend again. This bounded cache is not indefinite idempotency. UI controls prevent duplicate in-flight submissions. Rejected authenticated commands also trigger a current private snapshot, so a stale client can recover before retrying.
 
-Settings, hands, and sessions must be scoped by `roomId`; there must be no global table singleton across rooms on the server.
+Peer startup and request deadlines are fifteen seconds; connecting a data channel has a twelve-second deadline. Guests attempt reconnection approximately 1.5 seconds after failure, in addition to connection/response timeouts. Leaving or changing rooms cancels retries and rejects pending requests. Host-memory loss is not recoverable by a guest token.
+
+### Static Deployment And Connectivity
+
+Vite's base is `./`, and room URLs retain `location.pathname` with a `room` query parameter. This supports GitHub Pages project paths without a router fallback. The workflow at `.github/workflows/deploy-pages.yml` builds/tests on pushes to `master` or `main` and uploads only `dist/`. Repository Pages settings must select GitHub Actions. No deployment is performed until changes are pushed and the workflow runs successfully.
+
+Default signaling uses PeerJS's public service. `VITE_PEER_HOST`, `VITE_PEER_PORT`, `VITE_PEER_PATH`, and `VITE_PEER_SECURE` select a custom signaling server. `VITE_ICE_SERVERS` supplies a JSON array of STUN/TURN definitions and replaces PeerJS ICE defaults. Blank optional values preserve documented defaults. HTTPS deployment requires secure signaling and access to the configured external services.
+
+No application-owned guaranteed TURN service is bundled. Direct connections may fail on restrictive NAT/firewall combinations without one. All build-time `VITE_*` settings are visible in the static bundle, including any TURN credentials; private provider keys must not be embedded. Temporary/restricted credentials or an external credential issuer are recommended. Signaling and TURN providers may impose quotas or outages outside the application's control.
 
 ### Integrity And Privacy
 
-- The server owns the deck, draws, balances, turns, validation, and settlement. Random room IDs and session credentials use Node crypto; gambling-grade randomness is not certified.
-- Clients never receive the undealt deck or others' unrevealed cards, including through reconnect payloads, logs, or errors.
-- Validate values, capacity/state, ownership, and host rights on the server. Disabled buttons are not a security boundary.
+- The host browser owns all game state and is trusted; its user can inspect or modify every hand. This is not a fairness guarantee against the host.
+- Guests never receive the undealt deck or others' unrevealed cards through the normal protocol, including reconnect payloads.
+- Validate values, capacity/state, ownership, and host rights in the host engine. Disabled buttons are not an authorization boundary.
 - Process actions atomically per room. Version checks prevent stale actions; `actionId` makes retries idempotent and payouts cannot repeat.
-- Room IDs use 12 random bytes, and credentials use 32 random bytes. IDs alone permit joining an available lobby, not acting as an existing player.
+- Room IDs use 12 random bytes, and credentials use 32 random bytes from Web Crypto. IDs permit joining an available lobby, not acting as an existing player.
 - Credentials stay out of share URLs and ordinary views. sessionStorage provides refresh recovery, not protection against same-origin script compromise.
-- Join throttling, optional passcodes, operational quotas, and TLS termination remain deployment requirements before untrusted public use.
+- The ten-seat cap, connection cap, handshake timeout, and message checks limit ordinary misuse; this remains a friends-only design rather than a hardened public service.
 
 ### Verified And Remaining Acceptance
 
 1. A host creates a room; a second browser joins with its ID without an account.
 2. Invalid/missing rooms and sessions return errors. Closed/expired-room policies remain unimplemented; temporary network failure displays Reconnecting.
-3. Two rooms remain isolated, including simultaneous actions and reconnects.
+3. Rooms remain isolated by peer ID, and the engine's room-isolation regressions remain in place.
 4. A participant sees only their own hole cards; network payload inspection confirms privacy.
 5. Out-of-turn actions, spoofed player/host identity, stale versions, and duplicate actions are rejected safely.
-6. Refresh restores a seat; reconnect does not duplicate cards, bets, or payouts.
-7. One-process synchronous mutations and version checks reject conflicting updates; repeatable load/concurrency tests remain follow-up work.
-8. Explicit host leave transfers ownership and active-hand joins are rejected. Expiration and unannounced host-disconnect policies remain unimplemented.
+6. Guest refresh restores a seat without duplication; host refresh ends the room.
+7. Synchronous host mutations and version checks reject stale actions; repeated IDs cannot spend twice. Five-player protocol tests verify private views across four guests.
+8. Explicit host leave notifies guests that the room ended. Active-hand joins remain rejected. Host migration and automatic disconnected-player cleanup are unimplemented.
 
 ## 7. Next Implementation: Mobile UX
 
@@ -223,15 +242,15 @@ Verify at 320px, 390px, 768px, and desktop widths; include landscape and zoomed 
 
 ## 8. Verification And Delivery Gates
 
-Current gates: `npm ci`, `npm test`, `npm run build`, `npm audit`, and two-tab browser checks of create/join, shared betting/showdown, private response payloads, and refresh recovery. The production server root and room API are smoke-tested together. No external account credentials or cloud services are required.
+Current gates: `npm ci`, `npm test`, `npm run build`, `npm audit`, and two-tab real-WebRTC checks of create/join, shared betting/showdown, private received state, and guest refresh recovery. Verify built assets and shared links under a GitHub Pages-style subpath. No external player accounts are required, but external signaling and possibly TURN are required.
 
-Automated tests cover independent HTTP clients, room isolation, privacy, host/player permissions, stale versions, repeated IDs, resumption, and explicit host transfer. Commit a repeatable multi-browser suite and add load, disconnect/lifecycle, and physical-device tests before public production release.
+Automated tests cover independent peer clients with an in-memory transport, room isolation, privacy, five-player stars, permissions, stale versions, repeated IDs, resumption, host room closure, and signaling/ICE configuration. Real browser checks additionally exercise PeerJS and actual data channels. Cross-network TURN-only connectivity and physical-device behavior must be tested with actual relay configuration and your friends' devices; local tabs cannot certify those paths.
 
 Advisory status is time-dependent. A clean audit does not make the legacy UI stack actively supported or certify application security.
 
 ## 9. Remaining Decisions
 
-- Choose production hosting, persistence, and whether polling should become a push transport.
+- Choose whether to keep the default public signaling service or operate another, and arrange TURN credentials for networks that need relay.
 - Choose manual social-table rules versus complete Hold'em; define blinds, betting streets, minimum raises, all-in/side pots, and dealer rotation first.
 - Define disconnect grace periods, host succession, room expiration, and in-hand leave policy.
 - Decide whether a room needs an optional passcode in addition to its shareable ID.

@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { randomId } from "./random-id.js";
 import { createDataStore } from "./data-access.js";
 
 export const createRoomStore = () => {
@@ -26,14 +26,14 @@ export const createRoomStore = () => {
   };
   const addSession = (room, name) => {
     const playerId = room.game.addPlayer(name);
-    const sessionToken = randomBytes(32).toString("hex");
+    const sessionToken = randomId(32);
     room.sessions.set(sessionToken, playerId);
     if (!room.hostId) room.hostId = playerId;
     room.version++;
     return { ...snapshot(room, playerId), sessionToken };
   };
   const createRoom = (name) => {
-    const roomId = randomBytes(12).toString("hex");
+    const roomId = randomId(12);
     const room = { roomId, game: createDataStore(), sessions: new Map(), hostId: null, version: 0, actions: new Map() };
     const result = addSession(room, name);
     rooms.set(roomId, room);

@@ -9,6 +9,7 @@
   "dependencies": {
     "@material-ui/core": "^4.9.9",
     "@material-ui/icons": "^4.9.1",
+    "peerjs": "^1.5.5",
     "pokersolver": "^2.1.4",
     "react": "^16.14.0",
     "react-dom": "^16.14.0"
@@ -18,11 +19,11 @@
     "vite": "^7.0.0"
   },
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "serve": "node server.js --production",
+    "start": "vite --host 0.0.0.0",
+    "dev": "vite --host 0.0.0.0",
+    "serve": "vite preview --host 0.0.0.0",
     "build": "vite build",
-    "preview": "node server.js --production",
+    "preview": "vite preview --host 0.0.0.0",
     "test": "node --test src/test/*.test.js"
   },
   "browserslist": {

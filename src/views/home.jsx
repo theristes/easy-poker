@@ -5,7 +5,7 @@ import {
 } from "@material-ui/core";
 import { Add, Close, ExitToApp, PlayArrow, Visibility, SkipNext, FileCopy } from "@material-ui/icons";
 import DeckCard from "../components/deck-card.jsx";
-import { createActionId, loadSession, requestRoom, saveSession } from "../services/room-client.js";
+import { createActionId, loadSession, roomClient, saveSession } from "../services/room-client.js";
 import tableLogo from "../assets/icon-40.png";
 
 const Home = () => {
@@ -22,37 +22,27 @@ const Home = () => {
   const [raiseAmount, setRaiseAmount] = React.useState(10);
   const [error, setError] = React.useState("");
   const clearSession = () => {
+    roomClient.disconnect();
     saveSession(null);
     setSession(null);
     setGame(null);
+    setGameOpen(false);
   };
   const updateGame = (snapshot) => setGame((current) =>
     !current || current.roomId !== snapshot.roomId || snapshot.version >= current.version ? snapshot : current);
 
   React.useEffect(() => {
+    return roomClient.subscribe(({ view, connection: status, error: failure, ended }) => {
+      if (view) updateGame(view);
+      setConnection(status);
+      if (failure) setError(failure);
+      if (ended) { saveSession(null); setSession(null); setGame(null); setGameOpen(false); }
+    });
+  }, []);
+
+  React.useEffect(() => {
     if (!session) return;
-    let active = true;
-    let timer;
-    let controller;
-    const sync = async () => {
-      controller = new AbortController();
-      try {
-        const snapshot = await requestRoom(`/${session.roomId}`, {
-          sessionToken: session.sessionToken,
-          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]),
-        });
-        if (active) { updateGame(snapshot); setConnection("Connected"); }
-      } catch (failure) {
-        if (active) {
-          if (failure.status === 401 || failure.status === 404) { clearSession(); setError(failure.message); }
-          else setConnection("Reconnecting");
-        }
-      } finally {
-        if (active) timer = setTimeout(sync, 1000);
-      }
-    };
-    sync();
-    return () => { active = false; clearTimeout(timer); controller?.abort(); };
+    roomClient.resumeSession(session).catch((failure) => { clearSession(); setError(failure.message); });
   }, [session]);
 
   const { table, players } = game ?? { table: { cards: [], winners: [], currentBet: 10, pot: 0 }, players: [] };
@@ -69,19 +59,16 @@ const Home = () => {
     finally { pendingRef.current = false; setPending(false); }
   };
   const sendCommand = async (action, extra = {}) => {
-    const result = await requestRoom(`/${session.roomId}/commands`, {
-      sessionToken: session.sessionToken,
-      body: { action, actionId: createActionId(), expectedVersion: game.version, ...extra },
-    });
+    const result = await roomClient.command({ action, actionId: createActionId(), expectedVersion: game.version, ...extra });
     if (action === "leave") clearSession();
     else updateGame(result);
   };
   const joinTable = (event) => {
     event.preventDefault();
     run(async () => {
-      const path = joinMode === "create" ? "" : `/${roomId.trim().toLowerCase()}/join`;
-      const result = await requestRoom(path, { body: { name: playerName } });
-      const credentials = { roomId: result.roomId, sessionToken: result.sessionToken };
+      const result = joinMode === "create" ? await roomClient.createRoom(playerName)
+        : await roomClient.joinRoom(roomId.trim().toLowerCase(), playerName);
+      const credentials = { roomId: result.roomId, sessionToken: result.sessionToken, isHost: result.isHost };
       const { sessionToken, ...snapshot } = result;
       if (!saveSession(credentials)) setError("Browser storage is unavailable. Refreshing will require joining again.");
       setSession(credentials);
@@ -89,7 +76,7 @@ const Home = () => {
       setRoomId(result.roomId);
       setConnection("Connected");
       setPlayerName("");
-      history.replaceState(null, "", `?room=${result.roomId}`);
+      history.replaceState(null, "", `${location.pathname}?room=${result.roomId}`);
     });
   };
   const startGame = (event) => {
@@ -98,7 +85,7 @@ const Home = () => {
   };
   const copyRoomLink = () => run(async () => {
     if (!navigator.clipboard) throw new Error("Clipboard access requires HTTPS. Copy the room ID shown on the table.");
-    await navigator.clipboard.writeText(`${location.origin}/?room=${game.roomId}`);
+    await navigator.clipboard.writeText(`${location.origin}${location.pathname}?room=${game.roomId}`);
   });
 
   return (
@@ -127,7 +114,7 @@ const Home = () => {
         {session && <div className="room-heading">
           <span>Room ID: <strong className="room-id">{session.roomId}</strong></span>
           <span role="status">{connection}</span>
-          <Button color="primary" startIcon={<ExitToApp />} disabled={pending || Boolean(table.gameStarted)} onClick={() => game && connection === "Connected" ? run(() => sendCommand("leave")) : clearSession()}>Leave Room</Button>
+          <Button color="primary" startIcon={<ExitToApp />} disabled={pending || (connection === "Connected" && Boolean(table.gameStarted))} onClick={() => game && connection === "Connected" ? run(() => sendCommand("leave")) : clearSession()}>Leave Room</Button>
         </div>}
         {game && <>
         <section className="table-status" aria-label="Table status">
